@@ -22,13 +22,28 @@ export default function MainNav() {
               Logout
             </Link>
           </div>
+          <div className="nav-link">
+            <NavLink to="/OrderStatus">
+              Order Status
+            </NavLink>
+          </div>
         </>
       ) : (
-        <div className="nav-link">
+          <>
+            <div className="nav-link">
+              
           <NavLink to="/login">
             Login
           </NavLink>
-        </div>
+            </div>
+
+          <div className="nav-link">
+          <NavLink to="/Menu">
+            Menu
+          </NavLink>
+            </div>
+            </>
+        
       )}
     </nav>
   );

@@ -7,9 +7,10 @@ export default function HomeView() {
 
   return (
     <div>
-      <h1>Home</h1>
+      <h1>The Saucy Slice</h1>
       <br />
-      <p>Welcome to the home page!</p>
+      <p>Get Sauced!</p>
+      <p>No Pinapple on Pizza Allowed Here!</p>
     </div>
   );
 }
