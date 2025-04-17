@@ -30,7 +30,6 @@ public class JdbcPizzaDao {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
             while (results.next()) {
                 spPizza.add(mapRowToPizza(results));
-                System.out.println("true");
             }
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
@@ -62,9 +61,9 @@ public class JdbcPizzaDao {
         Pizza result = new Pizza(
                 sql.getInt("sale_id"),
                 sql.getInt("pizza_id"),
-                sql.getInt("pizza_name"),
-                sql.getDouble("size_id"),
-                sql.getString("pizza_price")
+                sql.getInt("size_id"),
+                sql.getDouble("pizza_price"),
+                sql.getString("pizza_name")
         );
         return result;
     }
