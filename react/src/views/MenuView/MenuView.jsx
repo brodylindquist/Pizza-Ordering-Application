@@ -7,9 +7,38 @@ import axios  from 'axios';
 export default function MenuView() {
     
     const [menuItems, setMenuItems] = useState([]);
+ 
     const [notification, setNotification] = useState(null);
 
+    createMenuItem(() => {
+        const tempItem = 'not found';
+        const [newItemName, setNewItemName] = useState('');
 
+        if (!newItemName){ // Should return not found if there is no newItemName
+            return tempItem;
+
+        }else{ // endpoint /pizzas/ping
+            const newItem = [{id: 0,type: Pizza,name: newItemName,price: 10}]
+                
+            
+            return axios.post("/pizza/ping",newItem);
+            // expects a Item Model from server, or ping to confirm new item was sent. 
+                
+
+            
+
+
+        }
+        
+
+        // item_id
+        // item_name
+        // item_type
+        // item_price
+        // item_quantity
+        // item_additions/toppings
+
+    })
     
 
     useEffect(() => {
