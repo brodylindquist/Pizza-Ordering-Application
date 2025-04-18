@@ -1,7 +1,8 @@
 package com.techelevator.controller;
 import com.techelevator.dao.UserDao;
+import com.techelevator.dao.ItemDao;
 import com.techelevator.exception.DaoException;
-import com.techelevator.model.Pizza;
+import com.techelevator.model.Item;
 import com.techelevator.model.User;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
@@ -14,42 +15,45 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import com.techelevator.dao.PizzaDao;
-
 @RestController
 @CrossOrigin
 @RequestMapping(path = "/Pizzas")
-public class PizzaController {
+public class ItemController {
 
-    private final PizzaDao pizzaDao;
+    private ItemDao itemDao;
 
-    public PizzaController(PizzaDao pizzaDao) {
-        this.pizzaDao = pizzaDao;
+    public ItemController(ItemDao itemDao) {
+        this.itemDao = itemDao;
     }
 
-    //@RequestMapping(path = "/SpecialtiyPizzas", method = RequestMethod.GET);
-    public List<Pizza> getSpecialtiyPizzas(){
-        List<Pizza> specialtyPizza = new ArrayList<>();
+    @RequestMapping(path = "/SpecialtyPizzas", method = RequestMethod.GET)
+    public List<Item> getSpecialtyItems(){
+        List<Item> specialtyItems = new ArrayList<>();
         try {
-            specialtyPizza = pizzaDao.getSpecialtyPizzas();
+            specialtyItems = itemDao.getSpecialtyItems();
         }
         catch (DaoException e) {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
         }
 
-        return specialtyPizza;
+        return specialtyItems;
     }
 
-    //@RequestMapping(path = "/CreatePizza", method = RequestMethod.GET);
-    public Pizza createPizza(@RequestBody Pizza newPizza){
-        Pizza createdPizza = new Pizza();
+    @RequestMapping(path = "/CreateItem", method = RequestMethod.GET)
+    public Item createPizza(@RequestBody Item newPizza){
+        Item createdItem = new Item();
         try {
-            createdPizza = pizzaDao.createCustomPizza(newPizza.getSaleId(), newPizza.getSizeId(), newPizza.getPrice(),newPizza.getName());
+            createdItem = itemDao.createCustomItem(newPizza.getType(), newPizza.getName());
         }
         catch (DaoException e) {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
         }
 
-        return createdPizza;
+        return createdItem;
+    }
+
+    @RequestMapping(path = "/ping", method = RequestMethod.GET)
+    public Item ping(@RequestBody Item item){
+        return item;
     }
 }

@@ -1,19 +1,19 @@
 package com.techelevator.dao;
 
 import com.techelevator.exception.DaoException;
-import com.techelevator.model.Pizza;
+import com.techelevator.model.Item;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.jdbc.support.rowset.SqlRowSet;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public interface PizzaDao {
-    public List<Pizza> getSpecialtyPizzas();
+public interface ItemDao {
+    List<Item> getSpecialtyItems();
 
-     Pizza getPizzaById(int id);
+    Item getItemById(int id);
 
-    Pizza createCustomPizza(int saleId, int sizeId, Double price, String name);
+    Item createCustomItem(String type, String name);
 
 
 

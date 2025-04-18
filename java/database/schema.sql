@@ -12,49 +12,50 @@ CREATE TABLE users (
 
 
 CREATE TABLE sale(
-	sale_id SERIAL,
-	customer varchar(50) NOT NULL UNIQUE,
-	price INTEGER NOT NULL,
-	is_delivery BOOLEAN NOT NULL ,
-	CONSTRAINT PK_sale PRIMARY KEY (sale_id)
+	id SERIAL,
+	customer VARCHAR(50) NOT NULL UNIQUE,
+	is_delivery BOOLEAN DEFAULT FALSE,
+	address VARCHAR(75),
+	CONSTRAINT PK_sale PRIMARY KEY (id)
 );
 
-CREATE TABLE pizza(
-    sale_id SERIAL,
-	pizza_id SERIAL,
-	pizza_name VARCHAR(20),
-	size_id CHARACTER VARYING(2),
-	pizza_price INTEGER NOT NULL,
-	creator VARCHAR(50),
-	CONSTRAINT PK_pizza PRIMARY KEY (pizza_id)
+
+
+CREATE TABLE item(
+    id SERIAL,
+	name VARCHAR(20),
+	type CHARACTER VARYING(25),
+	CONSTRAINT PK_item PRIMARY KEY (id)
 );
 
-CREATE TABLE topping(
-	topping_id SERIAL,
-	name varchar(20) NOT NULL UNIQUE,
-	topping_price INTEGER NOT NULL,
-	CONSTRAINT PK_topping PRIMARY KEY (topping_id),
-	CONSTRAINT UQ_name UNIQUE(name)
+
+CREATE TABLE item_sale(
+    id SERIAL,
+	item_id INTEGER,
+	sale_id INTEGER,
+	CONSTRAINT PK_item_sale PRIMARY KEY (id),
+	CONSTRAINT FK_item_sale_sale FOREIGN KEY (sale_id) REFERENCES sale(id),
+	CONSTRAINT FK_item_sale_item FOREIGN KEY (item_id) REFERENCES item(id)
 );
 
-CREATE TABLE pizza_topping(
-	pizza_id INTEGER,
-	topping_id INTEGER
 
+CREATE TABLE ingredient(
+	id SERIAL,
+	name varchar(25) NOT NULL UNIQUE,
+	price FLOAT NOT NULL,
+	quantity INTEGER NOT NULL DEFAULT 0,
+	CONSTRAINT PK_ingredient PRIMARY KEY (id)
 );
 
-CREATE Table pizza_size(
-    size_id CHARACTER VARYING(2),
-    size_disc varchar(10),
-    size_price INTEGER NOT NULL,
-    CONSTRAINT PK_pizza_size PRIMARY KEY (size_id)
-
+CREATE TABLE item_ingredient(
+    id SERIAL,
+	item_id INTEGER,
+	ingredient_id INTEGER,
+	CONSTRAINT PK_item_ingredient PRIMARY KEY (id),
+	CONSTRAINT FK_item_ingredient_ingredient FOREIGN KEY (ingredient_id) REFERENCES ingredient(id),
+	CONSTRAINT FK_item_ingredient_item FOREIGN KEY (item_id) REFERENCES item(id)
 );
 
-ALTER TABLE pizza ADD CONSTRAINT FK_pizza_sale FOREIGN KEY(sale_id) REFERENCES sale(sale_id);
-ALTER TABLE pizza_topping ADD CONSTRAINT FK_pizza_topping_topping FOREIGN KEY(topping_id) REFERENCES topping(topping_id);
-ALTER TABLE pizza_topping ADD CONSTRAINT FK_pizza_topping_pizza FOREIGN KEY(pizza_id) REFERENCES pizza(pizza_id);
-ALTER TABLE pizza ADD CONSTRAINT FK_pizza_size FOREIGN KEY(size_id) REFERENCES pizza_size(size_id);
 
 
 COMMIT TRANSACTION;
