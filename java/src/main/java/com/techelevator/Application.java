@@ -1,6 +1,5 @@
 package com.techelevator;
 
-import com.techelevator.dao.JdbcPizzaDao;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 

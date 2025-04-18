@@ -10,61 +10,59 @@ import org.springframework.jdbc.support.rowset.SqlRowSet;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
-import com.techelevator.model.Pizza;
+import com.techelevator.model.Item;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class JdbcPizzaDao implements PizzaDao {
+@Component
+public class JdbcItemDao implements ItemDao {
     private final JdbcTemplate jdbcTemplate;
 
-    public JdbcPizzaDao(JdbcTemplate jdbcTemplate) {
+    public JdbcItemDao(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
     }
 
     @Override
-    public List<Pizza> getSpecialtyPizzas(){
-         List<Pizza> spPizza = new ArrayList<>();
-         String sql = "SELECT * FROM pizza WHERE creator IS NULL";
+    public List<Item> getSpecialtyItems(){
+         List<Item> spItems = new ArrayList<>();
+         String sql = "SELECT * FROM item WHERE name IS NOT NULL";
         try {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
             while (results.next()) {
-                spPizza.add(mapRowToPizza(results));
+                spItems.add(mapRowToItem(results));
             }
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         }
-         return spPizza;
+         return spItems;
     }
     @Override
-    public Pizza getPizzaById(int id){
+    public Item getItemById(int id){
         try {
-            String sql = "SELECT * FROM pizza WHERE pizza_id = ?";
-            return jdbcTemplate.queryForObject(sql, Pizza.class, id);
+            String sql = "SELECT * FROM item WHERE id = ?";
+            return jdbcTemplate.queryForObject(sql, Item.class, id);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         }
     }
     @Override
-    public Pizza createCustomPizza(int saleId, int sizeId, Double price, String name){
+    public Item createCustomItem(String type, String name){
         try {
-            String sql = "INSERT INTO pizza (sale_id, size_id, pizza_price, pizza_name) " +
-                    "VALUES (?, ?, ?, ?) RETURNING pizza_id";
-            int id = jdbcTemplate.queryForObject(sql, int.class, saleId, sizeId, price, name);
-            return new Pizza(saleId, id, sizeId, price, name);
+            String sql = "INSERT INTO item (type, name) " +
+                    "VALUES (?, ?) RETURNING id";
+            int id = jdbcTemplate.queryForObject(sql, int.class, type, name);
+            return new Item(id, type, name);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         }
     }
 
-    private Pizza mapRowToPizza(SqlRowSet sql){
-        Pizza result = new Pizza(
-                sql.getInt("sale_id"),
-                sql.getInt("pizza_id"),
-                sql.getInt("size_id"),
-                sql.getDouble("pizza_price"),
-                sql.getString("pizza_name")
+    private Item mapRowToItem(SqlRowSet sql){
+        return new Item(
+                sql.getInt("id"),
+                sql.getString("type"),
+                sql.getString("name")
         );
-        return result;
     }
 }
