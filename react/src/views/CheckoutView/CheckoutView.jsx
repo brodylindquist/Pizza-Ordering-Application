@@ -1,10 +1,9 @@
 import { useState, useEffect } from 'react'
-import CheckoutView from 'CheckoutView/CheckoutView.css'
-import MenuView from 'MenuView/MenuView'
+import styles from './CheckoutView.module.css'
 
 export default function CheckoutView() {
     const [cart, setCart] = useState([])
-    const [menu, setMenu] = useState([])
+
     
     function addToCart(item) {
         
