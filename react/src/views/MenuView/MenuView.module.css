@@ -1,0 +1,48 @@
+.menuContainer{
+    padding: 2rem;
+    background-color: #fff8f0;
+    font-family: Arial, sans-serif;
+}
+
+.menuTitle{
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: #d33f49;
+}
+
+.menuGrid{
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.menuCard{
+    background-color: #ffffff;
+    border: 2px solid #ffe0cc;
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.2s;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.menuCard:hover{
+    transform: scale(1.03);
+    border-color: #ff9e7c;
+}
+
+.menuCard h3{
+    font-size: 1.2rem;
+    color: #333333;
+}
+
+.menuCard p{
+    font-size: 0.95rem;
+    color: #666;
+    margin: 0.5rem 0;
+}
+
+.price{
+    font-weight: bold;
+    color: #d33f49;
+}
