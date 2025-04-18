@@ -1,10 +1,10 @@
-#view-login { 
+.login-page { 
     height: 100vh;
     display: flex;
     align-items:center;
     justify-content: center;
     margin: 0%;
-    background: linear-gradient(to bottom right, #2F3234, #e6e1e1); ;
+    background: linear-gradient(to bottom right, #808283, #e6e1e1); ;
 }
 
 
