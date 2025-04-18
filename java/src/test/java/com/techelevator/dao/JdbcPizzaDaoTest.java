@@ -27,7 +27,10 @@ public class JdbcPizzaDaoTest extends BaseDaoTest {
 
     @Test
     public void PrintSpecialtyPizzas() {
-       System.out.println(sut.getSpecialtyPizzas());
+      List<Pizza> sp =  sut.getSpecialtyPizzas();
+      for(Pizza p : sp){
+          System.out.println(p.getName());
+      }
     }
 
     @Test

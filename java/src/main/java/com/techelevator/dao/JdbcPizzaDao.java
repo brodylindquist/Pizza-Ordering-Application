@@ -15,14 +15,14 @@ import com.techelevator.model.Pizza;
 import java.util.ArrayList;
 import java.util.List;
 
-public class JdbcPizzaDao {
+public class JdbcPizzaDao implements PizzaDao {
     private final JdbcTemplate jdbcTemplate;
 
     public JdbcPizzaDao(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-
+    @Override
     public List<Pizza> getSpecialtyPizzas(){
          List<Pizza> spPizza = new ArrayList<>();
          String sql = "SELECT * FROM pizza WHERE creator IS NULL";
@@ -36,7 +36,7 @@ public class JdbcPizzaDao {
         }
          return spPizza;
     }
-
+    @Override
     public Pizza getPizzaById(int id){
         try {
             String sql = "SELECT * FROM pizza WHERE pizza_id = ?";
@@ -45,7 +45,7 @@ public class JdbcPizzaDao {
             throw new DaoException("Unable to connect to server or database", e);
         }
     }
-
+    @Override
     public Pizza createCustomPizza(int saleId, int sizeId, Double price, String name){
         try {
             String sql = "INSERT INTO pizza (sale_id, size_id, pizza_price, pizza_name) " +

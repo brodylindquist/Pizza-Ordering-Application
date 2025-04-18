@@ -11,6 +11,9 @@ public class Topping {
         this.name = name;
         this.topping_price = topping_price;
     }
+    public Topping(){
+
+    }
 
     public int getTopping_id() {
         return topping_id;

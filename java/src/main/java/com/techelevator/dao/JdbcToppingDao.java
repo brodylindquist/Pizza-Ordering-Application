@@ -2,7 +2,7 @@ package com.techelevator.dao;
 
 
 import com.techelevator.exception.DaoException;
-import com.techelevator.model.Topping;
+
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -10,11 +10,12 @@ import org.springframework.jdbc.core.SqlReturnResultSet;
 import org.springframework.jdbc.support.rowset.SqlRowSet;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
-
+import com.techelevator.model.Topping;
 import java.util.ArrayList;
 import java.util.List;
 
 public class JdbcToppingDao {
+
     private final JdbcTemplate jdbcTemplate;
 
     public JdbcToppingDao(JdbcTemplate jdbcTemplate) {

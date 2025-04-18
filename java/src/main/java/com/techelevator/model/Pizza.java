@@ -15,6 +15,10 @@ public class Pizza {
         this.name = name;
     }
 
+    public Pizza(){
+
+    }
+
     public int getSaleId() {
         return saleId;
     }
