@@ -27,7 +27,7 @@ public class PizzaController {
         this.pizzaDao = pizzaDao;
     }
 
-    @RequestMapping(path = "/SpecialtiyPizzas", method = RequestMethod.GET);
+    //@RequestMapping(path = "/SpecialtiyPizzas", method = RequestMethod.GET);
     public List<Pizza> getSpecialtiyPizzas(){
         List<Pizza> specialtyPizza = new ArrayList<>();
         try {
@@ -40,7 +40,7 @@ public class PizzaController {
         return specialtyPizza;
     }
 
-    @RequestMapping(path = "/CreatePizza", method = RequestMethod.GET);
+    //@RequestMapping(path = "/CreatePizza", method = RequestMethod.GET);
     public Pizza createPizza(@RequestBody Pizza newPizza){
         Pizza createdPizza = new Pizza();
         try {
