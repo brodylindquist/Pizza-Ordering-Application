@@ -15,6 +15,8 @@ public interface ItemDao {
 
     Item createCustomItem(String type, String name);
 
+    Item createMenuItem(String type, String name, Double price, String img);
+
 
 
 

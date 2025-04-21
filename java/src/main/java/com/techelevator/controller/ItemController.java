@@ -52,6 +52,32 @@ public class ItemController {
         return createdItem;
     }
 
+    @RequestMapping(path = "/getItemByID/{id}", method = RequestMethod.GET)
+    public Item getItemById(@RequestParam int id){
+        Item item = new Item();
+        try {
+            item = itemDao.getItemById(id);
+        }
+        catch (DaoException e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+        }
+
+        return item;
+    }
+
+    @RequestMapping(path = "/CreateMenuItem", method = RequestMethod.GET)
+    public Item createMenuItem(@RequestBody Item newItem){
+        Item createdItem = new Item();
+        try {
+            createdItem = itemDao.createMenuItem(newItem.getType(), newItem.getName(), newItem.getPrice(), newItem.getImg());
+        }
+        catch (DaoException e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+        }
+
+        return createdItem;
+    }
+
     @RequestMapping(path = "/ping", method = RequestMethod.GET)
     public Item ping(@RequestBody Item item){
         return item;

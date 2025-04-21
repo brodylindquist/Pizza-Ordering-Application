@@ -13,9 +13,13 @@ CREATE TABLE users (
 
 CREATE TABLE sale(
 	id SERIAL,
+	cust_id INTEGER,
 	customer VARCHAR(50) NOT NULL UNIQUE,
 	is_delivery BOOLEAN DEFAULT FALSE,
 	address VARCHAR(75),
+	item VARCHAR(50),
+	price INTEGER,
+	status VARCHAR(10) DEFAULT 'PENDING',
 	CONSTRAINT PK_sale PRIMARY KEY (id)
 );
 
@@ -25,6 +29,8 @@ CREATE TABLE item(
     id SERIAL,
 	name VARCHAR(20),
 	type CHARACTER VARYING(25),
+	price INTEGER,
+	img varchar(100),
 	CONSTRAINT PK_item PRIMARY KEY (id)
 );
 
