@@ -6,13 +6,13 @@ INSERT INTO users (user_id, username, password_hash, role) VALUES (2, 'admin', '
 INSERT INTO users (user_id, username, password_hash, role) VALUES (3, 'Usertest', '$2a$08$UkVvwpULis18S19S5pZFn.YHPZt3oaqHZnDwqbCW9pft6uFtkXKDC', 'ROLE_USER');
 
 
-INSERT INTO sale (customer ) VALUES ('Tom');
-INSERT INTO sale (customer, is_delivery, address) VALUES ('Alex', TRUE, 'The moon');
+INSERT INTO sale (user_id ) VALUES (1);
+INSERT INTO sale (user_id, address) VALUES (1, 'The moon');
 
 INSERT INTO item (type) VALUES ('S');
 INSERT INTO item (type) VALUES ('M');
 INSERT INTO item (type) VALUES ('L');
-INSERT INTO item (type, name) VALUES ('XL','Deluxe');
+INSERT INTO item (type, name) VALUES ('L','Deluxe');
 
 INSERT INTO item (type, name) VALUES ('Wings', 'Buffalo Wings');
 INSERT INTO item (type, name) VALUES ('Other', 'Breadsticks');
@@ -22,11 +22,13 @@ INSERT INTO ingredient(name, price, quantity) VALUES ('Pepperoni', 5.00, 15);
 INSERT INTO ingredient(name, price, quantity) VALUES ('Bacon', 2.00, 12);
 INSERT INTO ingredient(name, price, quantity) VALUES ('Beef', 3.00, 5);
 INSERT INTO ingredient(name, price) VALUES ('Mushrooms', 2.00);
+INSERT INTO ingredient(name, price, quantity) VALUES ('Wings', 3.00, 10);
 
 INSERT INTO item_ingredient(item_id, ingredient_id) VALUES(1, 1);
 INSERT INTO item_ingredient(item_id, ingredient_id) VALUES(2, 2);
 INSERT INTO item_ingredient(item_id, ingredient_id) VALUES(3, 3);
 INSERT INTO item_ingredient(item_id, ingredient_id) VALUES(4, 4);
+INSERT INTO item_ingredient(item_id, ingredient_id) VALUES (5, 5);
 
 INSERT INTO item_sale(item_id, sale_id) VALUES (1, 1);
 INSERT INTO item_sale(item_id, sale_id) VALUES (2, 1);

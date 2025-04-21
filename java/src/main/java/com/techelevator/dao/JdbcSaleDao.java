@@ -25,42 +25,55 @@ public class JdbcSaleDao {
         Sale createdSale = new Sale();
 
         try {
-            String sql = "INSERT INTO sale(id, cust_id, customer, is_delivery, address,  price, status) VALUES (?, ?, ?, ?, ?, ?, ?);";
-            int id = jdbcTemplate.queryForObject(sql, int.class, newSale.getCustId(),
-                    newSale.getCustomer(),
-                    newSale.getDelivery(),
+            String sql = "INSERT INTO sale(customer_id, address, status) VALUES (?, ?, ?);";
+            createdSale.setSaleId(jdbcTemplate.queryForObject(sql, int.class, newSale.getCustomerId(),
                     newSale.getAddress(),
-                    newSale.getPrice(),
-                    newSale.getStatus());
-            return new Sale(id,
-                    newSale.getCustId(),
-                    newSale.getCustomer(),
-                    newSale.getDelivery(),
-                    newSale.getAddress(),
-                    newSale.getPrice(),
-                    newSale.getStatus());
+                    newSale.getStatus()));
+            return createdSale;
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         }
     }
 
-    public void linkSaleToItems(Sale newSale){
-        String sql = "INSERT INTO public.item_sale(item_id, sale_id) VALUES (?, ?);";
-        for(Item item : newSale.getItems()){
-            jdbcTemplate.queryForObject(sql, int.class, item.getId(),  newSale.getSaleId());
+    public void linkSaleToItems(Sale newSale, Item item){
+        try {
+            String sql = "INSERT INTO public.item_sale(item_id, sale_id) VALUES (?, ?);";
+            jdbcTemplate.update(sql, item.getId(),  newSale.getSaleId());
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
         }
     }
 
+    public Sale getSaleById(int id){
+        Sale resultSale = null;
+        try {
+            String sql = "SELECT * FROM sale WHERE id = ?";
+            SqlRowSet result = jdbcTemplate.queryForRowSet(sql, id);
+            if (result.next()){
+                mapToSale(result);
+            }
+            return resultSale;
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+    }
+
+    public void removeItemFromSale(int saleId, int itemId){
+        Sale resultSale = null;
+        try {
+            String sql = "DELETE FROM sale_item WHERE sale_id = ? AND item_id = ?";
+            SqlRowSet result = jdbcTemplate.queryForRowSet(sql, saleId, itemId);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+    }
 
 
     private Sale mapToSale(SqlRowSet sql){
         return new Sale(
                 sql.getInt("id"),
-                sql.getInt("cust_id"),
-                sql.getString("customer"),
-                sql.getBoolean("is_delivery"),
+                sql.getInt("customer_id"),
                 sql.getString("address"),
-                sql.getDouble("price"),
                 sql.getString("status")
         );
     }

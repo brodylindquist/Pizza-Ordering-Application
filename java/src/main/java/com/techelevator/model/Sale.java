@@ -7,26 +7,20 @@ public class Sale {
 
 
     int saleId;
-    int custId;
-    String customer;
-    Boolean isDelivery;
+    int customerId;
     String address;
     List<Item> items;
-    Double price;
     String status;
 
 
-    public Sale(int saleId, int custId, String customer, Boolean isDelivery, String address, Double price, String status) {
+    public Sale(int saleId, int custId, String address, String status) {
         this.saleId = saleId;
-        this.custId = custId;
-        this.customer = customer;
-        this.isDelivery = isDelivery;
+        this.customerId = custId;
         this.address = address;
-        this.price = price;
         this.status = status;
     }
 
-    public Sale(){
+    public Sale() {
 
     }
 
@@ -34,16 +28,8 @@ public class Sale {
         return saleId;
     }
 
-    public int getCustId() {
-        return custId;
-    }
-
-    public String getCustomer() {
-        return customer;
-    }
-
-    public Boolean getDelivery() {
-        return isDelivery;
+    public int getCustomerId() {
+        return customerId;
     }
 
     public String getAddress() {
@@ -54,17 +40,16 @@ public class Sale {
         return items;
     }
 
-    public Double getPrice() {
-        return price;
-    }
 
     public String getStatus() {
         return status;
     }
 
-    public void setPrice(Double price) {
-        this.price = price;
+    public void setSaleId(int saleId) {
+        this.saleId = saleId;
     }
 
-
+    public void setStatus(String status) {
+        this.status = status;
+    }
 }

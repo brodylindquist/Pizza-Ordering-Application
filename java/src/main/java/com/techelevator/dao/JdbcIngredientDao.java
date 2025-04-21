@@ -3,6 +3,7 @@ package com.techelevator.dao;
 
 import com.techelevator.exception.DaoException;
 
+import com.techelevator.model.Item;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -22,23 +23,6 @@ public class JdbcIngredientDao {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-
-    public List<Ingredient> getIngredientListByPizzaId(int id){
-        List<Ingredient> toppings = new ArrayList<>();
-        String sql = "SELECT * FROM ingredient i " +
-                "JOIN pizza_ingredient pi ON pi.ingredient_id = i.id" +
-                "JOIN pizza p ON p.id = pi.pizza_id" +
-                "WHERE p.id = ?";
-        try {
-            SqlRowSet results = jdbcTemplate.queryForRowSet(sql, id);
-            while (results.next()) {
-                toppings.add(mapRowToIngredient(results));
-            }
-        } catch (CannotGetJdbcConnectionException e) {
-            throw new DaoException("Unable to connect to server or database", e);
-        }
-        return toppings;
-    }
 
     public List<Ingredient> getAllIngredients(){
         List<Ingredient> ingredients = new ArrayList<>();
@@ -66,6 +50,51 @@ public class JdbcIngredientDao {
             throw new DaoException("Unable to connect to server or database", e);
         }
         return ingredients;
+    }
+
+    public List<Ingredient> getIngredientsByItemId(int itemId){
+        List<Ingredient> ingredients = new ArrayList<>();
+        String sql = "SELECT ing.id, ing.name, ing.price, ing.quantity FROM item it " +
+                "JOIN item_ingredient ii ON it.id = ii.item_id " +
+                "JOIN ingredient in ON ing.id = ii.ingredient_id " +
+                "WHERE it.id = ?";
+        try {
+            SqlRowSet result = jdbcTemplate.queryForRowSet(sql, itemId);
+            while(result.next()){
+                ingredients.add(mapRowToIngredient(result));
+            }
+            return ingredients;
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+    }
+
+    public Ingredient getIngredientById(int id){
+        String sql = "SELECT * FROM ingredient WHERE id = ?";
+        Ingredient ingredient = null;
+        try {
+            SqlRowSet result = jdbcTemplate.queryForRowSet(sql, id);
+            if(result.next()){
+                ingredient = mapRowToIngredient(result);
+            }
+            return ingredient;
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+    }
+
+    public List<Integer> addIngredientsToItem(Item item){
+        String sql = "INSERT INTO item_ingredient (item_id, ingredient_id) VALUES (?, ?)";
+        try {
+            for (int ingredientId : item.getIngredients()){
+                Ingredient ingredient = getIngredientById(ingredientId);
+                jdbcTemplate.update(sql, item.getId(), ingredient.getId());
+            }
+            //add extra ingredient based on item type (L pizza base, wings, etc.)
+            return item.getIngredients();
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
     }
 
     private Ingredient mapRowToIngredient(SqlRowSet sql){

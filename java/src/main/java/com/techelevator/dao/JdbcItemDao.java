@@ -2,6 +2,7 @@ package com.techelevator.dao;
 
 
 import com.techelevator.exception.DaoException;
+import com.techelevator.model.Ingredient;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -59,25 +60,24 @@ public class JdbcItemDao implements ItemDao {
     }
 
     @Override
-    public Item createMenuItem(String type, String name, Double price, String img){
+    public Item createMenuItem(String type, String name, String img){
         try {
-            String sql = "INSERT INTO item (type, name, price, img) " +
-                    "VALUES (?, ?, ?, ?) RETURNING id";
-            int id = jdbcTemplate.queryForObject(sql, int.class, type, name, price, img);
-            return new Item(id, type, name, price, img);
+            String sql = "INSERT INTO item (type, name, img) " +
+                    "VALUES (?, ?, ?) RETURNING id";
+            int id = jdbcTemplate.queryForObject(sql, int.class, type, name, img);
+            return new Item(id, type, name);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         }
     }
 
 
+    private Item mapRowToItem(SqlRowSet result){
 
-
-    private Item mapRowToItem(SqlRowSet sql){
         return new Item(
-                sql.getInt("id"),
-                sql.getString("type"),
-                sql.getString("name")
+                result.getInt("id"),
+                result.getString("type"),
+                result.getString("name")
         );
     }
 }
