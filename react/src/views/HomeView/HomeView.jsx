@@ -1,16 +1,18 @@
 import { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { UserContext } from '../../context/UserContext';
+import  styles from './HomeView.module.css';
+
 
 export default function HomeView() {
   const user = useContext(UserContext);
 
   return (
-    <div>
-      <h1>The Saucy Slice</h1>
+    <div id='home-page' className={styles.homeContainer}>
+      <h1 className='homeTitle'>The Saucy Slice</h1>
       <br />
-      <p>Get Sauced!</p>
-      <p>No Pinapple on Pizza Allowed Here!</p>
+      <p className={styles.homeSlogan}>Get Sauced!</p>
+      <p className={styles.homeJoke}>No Pinapple on Pizza Allowed Here!</p>
     </div>
   );
 }

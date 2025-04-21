@@ -46,3 +46,24 @@
     font-weight: bold;
     color: #d33f49;
 }
+
+.menuOrderButton{
+    background-color: #d33f49;
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.menuOrderButton:hover{
+    background-color: #b32a3e;
+}
+
+.menuImage{
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin: 10px 0;
+}

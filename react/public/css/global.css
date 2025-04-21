@@ -185,3 +185,17 @@ tr {
 tr:nth-child(even) {
     background-color: rgba(136, 193, 231, 0.3);
 }
+
+@font-face {
+    font-family: 'FlyingSlime';
+    src: url('../flying-slime.line.ttf') format('truetype');
+}
+
+.homeTitle{
+    text-align: center;
+    color: red;
+    font-size: 80px;
+    font-family: 'FlyingSlime';
+
+    
+}
