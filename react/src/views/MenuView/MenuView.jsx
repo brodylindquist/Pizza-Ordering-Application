@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import styles from './MenuView.module.css';
 import Notification from '../../components/Notification/Notification';
-import MenuItemService from '../../services/MenuItemService';
+
 import axios  from 'axios';
 
 export default function MenuView() {
@@ -10,35 +10,43 @@ export default function MenuView() {
  
     const [notification, setNotification] = useState(null);
 
-    createMenuItem(() => {
-        const tempItem = 'not found';
-        const [newItemName, setNewItemName] = useState('');
+        //https://medium.com/software-development-turkey/using-async-await-with-axios-edf8a0fed4b1
 
-        if (!newItemName){ // Should return not found if there is no newItemName
-            return tempItem;
+   
+    /* populateMenuPage(() => {
+        // Requests a Array of items to populate the menu page
+        // displayedItems should contain x amount of item models
+        // ** Starting with a single item in the array which is Pepperoni Pizza w id of 1"
 
-        }else{ // endpoint /pizzas/ping
-            const newItem = [{id: 0,type: Pizza,name: newItemName,price: 10}]
-                
-            
-            return axios.post("/pizza/ping",newItem);
-            // expects a Item Model from server, or ping to confirm new item was sent. 
-                
+        const displayedItems = [{ id: 1, name: 'Pepperoni Pizza', type: 'PIZZA', size: 'LARGE', additions: 'PEPPERONI, CHEESE, TOMATO_SAUCE', price: 16 }];
 
-            
+        // runs through x items on page or specials etc to frontload what menu shows
+        // ** Currently only holding Pizza as Proof of connection
 
+        if (!displayedItems) {
+            displayedItems.forEach(element => {
+                displayedItems.push(
 
+                    <div key={displayedItems.index}>
+                        {displayedItems[0]}
+                        <h3>
+                            {displayedItems[0].item_Name}
+                        </h3>
+
+                    </div>
+                );
+            });
+
+            // Return items
+
+            return axios.post("/menu", displayedItems);
         }
-        
 
-        // item_id
-        // item_name
-        // item_type
-        // item_price
-        // item_quantity
-        // item_additions/toppings
 
-    })
+
+    }) */
+
+   
     
 
     useEffect(() => {

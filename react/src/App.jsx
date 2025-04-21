@@ -11,6 +11,7 @@ import MainNav from './components/MainNav/MainNav';
 import ProtectedRoute from './components/ProtectedRoute';
 
 import axios from 'axios';
+import MenuView from './views/MenuView/MenuView';
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -61,6 +62,7 @@ export default function App() {
           <main id="main-content">
             <Routes>
               <Route path="/" element={<HomeView />} />
+              <Route path="/menu" element={<MenuView />} />
               <Route path="/login" element={<LoginView onLogin={handleLogin} />} />
               <Route path="/logout" element={<LogoutView onLogout={handleLogout} />} />
               <Route path="/register" element={<RegisterView />} />
