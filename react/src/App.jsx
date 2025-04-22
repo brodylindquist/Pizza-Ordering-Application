@@ -6,7 +6,7 @@ import HomeView from './views/HomeView/HomeView';
 import LoginView from './views/LoginView/LoginView';
 import LogoutView from './views/LogoutView';
 import RegisterView from './views/RegisterView/RegisterView';
-import UserProfileView from './views/UserProfileView/UserProfileView';
+import EmployeeProfileView from './views/EmployeeProfileView/EmployeeProfileView';
 import MainNav from './components/MainNav/MainNav';
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -67,10 +67,10 @@ export default function App() {
               <Route path="/logout" element={<LogoutView onLogout={handleLogout} />} />
               <Route path="/register" element={<RegisterView />} />
               <Route
-                path="/userProfile"
+                path="/EmployeeProfile"
                 element={
                   <ProtectedRoute>
-                    <UserProfileView />
+                    <EmployeeProfileView />
                   </ProtectedRoute>
                 }
               />

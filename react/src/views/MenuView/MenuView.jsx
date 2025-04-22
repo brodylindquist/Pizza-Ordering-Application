@@ -10,58 +10,52 @@ export default function MenuView() {
     const [menuItems, setMenuItems] = useState([]);
  
     const [notification, setNotification] = useState(null);
-
-
-
-
-
     
- useEffect(() => {       
-    
-                
+ useEffect(() => {
+   MenuItemService.getAllMenuItems(menuItems)
+     .then((response) => {
+       setMenuItems(response.data);
 
-                MenuItemService.getAllMenuItems(menuItems)
-                .then((response)=>{
-                    
-                    setMenuItems(response.data);
-                    
-                    console.log(response.data);
-                })
-                .catch((error) => {
-                    console.log('failed to load items')
-        
-                 }, []); 
-                 
-                },[]);
-
- 
-
-    
+       console.log(response.data);
+     })
+     .catch((error) => {
+       console.log("failed to load items");
+     }, []);
+ }, []);
 
     return (
-        <div id='view-menu' className={styles.menuContainer}>
-            <h2 className={styles.menuTitle}> Our Menu</h2>
+      <div id="view-menu" className={styles.menuContainer}>
+        <h2 className={styles.menuTitle}> Our Menu</h2>
 
-            <Notification notification={notification} clearNotification={() => setNotification(null)} />
+        <Notification
+          notification={notification}
+          clearNotification={() => setNotification(null)}
+        />
 
-            <div className={styles.menuGrid}>
-                {menuItems.map((item) => (
-                    <div key={item.id} className={styles.menuCard}>
-                        <img src={item.image} alt={item.name} className={styles.menuImage} />
-                        <h3>{item.name}</h3>
-                        <p>{item.type}</p>
-                        <p>{item.size}</p>
-                        <p>{item.additions}</p>
-                        <p className={styles.price}>${item.price}</p>
-                        <button type="order" className={`btn-primary ${styles.menuOrderButton}`}>Order!</button>
-                    </div>
-                ))}
-                
+        <div className={styles.menuGrid}>
+          {menuItems.map((item) => (
+            <div key={item.id} className={styles.menuCard}>
+              <img
+                src={item.image}
+                alt={item.name}
+                className={styles.menuImage}
+              />
+              <h3>{item.name}</h3>
+              <p>{item.type}</p>
+              <p>{item.size}</p>
+              <p>{item.additions}</p>
+              <p className={styles.price}>${item.price}</p>
+              <button
+                type="order"
+                className={`btn-primary ${styles.menuOrderButton}`}
+              >
+                Order!
+              </button>
             </div>
-           
-
+          ))}
         </div>
-    )
+      </div>
+    );
 
 
 
