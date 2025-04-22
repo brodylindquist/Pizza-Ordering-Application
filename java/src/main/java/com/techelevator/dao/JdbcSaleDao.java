@@ -12,7 +12,11 @@ import org.springframework.jdbc.support.rowset.SqlRowSet;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
-public class JdbcSaleDao {
+import java.util.ArrayList;
+import java.util.List;
+
+@Component
+public class JdbcSaleDao implements SaleDao{
 
     private final JdbcTemplate jdbcTemplate;
 
@@ -25,8 +29,8 @@ public class JdbcSaleDao {
         Sale createdSale = new Sale();
 
         try {
-            String sql = "INSERT INTO sale(customer_id, address, status) VALUES (?, ?, ?);";
-            createdSale.setSaleId(jdbcTemplate.queryForObject(sql, int.class, newSale.getCustomerId(),
+            String sql = "INSERT INTO sale(address, status) VALUES (?, ?) RETURNING id;";
+            createdSale.setSaleId(jdbcTemplate.queryForObject(sql, int.class,
                     newSale.getAddress(),
                     newSale.getStatus()));
             return createdSale;
@@ -50,7 +54,7 @@ public class JdbcSaleDao {
             String sql = "SELECT * FROM sale WHERE id = ?";
             SqlRowSet result = jdbcTemplate.queryForRowSet(sql, id);
             if (result.next()){
-                mapToSale(result);
+                resultSale = mapToSale(result);
             }
             return resultSale;
         } catch (CannotGetJdbcConnectionException e) {
@@ -61,18 +65,49 @@ public class JdbcSaleDao {
     public void removeItemFromSale(int saleId, int itemId){
         Sale resultSale = null;
         try {
-            String sql = "DELETE FROM sale_item WHERE sale_id = ? AND item_id = ?";
-            SqlRowSet result = jdbcTemplate.queryForRowSet(sql, saleId, itemId);
+            String sql = "DELETE FROM item_sale WHERE sale_id = ? AND item_id = ?";
+            jdbcTemplate.update(sql, saleId, itemId);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         }
     }
 
+    public List<Sale> getPendingSales(){
+        List<Sale> resultSales = new ArrayList<>();
+        try {
+            String sql = "SELECT * FROM sale WHERE status = 'Pending'";
+            SqlRowSet result = jdbcTemplate.queryForRowSet(sql);
+            if (result.next()){
+                mapToSale(result);
+            }
+            return resultSales;
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+    }
+
+    public void completeSale(int id){
+        try {
+            String sql = "UPDATE sale SET status = 'Complete' WHERE id = ?";
+            jdbcTemplate.update(sql, id);
+            //payment stuff here
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+    }
+
+    public void cancelSale(int id){
+        try {
+            String sql = "UPDATE sale SET status = 'Cancelled' WHERE id = ?";
+            jdbcTemplate.update(sql, id);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+    }
 
     private Sale mapToSale(SqlRowSet sql){
         return new Sale(
                 sql.getInt("id"),
-                sql.getInt("customer_id"),
                 sql.getString("address"),
                 sql.getString("status")
         );

@@ -11,5 +11,6 @@ public interface IngredientDao {
     public List<Ingredient> getAllIngredients();
     public List<Ingredient> getEmptyIngredients();
     public List<Ingredient> getIngredientsByItemId(int itemId);
-    public List<Ingredient> addIngredientsToItem(Item item);
+    public List<Integer> addIngredientsToItem(Item item);
+    public List<Integer> getIngredientIdsByItemId(int itemId);
 }

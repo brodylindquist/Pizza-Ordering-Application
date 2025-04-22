@@ -8,6 +8,7 @@ import com.techelevator.model.Ingredient;
 import com.techelevator.model.Item;
 import com.techelevator.model.Sale;
 import com.techelevator.model.User;
+import jakarta.validation.constraints.Null;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -48,7 +49,8 @@ public class ItemController {
     }
 
     @RequestMapping(path = "/getItemByID/{id}", method = RequestMethod.GET)
-    public Item getItemById(@RequestParam int id){
+    public Item getItemById(@PathVariable int id){
+        System.out.println("request recieved");
         Item item = new Item();
         try {
             item = itemDao.getItemById(id);
@@ -60,7 +62,7 @@ public class ItemController {
         return item;
     }
 
-    @RequestMapping(path = "/CustomPizza", method = RequestMethod.GET)
+    @RequestMapping(path = "/CustomPizza", method = RequestMethod.POST)
     public Item createPizza(@RequestBody Item newPizza){
         Item createdPizza = createMenuItem(newPizza);
 
@@ -69,12 +71,13 @@ public class ItemController {
         return createdPizza;
     }
 
-    @RequestMapping(path = "/CreateMenuItem", method = RequestMethod.GET)
+    @RequestMapping(path = "/CreateMenuItem", method = RequestMethod.POST)
     public Item createMenuItem(@RequestBody Item newItem){
         Item createdItem = new Item();
         try {
             createdItem = itemDao.createMenuItem(newItem.getType(), newItem.getName(), newItem.getImg());
-            ingredientDao.addIngredientsToItem(newItem);
+            createdItem.setIngredients(ingredientDao.getIngredientIdsByItemId(createdItem.getId()));
+            ingredientDao.addIngredientsToItem(createdItem);
         }
         catch (DaoException e) {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
@@ -85,21 +88,29 @@ public class ItemController {
 
     @RequestMapping(path = "/createSale", method = RequestMethod.POST)
     public Sale createSale(@RequestBody Sale newSale){
-        saleDao.createSale(newSale);
-        for (Item item : newSale.getItems()){
-            saleDao.linkSaleToItems(newSale, item);
+         Sale createdSale = saleDao.createSale(newSale);
+         createdSale.setItems(newSale.getItems());
+        try {
+            for (Item item : createdSale.getItems()) {
+                saleDao.linkSaleToItems(createdSale, item);
+            }
+        } catch (NullPointerException e) {
+
         }
-        return newSale;
+        return createdSale;
     }
 
-    @RequestMapping(path = "/{saleId}/addItem", method = RequestMethod.POST)
-    public Sale addItemToSale(@RequestBody Item newItem, @RequestParam int saleId){
-        saleDao.linkSaleToItems(saleDao.getSaleById(saleId), newItem);
+    @RequestMapping(path = "/{saleId}/addItem", method = RequestMethod.POST)        //for custom pizzas
+    public Sale addItemToSale(@RequestBody Item newItem, @PathVariable int saleId){
+        if (saleDao.getSaleById(saleId) != null) {
+            newItem = createMenuItem(newItem);
+            saleDao.linkSaleToItems(saleDao.getSaleById(saleId), newItem);
+        }
         return saleDao.getSaleById(saleId);
     }
 
     @RequestMapping(path = "/{saleId}/removeItem/{itemId}", method = RequestMethod.DELETE)
-    public Sale removeItemFromSale(@RequestParam int saleId, @RequestParam int itemId){
+    public Sale removeItemFromSale(@PathVariable int saleId, @PathVariable int itemId){
         saleDao.removeItemFromSale(saleId, itemId);
         return saleDao.getSaleById(saleId);
     }
@@ -115,18 +126,20 @@ public class ItemController {
     }
 
     @RequestMapping(path = "/{saleId}/checkout", method = RequestMethod.PUT)
-    public Sale checkout(@RequestParam int saleId){
-        Sale sale = saleDao.getSaleById(saleId);
-        sale.setStatus("Complete");
-        //payment stuff goes here
-        return sale;
+    public Sale checkout(@PathVariable int saleId){
+        saleDao.completeSale(saleId);
+        return saleDao.getSaleById(saleId);
     }
 
     @RequestMapping(path = "/{saleId}/cancel", method = RequestMethod.PUT)
-    public Sale cancelSale(@RequestParam int saleId){
-        Sale sale = saleDao.getSaleById(saleId);
-        sale.setStatus("Cancelled");
-        return sale;
+    public Sale cancelSale(@PathVariable int saleId){
+        saleDao.cancelSale(saleId);
+        return saleDao.getSaleById(saleId);
+    }
+
+    @RequestMapping(path = "/pending", method = RequestMethod.GET)
+    public List<Sale> pendingSales(){
+        return saleDao.getPendingSales();
     }
 
     @RequestMapping(path = "/homePic", method = RequestMethod.GET)

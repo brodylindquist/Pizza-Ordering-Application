@@ -15,7 +15,8 @@ import com.techelevator.model.Ingredient;
 import java.util.ArrayList;
 import java.util.List;
 
-public class JdbcIngredientDao {
+@Component
+public class JdbcIngredientDao implements IngredientDao{
 
     private final JdbcTemplate jdbcTemplate;
 
@@ -69,6 +70,23 @@ public class JdbcIngredientDao {
         }
     }
 
+    public List<Integer> getIngredientIdsByItemId(int itemId){
+        List<Integer> ingredients = new ArrayList<>();
+        String sql = "SELECT ing.id FROM item it " +
+                "JOIN item_ingredient ii ON it.id = ii.item_id " +
+                "JOIN ingredient in ON ing.id = ii.ingredient_id " +
+                "WHERE it.id = ?";
+        try {
+            SqlRowSet result = jdbcTemplate.queryForRowSet(sql, itemId);
+            while(result.next()){
+                ingredients.add(result.getInt("id"));
+            }
+            return ingredients;
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+    }
+
     public Ingredient getIngredientById(int id){
         String sql = "SELECT * FROM ingredient WHERE id = ?";
         Ingredient ingredient = null;
@@ -94,6 +112,8 @@ public class JdbcIngredientDao {
             return item.getIngredients();
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
+        } catch (NullPointerException e) {
+            return new ArrayList<Integer>();
         }
     }
 
@@ -101,7 +121,7 @@ public class JdbcIngredientDao {
         return new Ingredient(
                 sql.getInt("id"),
                 sql.getString("name"),
-                sql.getInt("price"),
+                sql.getDouble("price"),
                 sql.getInt("quantity")
         );
     }

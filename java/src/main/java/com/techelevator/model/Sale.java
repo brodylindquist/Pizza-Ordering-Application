@@ -7,17 +7,16 @@ public class Sale {
 
 
     int saleId;
-    int customerId;
     String address;
     List<Item> items;
     String status;
 
 
-    public Sale(int saleId, int custId, String address, String status) {
+    public Sale(int saleId, String address, String status) {
         this.saleId = saleId;
-        this.customerId = custId;
         this.address = address;
         this.status = status;
+        this.items = items;
     }
 
     public Sale() {
@@ -28,9 +27,6 @@ public class Sale {
         return saleId;
     }
 
-    public int getCustomerId() {
-        return customerId;
-    }
 
     public String getAddress() {
         return address;
@@ -51,5 +47,9 @@ public class Sale {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public void setItems(List<Item> items) {
+        this.items = items;
     }
 }

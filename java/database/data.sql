@@ -6,8 +6,8 @@ INSERT INTO users (user_id, username, password_hash, role) VALUES (2, 'admin', '
 INSERT INTO users (user_id, username, password_hash, role) VALUES (3, 'Usertest', '$2a$08$UkVvwpULis18S19S5pZFn.YHPZt3oaqHZnDwqbCW9pft6uFtkXKDC', 'ROLE_USER');
 
 
-INSERT INTO sale (user_id ) VALUES (1);
-INSERT INTO sale (user_id, address) VALUES (1, 'The moon');
+INSERT INTO sale () VALUES (1);
+INSERT INTO sale (address) VALUES (1, 'The moon');
 
 INSERT INTO item (type) VALUES ('S');
 INSERT INTO item (type) VALUES ('M');

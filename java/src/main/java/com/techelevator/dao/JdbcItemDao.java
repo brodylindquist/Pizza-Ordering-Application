@@ -42,7 +42,11 @@ public class JdbcItemDao implements ItemDao {
     public Item getItemById(int id){
         try {
             String sql = "SELECT * FROM item WHERE id = ?";
-            return jdbcTemplate.queryForObject(sql, Item.class, id);
+            SqlRowSet result = jdbcTemplate.queryForRowSet(sql, id);
+            if (result.next()){
+                return mapRowToItem(result);
+            }
+            return null;
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         }

@@ -13,12 +13,9 @@ CREATE TABLE users (
 
 CREATE TABLE sale(
 	id SERIAL,
-	user_id INTEGER,
 	address VARCHAR(75),
-	item VARCHAR(50),
 	status VARCHAR(10),
 	CONSTRAINT PK_sale PRIMARY KEY (id),
-	CONSTRAINT FK_sale_user FOREIGN KEY (user_id) REFERENCES users(user_id)
 );
 
 

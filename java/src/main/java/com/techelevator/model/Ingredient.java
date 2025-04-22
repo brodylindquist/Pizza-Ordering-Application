@@ -4,10 +4,10 @@ public class Ingredient {
 
     int id;
     String name;
-    int price;
+    double price;
     int quantity;
 
-    public Ingredient(int topping_id, String name, int topping_price, int quantity){
+    public Ingredient(int topping_id, String name, double topping_price, int quantity){
         this.id = topping_id;
         this.name = name;
         this.price = topping_price;
@@ -22,7 +22,7 @@ public class Ingredient {
         return name;
     }
 
-    public int getPrice() {
+    public double getPrice() {
         return price;
     }
 
