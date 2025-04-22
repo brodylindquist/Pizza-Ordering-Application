@@ -12,7 +12,8 @@ import org.springframework.jdbc.support.rowset.SqlRowSet;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
-public class JdbcSaleDao {
+@Component
+public class JdbcSaleDao implements SaleDao{
 
     private final JdbcTemplate jdbcTemplate;
 

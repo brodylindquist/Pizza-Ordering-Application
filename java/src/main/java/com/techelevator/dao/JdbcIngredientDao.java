@@ -15,7 +15,8 @@ import com.techelevator.model.Ingredient;
 import java.util.ArrayList;
 import java.util.List;
 
-public class JdbcIngredientDao {
+@Component
+public class JdbcIngredientDao implements IngredientDao{
 
     private final JdbcTemplate jdbcTemplate;
 
