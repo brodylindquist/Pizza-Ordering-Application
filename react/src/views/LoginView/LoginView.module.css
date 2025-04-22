@@ -1,34 +1,47 @@
-.login-page { 
+.login-page{
     height: 100vh;
     display: flex;
-    align-items:center;
+    align-items: center;
     justify-content: center;
     margin: 0%;
-    background: linear-gradient(to bottom right, #808283, #e6e1e1); ;
+    background: linear-gradient(to bottom right, #fff, #e6e1e1);
 }
+
+#view-login{
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    min-width: 350px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 
 .formControl{
     margin-bottom: 1rem;
     display: flex;
     flex-direction: column;
+    align-items: center;
 }
 
 .formControl label{
-   margin-bottom: 0.5rem;
-   font-weight: bold;
-   display: block;
-   text-align: center;
-   
-
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    display: block;
+    text-align: center;
+    color: #333;
 }
 
-/*fix h2 */
-
 .formControl input{
-    padding:0.5rem;
+    padding: 0.5rem;
     font-size: 1rem;
     border-radius: 4px;
     border: 1px solid #ccc;
+    width: 100%;
+    max-width: 250px;
 }
 
 .formButton{
@@ -40,12 +53,12 @@
     border: none;
     border-radius: 4px;
     cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
-.fromButton:hover{
+.formButton:hover{
     background-color: #0056b3;
 }
-
 
 
 

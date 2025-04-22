@@ -10,51 +10,52 @@ export default function MenuView() {
  
     const [notification, setNotification] = useState(null);
 
-        //https://medium.com/software-development-turkey/using-async-await-with-axios-edf8a0fed4b1
+    const populateMenuPage = () => {
+        const displayedItems = [{
+            id: 1,
+            name: 'Pepperoni Pizza',
+            type: 'pizza',
+            size: 'large',
+            additions: 'pepperoni, cheese',
+            price: 16,
+            image: 'src/assets/images/pep-pizza.png'
+        }];
 
-   
-    /* populateMenuPage(() => {
-        // Requests a Array of items to populate the menu page
-        // displayedItems should contain x amount of item models
-        // ** Starting with a single item in the array which is Pepperoni Pizza w id of 1"
-
-        const displayedItems = [{ id: 1, name: 'Pepperoni Pizza', type: 'PIZZA', size: 'LARGE', additions: 'PEPPERONI, CHEESE, TOMATO_SAUCE', price: 16 }];
-
-        // runs through x items on page or specials etc to frontload what menu shows
-        // ** Currently only holding Pizza as Proof of connection
-
-        if (!displayedItems) {
-            displayedItems.forEach(element => {
-                displayedItems.push(
-
-                    <div key={displayedItems.index}>
-                        {displayedItems[0]}
-                        <h3>
-                            {displayedItems[0].item_Name}
-                        </h3>
-
-                    </div>
-                );
-            });
-
-            // Return items
-
-            return axios.post("/menu", displayedItems);
-        }
+        setMenuItems(displayedItems);
+    };
 
 
+useEffect(() => {
+    populateMenuPage();
+}, []);
 
-    }) */
-
-   
     
 
-    useEffect(() => {
-        const fakeData = [
-            { id: 1, name: 'Pizza', description: 'Delicious cheese pizza', price: 9.99, image: 'https://example.com/pizza.jpg' },
-        ];
-        setMenuItems(fakeData);
-        /* MenuItemService.getAllMenuItems()
+ /*        useEffect(() => {
+        async function populateMenuPage() {
+            try {
+                
+                const response = await axios.get('/menu');
+                const fetchedItems = response.data;
+
+                const displayedItems = [];
+                if (fetchedItems && fetchedItems.length > 0) {
+                    fetchedItems.forEach(item => {
+                        displayedItems.push(item);
+                    });
+                }
+                setMenuItems(dsiplayedItems);
+            } catch (error) {
+                console.error('Failed to load menu');
+                setNotification('Could not load menu');
+            }
+        }
+        populateMenuPage();
+    }, []); */ 
+
+/*     function seeMenuPage() { 
+        setMenuItems(true);
+         MenuItemService.getAllMenuItems()
             .then((response) => {
                 setMenuItems(response.data);
             })
@@ -63,8 +64,10 @@ export default function MenuView() {
                     type: 'error',
                     message: "Failed to load menu."
                 });
-            }); */
-    }, []);
+            }); 
+    } */    
+
+    
 
     return (
         <div id='view-menu' className={styles.menuContainer}>
@@ -77,8 +80,11 @@ export default function MenuView() {
                     <div key={item.id} className={styles.menuCard}>
                         <img src={item.image} alt={item.name} className={styles.menuImage} />
                         <h3>{item.name}</h3>
-                        <p>{item.description}</p>
+                        <p>{item.type}</p>
+                        <p>{item.size}</p>
+                        <p>{item.additions}</p>
                         <p className={styles.price}>${item.price.toFixed(2)}</p>
+                        <button type="order" className={`btn-primary ${styles.menuOrderButton}`}>Order!</button>
                     </div>
                 ))}
                 
@@ -87,6 +93,8 @@ export default function MenuView() {
 
         </div>
     )
+
+
 
     
 
