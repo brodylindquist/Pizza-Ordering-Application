@@ -12,12 +12,11 @@ import org.springframework.jdbc.support.rowset.SqlRowSet;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
-<<<<<<< HEAD
+
 import java.util.ArrayList;
 import java.util.List;
 
-=======
->>>>>>> a10d8f53a4e3f823bba03399c7bdcc67df8d9e52
+
 @Component
 public class JdbcSaleDao implements SaleDao{
 
