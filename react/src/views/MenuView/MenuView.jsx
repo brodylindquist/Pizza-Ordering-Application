@@ -3,6 +3,7 @@ import styles from './MenuView.module.css';
 import Notification from '../../components/Notification/Notification';
 
 import axios  from 'axios';
+import MenuItemService from '../../services/MenuItemService';
 
 export default function MenuView() {
     
@@ -10,62 +11,30 @@ export default function MenuView() {
  
     const [notification, setNotification] = useState(null);
 
-    const populateMenuPage = () => {
-        const displayedItems = [{
-            id: 1,
-            name: 'Pepperoni Pizza',
-            type: 'pizza',
-            size: 'large',
-            additions: 'pepperoni, cheese',
-            price: 16,
-            image: 'src/assets/images/pep-pizza.png'
-        }];
-
-        setMenuItems(displayedItems);
-    };
 
 
-useEffect(() => {
-    populateMenuPage();
-}, []);
+
 
     
-
- /*        useEffect(() => {
-        async function populateMenuPage() {
-            try {
+ useEffect(() => {       
+    
                 
-                const response = await axios.get('/menu');
-                const fetchedItems = response.data;
 
-                const displayedItems = [];
-                if (fetchedItems && fetchedItems.length > 0) {
-                    fetchedItems.forEach(item => {
-                        displayedItems.push(item);
-                    });
-                }
-                setMenuItems(dsiplayedItems);
-            } catch (error) {
-                console.error('Failed to load menu');
-                setNotification('Could not load menu');
-            }
-        }
-        populateMenuPage();
-    }, []); */ 
+                MenuItemService.getAllMenuItems(menuItems)
+                .then((response)=>{
+                    
+                    setMenuItems(response.data);
+                    
+                    console.log(response.data);
+                })
+                .catch((error) => {
+                    console.log('failed to load items')
+        
+                 }, []); 
+                 
+                },[]);
 
-/*     function seeMenuPage() { 
-        setMenuItems(true);
-         MenuItemService.getAllMenuItems()
-            .then((response) => {
-                setMenuItems(response.data);
-            })
-            .catch((error) => {
-                setNotification({
-                    type: 'error',
-                    message: "Failed to load menu."
-                });
-            }); 
-    } */    
+ 
 
     
 
@@ -83,7 +52,7 @@ useEffect(() => {
                         <p>{item.type}</p>
                         <p>{item.size}</p>
                         <p>{item.additions}</p>
-                        <p className={styles.price}>${item.price.toFixed(2)}</p>
+                        <p className={styles.price}>${item.price}</p>
                         <button type="order" className={`btn-primary ${styles.menuOrderButton}`}>Order!</button>
                     </div>
                 ))}

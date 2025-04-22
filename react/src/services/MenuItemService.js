@@ -1,12 +1,12 @@
 import axios from "axios";
 
-const MenuItemService = {
+export default {
   getAllMenuItems() {
-    return axios.get("/menu");
+    return axios.get("/Pizzas/AllItems");
   },
 
   getMenuItem(id) {
-    return axios.get(`/menu/${id}`);
+    return axios.get(`/Pizzas/getItemByID/${id}`);
   },
 
   addMenuItem(item) {
