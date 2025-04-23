@@ -71,6 +71,7 @@ public class ItemController {
         return createdPizza;
     }
 
+
     @RequestMapping(path = "/CreateMenuItem", method = RequestMethod.POST)
     public Item createMenuItem(@RequestBody Item newItem){
         Item createdItem = new Item();
@@ -118,6 +119,7 @@ public class ItemController {
     public double getSalePrice(Sale sale) {
         double sum = 0.00;
         for (Item item : sale.getItems()){
+            sum += item.getItemPrice();
             for (Ingredient ingredient : ingredientDao.getIngredientsByItemId(item.getId())){
                 sum += ingredient.getPrice();
             }

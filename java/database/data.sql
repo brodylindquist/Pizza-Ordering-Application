@@ -6,17 +6,29 @@ INSERT INTO users (user_id, username, password_hash, role) VALUES (2, 'admin', '
 INSERT INTO users (user_id, username, password_hash, role) VALUES (3, 'Usertest', '$2a$08$UkVvwpULis18S19S5pZFn.YHPZt3oaqHZnDwqbCW9pft6uFtkXKDC', 'ROLE_USER');
 
 
-INSERT INTO sale () VALUES (1);
-INSERT INTO sale (address) VALUES (1, 'The moon');
+INSERT INTO sale (address) VALUES ('The stars');
+INSERT INTO sale (address) VALUES ('The moon');
 
 INSERT INTO item (type) VALUES ('S');
 INSERT INTO item (type) VALUES ('M');
 INSERT INTO item (type) VALUES ('L');
-INSERT INTO item (type, name) VALUES ('L','Deluxe');
 
-INSERT INTO item (type, name) VALUES ('Wings', 'Buffalo Wings');
-INSERT INTO item (type, name) VALUES ('Other', 'Breadsticks');
-INSERT INTO item (type, name) VALUES ('Drink', 'Water');
+INSERT INTO item (type, name, price) VALUES ('L','Deluxe', 15.50);
+INSERT INTO item (type, name, price) VALUES ('M','Deluxe', 12.50);
+INSERT INTO item (type, name, price) VALUES ('S','Deluxe', 10.50);
+INSERT INTO item (type, name, price) VALUES ('L', 'Pepperoni', 15.50);
+INSERT INTO item (type, name, price) VALUES ('M', 'Pepperoni', 12.50);
+INSERT INTO item (type, name, price) VALUES ('S', 'Pepperoni', 10.50);
+INSERT INTO item (type, name, price) VALUES ('L', 'Cheese', 15.50);
+INSERT INTO item (type, name, price) VALUES ('M', 'Cheese', 12.50);
+INSERT INTO item (type, name, price) VALUES ('S', 'Cheese', 10.50);
+INSERT INTO item (type, name, price) VALUES ('L', 'Margarita ', 15.50);
+INSERT INTO item (type, name, price) VALUES ('M', 'Margarita ', 12.50);
+INSERT INTO item (type, name, price) VALUES ('S', 'Margarita ', 10.50);
+
+INSERT INTO item (type, name, price) VALUES ('Wings', 'Buffalo Wings', 10.50);
+INSERT INTO item (type, name, price) VALUES ('Other', 'Breadsticks', 5.50);
+INSERT INTO item (type, name, price) VALUES ('Drink', 'Water', 2.00) ;
 
 INSERT INTO ingredient (name, price, quantity) VALUES ('Pepperoni', 5.00, 15);
 INSERT INTO ingredient (name, price, quantity) VALUES ('Bacon', 2.00, 12);

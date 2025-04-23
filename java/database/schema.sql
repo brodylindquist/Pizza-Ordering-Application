@@ -15,7 +15,7 @@ CREATE TABLE sale(
 	id SERIAL,
 	address VARCHAR(75),
 	status VARCHAR(10),
-	CONSTRAINT PK_sale PRIMARY KEY (id),
+	CONSTRAINT PK_sale PRIMARY KEY (id)
 );
 
 
@@ -24,6 +24,7 @@ CREATE TABLE item(
     id SERIAL,
 	name VARCHAR(20),
 	type CHARACTER VARYING(25),
+	price FLOAT,
 	img varchar(100),
 	CONSTRAINT PK_item PRIMARY KEY (id)
 );
