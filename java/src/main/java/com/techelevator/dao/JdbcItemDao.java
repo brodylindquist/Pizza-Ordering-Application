@@ -66,19 +66,19 @@ public class JdbcItemDao implements ItemDao {
             };
 
             int id = jdbcTemplate.queryForObject(sql, int.class, type, name, price);
-            return new Item(id, type, name);
+            return new Item(id, type, name, price);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         }
     }
 
     @Override
-    public Item createMenuItem(String type, String name, String img){
+    public Item createMenuItem(String type, String name, String img, Double price){
         try {
             String sql = "INSERT INTO item (type, name, img) " +
                     "VALUES (?, ?, ?) RETURNING id";
-            int id = jdbcTemplate.queryForObject(sql, int.class, type, name, img);
-            return new Item(id, type, name);
+            int id = jdbcTemplate.queryForObject(sql, int.class, type, name, img, price);
+            return new Item(id, type, name, price);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         }
@@ -90,7 +90,8 @@ public class JdbcItemDao implements ItemDao {
         return new Item(
                 result.getInt("id"),
                 result.getString("type"),
-                result.getString("name")
+                result.getString("name"),
+                result.getDouble("price")
         );
     }
 }
