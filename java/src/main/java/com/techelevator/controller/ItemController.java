@@ -76,7 +76,7 @@ public class ItemController {
         Item createdItem = new Item();
         try {
             createdItem = itemDao.createMenuItem(newItem.getType(), newItem.getName(), newItem.getImg());
-            createdItem.setIngredients(ingredientDao.getIngredientIdsByItemId(createdItem.getId()));
+            createdItem.setIngredients(newItem.getIngredients());
             ingredientDao.addIngredientsToItem(createdItem);
         }
         catch (DaoException e) {

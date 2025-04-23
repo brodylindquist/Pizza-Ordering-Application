@@ -57,7 +57,7 @@ public class JdbcIngredientDao implements IngredientDao{
         List<Ingredient> ingredients = new ArrayList<>();
         String sql = "SELECT ing.id, ing.name, ing.price, ing.quantity FROM item it " +
                 "JOIN item_ingredient ii ON it.id = ii.item_id " +
-                "JOIN ingredient in ON ing.id = ii.ingredient_id " +
+                "JOIN ingredient ing ON ing.id = ii.ingredient_id " +
                 "WHERE it.id = ?";
         try {
             SqlRowSet result = jdbcTemplate.queryForRowSet(sql, itemId);
@@ -74,7 +74,7 @@ public class JdbcIngredientDao implements IngredientDao{
         List<Integer> ingredients = new ArrayList<>();
         String sql = "SELECT ing.id FROM item it " +
                 "JOIN item_ingredient ii ON it.id = ii.item_id " +
-                "JOIN ingredient in ON ing.id = ii.ingredient_id " +
+                "JOIN ingredient ing ON ing.id = ii.ingredient_id " +
                 "WHERE it.id = ?";
         try {
             SqlRowSet result = jdbcTemplate.queryForRowSet(sql, itemId);
