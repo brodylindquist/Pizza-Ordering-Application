@@ -62,6 +62,18 @@ public class ItemController {
         return item;
     }
 
+    @RequestMapping(path = "/AllIngredients", method = RequestMethod.GET)
+    public List <Ingredient> getIngredientsList(){
+        List<Ingredient> ingredients = new ArrayList<>();
+        try {
+            ingredients = ingredientDao.getAllIngredients();
+        }
+        catch (DaoException e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+        }
+        return ingredients;
+    }
+
     @RequestMapping(path = "/CustomPizza", method = RequestMethod.POST)
     public Item createPizza(@RequestBody Item newPizza){
         Item createdPizza = createMenuItem(newPizza);
@@ -76,7 +88,7 @@ public class ItemController {
     public Item createMenuItem(@RequestBody Item newItem){
         Item createdItem = new Item();
         try {
-            createdItem = itemDao.createMenuItem(newItem.getType(), newItem.getName(), newItem.getImg());
+            createdItem = itemDao.createMenuItem(newItem.getType(), newItem.getName(), newItem.getImg(), newItem.getItemPrice());
             createdItem.setIngredients(newItem.getIngredients());
             ingredientDao.addIngredientsToItem(createdItem);
         }
