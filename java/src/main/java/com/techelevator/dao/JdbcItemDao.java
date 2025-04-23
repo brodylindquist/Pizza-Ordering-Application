@@ -54,9 +54,18 @@ public class JdbcItemDao implements ItemDao {
     @Override
     public Item createCustomItem(String type, String name){
         try {
-            String sql = "INSERT INTO item (type, name) " +
-                    "VALUES (?, ?) RETURNING id";
-            int id = jdbcTemplate.queryForObject(sql, int.class, type, name);
+            String sql = "INSERT INTO item (type, name, price) " +
+                    "VALUES (?, ?, ?) RETURNING id";
+
+            double price = 0;
+            price = switch (type) {
+                case "S" -> 8.00;
+                case "M" -> 10.00;
+                case "L" -> 12.00;
+                default -> 0;
+            };
+
+            int id = jdbcTemplate.queryForObject(sql, int.class, type, name, price);
             return new Item(id, type, name);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);

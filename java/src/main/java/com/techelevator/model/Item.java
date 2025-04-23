@@ -6,18 +6,20 @@ public class Item {
    private int id;
    private String type;
    private String name;
+   private Double price;
    private List<Integer> ingredients;
    String img;
 
-    public Item(int itemId, String type, String name, List<Integer> ingredients) {
-        this(itemId, type, name);
+    public Item(int itemId, String type, String name, Double price, List<Integer> ingredients) {
+        this(itemId, type, name, price);
         this.ingredients = ingredients;
     }
 
-    public Item(int itemId, String type, String name) {
+    public Item(int itemId, String type, String name, Double price) {
         this.id = itemId;
         this.type = type;
         this.name = name;
+        this.price = price;
     }
 
     public Item(){
@@ -34,6 +36,10 @@ public class Item {
 
     public String getName() {
         return name;
+    }
+
+    public double getItemPrice() {
+        return price;
     }
 
     public String getImg() {
