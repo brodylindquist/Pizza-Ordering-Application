@@ -4,16 +4,19 @@ import Notification from '../../components/Notification/Notification';
 
 import axios  from 'axios';
 import MenuItemService from '../../services/MenuItemService';
+import MenuIngredientService from '../../services/MenuIngredientService';
 
 export default function MenuView() {
     
     const [menuItems, setMenuItems] = useState([]);
  
     const [notification, setNotification] = useState(null);
+
+    const [menuIngredients, setMenuIngredients] = useState([]);
     
  useEffect(() => {
    MenuItemService.getAllMenuItems(menuItems)
-     .then((response) => {
+      .then((response) => {
        setMenuItems(response.data);
 
        console.log(response.data);
@@ -21,7 +24,20 @@ export default function MenuView() {
      .catch((error) => {
        console.log("failed to load items");
      }, []);
+     
  }, []);
+ useEffect(() => {
+  MenuIngredientService.getAllMenuIngredients(menuIngredients)
+     .then((response) => {
+      setMenuIngredients(response.data);
+
+      console.log(response.data);
+    })
+    .catch((error) => {
+      console.log("failed to load ingredients");
+    }, []);
+    
+}, []);
 
     return (
       <div id="view-menu" className={styles.menuContainer}>

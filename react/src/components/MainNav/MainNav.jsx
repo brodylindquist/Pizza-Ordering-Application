@@ -13,7 +13,7 @@ export default function MainNav() {
       {user ? (
         <>
           <div className="nav-link">
-            <NavLink to="/userProfile">
+            <NavLink to="/employeeProfile">
               Profile
             </NavLink>
           </div>

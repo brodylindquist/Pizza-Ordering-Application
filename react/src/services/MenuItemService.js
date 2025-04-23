@@ -10,14 +10,11 @@ export default {
   },
 
   addMenuItem(item) {
-    return axios.post("/menu", item);
+    return axios.post("/Pizzas/CreateMenuItem", item);
   },
 
   updateMenuItem(id, item) {
     return axios.put(`/menu/${id}`, item);
   },
 
-  deleteMenuItem(id) {
-    return axios.delete(`/menu/${id}`);
-  },
 };
