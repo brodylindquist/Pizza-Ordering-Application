@@ -17,6 +17,11 @@
     color: #666;
 }
 
+.imgGrid{
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
 
 
 
