@@ -26,6 +26,7 @@ CREATE TABLE item(
 	type CHARACTER VARYING(25),
 	price FLOAT,
 	img varchar(100),
+	specialty VARCHAR(5),
 	CONSTRAINT PK_item PRIMARY KEY (id)
 );
 
