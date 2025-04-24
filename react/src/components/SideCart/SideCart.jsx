@@ -3,10 +3,9 @@ import { Link } from 'react-router-dom';
 import styles from './SideCart.module.css';
 
 
-
-export default function Sidecart({isVisible, cartItems, onUpdateQuantity}) {
+export default function SideCart({isVisible, cartItems, onUpdateQuantity}) {
     const calculateTotal = () => {
-        return cartItems.reduct((total, item) => total + (item.price * item.quantity), 0);
+        return cartItems.reduce((total, item) => total + (item.price * item.quantity), 0);
      };
 
     return (

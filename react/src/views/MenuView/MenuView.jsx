@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import styles from "./MenuView.module.css";
 import Notification from "../../components/Notification/Notification";
-import Sidecart from "../../components/SideCart/SideCart";
+import SideCart from '../../components/SideCart/SideCart';
 import axios from "axios";
 import MenuItemService from "../../services/MenuItemService";
 import MenuIngredientService from "../../services/MenuIngredientService";
@@ -29,6 +29,9 @@ export default function MenuView() {
     });
     setIsCartVisible(true);
   };
+
+  
+
 
   useEffect(() => {
     MenuItemService.getAllMenuItems(menuItems)
@@ -61,6 +64,11 @@ export default function MenuView() {
         notification={notification}
         clearNotification={() => setNotification(null)}
       />
+
+      <SideCart
+        isVisible={isCartVisible}
+        cartItems={cartItems}
+        />
 
       <div className={styles.menuGrid}>
         {menuItems.map((item) => (
