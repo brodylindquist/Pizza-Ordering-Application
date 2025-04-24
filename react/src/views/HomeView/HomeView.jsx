@@ -2,11 +2,12 @@ import { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { UserContext } from '../../context/UserContext';
 import  styles from './HomeView.module.css';
+import Slider from '../../components/HomeSlides/Slider';
 
 
 export default function HomeView() {
   const user = useContext(UserContext);
-  const imgPath = 'src/assets/images/chefftossing.jpg';
+ 
 
 
   return (
@@ -15,8 +16,8 @@ export default function HomeView() {
       <br />
       <p className={styles.homeSlogan}>Get Sauced!</p>
       <p className={styles.homeJoke}>No Pinapple on Pizza Allowed Here!</p>
-      <div id='homeImg' className={styles.imgGrid}></div>
-      <img className='home-pictures' src={imgPath} alt='dynamic image'></img>
+      <Slider/>
+      
      
      
     </div>
