@@ -21,7 +21,7 @@ import java.util.Collections;
 import java.util.List;
 
 
-@PreAuthorize("isAuthenticated()")
+//@PreAuthorize("isAuthenticated()")
 @RestController
 @CrossOrigin
 @RequestMapping(path = "/Pizzas")
