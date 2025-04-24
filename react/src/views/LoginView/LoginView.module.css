@@ -1,70 +1,98 @@
-.login-page{
-    height: 100vh;
+.login-page {
     display: flex;
-    align-items: center;
     justify-content: center;
-    margin: 0%;
+    min-height: 80vh;
+    padding: 2rem;
     background: linear-gradient(to bottom right, #fff, #e6e1e1);
-}
-
-
-#view-login{
+  }
+ 
+  .loginContainer {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  .loginContainer h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+  }
+  
+  #view-login {
     background-color: white;
     padding: 2rem;
     border-radius: 8px;
-    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
     min-width: 350px;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-}
-
-.login-page h2{
-    margin-bottom: 1.5rem;
-}
-
-
-.formControl{
-    margin-bottom: 1rem;
+  }
+  
+  .loginForm {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    gap: 1rem;
+  }
+  
+  .formControl {
+    margin-bottom: 1rem;
+  }
+  
+  .formControl label {
     width: 100%;
-}
-
-.formControl label{
-    margin-bottom: 0.5rem;
-    font-weight: bold;
-    display: block;
-    text-align: center;
-    color: #333;
-}
-
-.formControl input{
-    padding: 0.5rem;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+  
+  .formControl input {
+    padding: 0.8rem;
     font-size: 1rem;
     border-radius: 4px;
-    border: 1px solid #ccc;
+    border: 1px solid #ddd;
     width: 100%;
-    max-width: 250px;
-}
-
-.formButton{
-    margin-top: 1rem;
-    padding: 0.75rem 2rem;
-    background-color: #007bff;
+  }
+  
+  .formControl input:focus {
+    border-color: #0066ff;
+    outline: none;
+  }
+  
+  .loginButton {
+    background-color: #0066ff;
     color: white;
-    font-weight: bold;
+    padding: 0.8rem;
     border: none;
     border-radius: 4px;
+    font-size: 1rem;
     cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.formButton:hover{
-    background-color: #0056b3;
-}
+    transition: background-color 0.2s;
+  }
+  
+  .loginButton:hover {
+    background-color: #0052cc;
+  }
+  
+  .registerLink {
+    text-align: center;
+    margin-top: 1rem;
+  }
+  
+  .registerLink a {
+    color: #0066ff;
+    text-decoration: none;
+  }
+  
+  .registerLink a:hover {
+    text-decoration: underline;
+  }
+  
 
 
 

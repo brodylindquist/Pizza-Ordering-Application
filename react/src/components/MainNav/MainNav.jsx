@@ -26,6 +26,11 @@ export default function MainNav() {
             <NavLink to="/OrderStatus">
               Order Status
             </NavLink>
+            <div className='nav-link'>
+              <NavLink to="/Checkout">
+                Checkout
+              </NavLink>
+          </div>
           </div>
         </>
       ) : (

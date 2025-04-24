@@ -45,27 +45,44 @@ export default function LoginView({ onLogin }) {
 
   return (
     <div id="view-login" className={styles.loginPage}>
-      <h2>Login</h2>
+      <div className={styles.loginContainer}>
+        <h2>Login</h2>
+        <Notification notification={notification} clearNotification={() => setNotification(null)} />
+        <form onSubmit={handleSubmit} className={styles.loginForm}>
+          <div className={styles.formControl}>
+            <input 
+              type="text" 
+              id="username" 
+              value={username} 
+              placeholder="Username"
+              required 
+              autoFocus 
+              autoComplete="username"
+              onChange={event => setUsername(event.target.value)} 
+            />
+          </div>
 
-      <Notification notification={notification} clearNotification={() => setNotification(null)} />
+          <div className={styles.formControl}>
+            <input 
+              type="password" 
+              id="password" 
+              value={password} 
+              placeholder="Password"
+              required
+              onChange={event => setPassword(event.target.value)} 
+            />
+          </div>
 
-      <form onSubmit={handleSubmit}>
-
-        <div className={styles.formControl}>
-          <label htmlFor="username">Username:</label>
-          <input type="text" id="username" value={username} size="50" required autoFocus autoComplete="username"
-              onChange={ event => setUsername(event.target.value)} />
-        </div>
-
-        <div className={styles.formControl}>
-          <label htmlFor="password">Password:</label>
-          <input type="password" id="password" value={password} size="50" required
-              onChange={ event => setPassword(event.target.value)} />
-        </div>
-
-        <button type="submit" className={`btn-primary ${styles.formButton}`}>Sign in</button>
-        <Link to="/register">New? Register here!</Link>
-      </form>
+          <button type="submit" className={styles.loginButton}>
+            Sign in
+          </button>
+          
+          <div className={styles.registerLink}>
+            <Link to="/register">New? Register here!</Link>
+          </div>
+        </form>
+      </div>
     </div>
+      
   );
 }

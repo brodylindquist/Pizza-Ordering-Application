@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import styles from './MenuView.module.css';
 import Notification from '../../components/Notification/Notification';
-
+import Sidecart from '../../components/SideCart/SideCart';
 import axios  from 'axios';
 import MenuItemService from '../../services/MenuItemService';
 import MenuIngredientService from '../../services/MenuIngredientService';
