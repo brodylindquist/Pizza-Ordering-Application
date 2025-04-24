@@ -75,8 +75,8 @@ public class JdbcItemDao implements ItemDao {
     @Override
     public Item createMenuItem(String type, String name, String img, Double price){
         try {
-            String sql = "INSERT INTO item (type, name, img) " +
-                    "VALUES (?, ?, ?) RETURNING id";
+            String sql = "INSERT INTO item (type, name, img, price) " +
+                    "VALUES (?, ?, ?, ?) RETURNING id";
             int id = jdbcTemplate.queryForObject(sql, int.class, type, name, img, price);
             return new Item(id, type, name, price);
         } catch (CannotGetJdbcConnectionException e) {

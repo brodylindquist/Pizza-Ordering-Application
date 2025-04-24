@@ -20,6 +20,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+
+@PreAuthorize("isAuthenticated()")
 @RestController
 @CrossOrigin
 @RequestMapping(path = "/Pizzas")
@@ -99,6 +101,7 @@ public class ItemController {
         return createdItem;
     }
 
+
     @RequestMapping(path = "/createSale", method = RequestMethod.POST)
     public Sale createSale(@RequestBody Sale newSale){
          Sale createdSale = saleDao.createSale(newSale);
@@ -128,6 +131,7 @@ public class ItemController {
         return saleDao.getSaleById(saleId);
     }
 
+    @RequestMapping(path = "/getSalePrice", method = RequestMethod.GET)
     public double getSalePrice(Sale sale) {
         double sum = 0.00;
         for (Item item : sale.getItems()){
@@ -139,11 +143,13 @@ public class ItemController {
         return sum;
     }
 
+
     @RequestMapping(path = "/{saleId}/checkout", method = RequestMethod.PUT)
     public Sale checkout(@PathVariable int saleId){
         saleDao.completeSale(saleId);
         return saleDao.getSaleById(saleId);
     }
+
 
     @RequestMapping(path = "/{saleId}/cancel", method = RequestMethod.PUT)
     public Sale cancelSale(@PathVariable int saleId){
@@ -151,9 +157,26 @@ public class ItemController {
         return saleDao.getSaleById(saleId);
     }
 
+    @RequestMapping(path = "/allSales", method = RequestMethod.GET)
+    public List<Sale> allSales(){
+
+
+
+            return saleDao.getAllSales();
+}
     @RequestMapping(path = "/pending", method = RequestMethod.GET)
     public List<Sale> pendingSales(){
         return saleDao.getPendingSales();
+    }
+
+    @RequestMapping(path = "/completedSales", method = RequestMethod.GET)
+    public List<Sale> completedSales(){
+        return saleDao.getCompletedSales();
+    }
+
+    @RequestMapping(path = "/readySales", method = RequestMethod.GET)
+    public List<Sale> readySales(){
+        return saleDao.getReadySales();
     }
 
     @RequestMapping(path = "/homePic", method = RequestMethod.GET)

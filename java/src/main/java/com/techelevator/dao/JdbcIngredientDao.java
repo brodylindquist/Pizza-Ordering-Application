@@ -27,7 +27,7 @@ public class JdbcIngredientDao implements IngredientDao{
 
     public List<Ingredient> getAllIngredients(){
         List<Ingredient> ingredients = new ArrayList<>();
-        String sql = "SELECT * FROM ingredients;";
+        String sql = "SELECT * FROM ingredient;";
         try {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
             while (results.next()) {

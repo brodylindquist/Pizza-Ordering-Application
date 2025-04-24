@@ -61,4 +61,8 @@ public class Item {
     public void setImg(String img) {
         this.img = img;
     }
+
+    public void setPrice(Double price) {
+        this.price = price;
+    }
 }

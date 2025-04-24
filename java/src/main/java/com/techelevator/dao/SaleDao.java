@@ -11,6 +11,9 @@ public interface SaleDao {
     public Sale getSaleById(int id);
     public void removeItemFromSale(int saleId, int itemId);
     public List<Sale> getPendingSales();
+    public List<Sale> getAllSales();
+    public List<Sale> getCompletedSales();
+    public List<Sale> getReadySales();
     public void cancelSale(int id);
     public void completeSale(int id);
 

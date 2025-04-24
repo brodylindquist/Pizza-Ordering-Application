@@ -79,8 +79,50 @@ public class JdbcSaleDao implements SaleDao{
         try {
             String sql = "SELECT * FROM sale WHERE status = 'Pending'";
             SqlRowSet result = jdbcTemplate.queryForRowSet(sql);
-            if (result.next()){
-                mapToSale(result);
+            while (result.next()){
+                resultSales.add(mapToSale(result));
+            }
+            return resultSales;
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+    }
+
+    public List<Sale> getAllSales(){
+        List<Sale> resultSales = new ArrayList<>();
+        try {
+            String sql = "SELECT * FROM sale";
+            SqlRowSet result = jdbcTemplate.queryForRowSet(sql);
+            while (result.next()){
+                resultSales.add(mapToSale(result));
+            }
+
+            return resultSales;
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+    }
+    public List<Sale> getCompletedSales(){
+        List<Sale> resultSales = new ArrayList<>();
+        try {
+            String sql = "SELECT * FROM sale WHERE status = 'Complete'";
+            SqlRowSet result = jdbcTemplate.queryForRowSet(sql);
+            while (result.next()){
+                resultSales.add(mapToSale(result));
+            }
+            return resultSales;
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+    }
+
+    public List<Sale> getReadySales(){
+        List<Sale> resultSales = new ArrayList<>();
+        try {
+            String sql = "SELECT * FROM sale WHERE status = 'Ready'";
+            SqlRowSet result = jdbcTemplate.queryForRowSet(sql);
+            while (result.next()){
+                resultSales.add(mapToSale(result));
             }
             return resultSales;
         } catch (CannotGetJdbcConnectionException e) {
