@@ -6,6 +6,8 @@ import  styles from './HomeView.module.css';
 
 export default function HomeView() {
   const user = useContext(UserContext);
+  const imgPath = 'src/assets/images/chefftossing.jpg';
+
 
   return (
     <div id='home-page' className={styles.homeContainer}>
@@ -13,6 +15,10 @@ export default function HomeView() {
       <br />
       <p className={styles.homeSlogan}>Get Sauced!</p>
       <p className={styles.homeJoke}>No Pinapple on Pizza Allowed Here!</p>
+      <div id='homeImg' className={styles.imgGrid}></div>
+      <img className='home-pictures' src={imgPath} alt='dynamic image'></img>
+     
+     
     </div>
   );
 }

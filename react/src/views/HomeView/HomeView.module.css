@@ -1,13 +1,22 @@
 .homeContainer{
-    display: flex;
-    
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
 }
 
 .homeSlogan{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    
+    text-align: center;
+    margin-top: 8px;
+    font-size: 1.2rem;
 }
+
+.homeJoke{
+    text-align: center;
+    margin: 4px 0;
+    color: #666;
+}
+
+
 
 
