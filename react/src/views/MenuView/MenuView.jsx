@@ -17,26 +17,15 @@ export default function MenuView() {
 
   const [cartItems, setCartItems] = useState([]);
 
-  const addToCart = (item) => {
-    setCartItems((oldCart) => {
-      const isInCart =  oldCart.some(cartItems => cartItems.id === item.id);
-      if (isInCart) {
-       return oldCart.map(cartItems => {
-        if(cartItems.id === items.id){
-          cartItems.quantity + 1;
-        }else{
-        
-          return cartItems;
-        }
-       })
-       
-      }else{
-        return updatedItem;
-      }
-      
-    });
-    setIsCartVisible(true);
-  };
+  const handleUpdateQuantity = (itemId, newQuantity) => {
+   
+    setCartItems(oldCartItems =>
+      oldCartItems.map(item =>
+        item.id === itemId
+          ? { ...item, quantity: newQuantity }
+          : item).filter(item => item.quantity > 0)
+    );
+      };
 
   
 
@@ -75,7 +64,7 @@ export default function MenuView() {
 
       <SideCart
       cartItems={cartItems}
-        isVisible={isCartVisible}
+        onUpdateQuantity={handleUpdateQuantity}
         />
 
       <div className={styles.menuGrid}>
@@ -94,9 +83,9 @@ export default function MenuView() {
             <button
               type="order"
               className={`btn-primary ${styles.menuOrderButton}`}
-              onClick={() => setIsCartVisible(!isCartVisible)} 
+              onClick='handleAddToCart(item)' 
               >
-              add to cart({cartItems.reduce((total, item) =>total + item.quantity, 0)})
+              add to cart
             </button>
             
 
