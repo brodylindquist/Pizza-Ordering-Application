@@ -23,7 +23,9 @@ export default function SideCart({isVisible, cartItems, onUpdateQuantity}) {
                                     <p>${item.itemPrice}</p>
                                     <select
                                         value={item.quantity}
-                                        onChange={(e) => onUpdateQuantity(item.id, parseInt(e.target.value))}
+                                        onChange={(e) =>{const newQuantity = parseInt(e.target.value);
+                                        onUpdateQuantity(item.id, newQuantity)
+                                        }}
                                         className={styles.quantitySelect}
                                     >
                                         <option value="0">Remove</option>

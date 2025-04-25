@@ -32,6 +32,19 @@ export default function MenuView() {
     setIsCartVisible(true);
    };
 
+   const handleUpdateQuantity = (itemId, newQuantity) => {
+     setCartItems(prevItems =>
+        prevItems.map(item =>
+          item.id === itemId
+          ? { ...item, quantity: newQuantity}
+          :item
+          )
+          .filter(item => item.quantity > 0)
+     );
+   };
+
+   
+
   useEffect(() => {
     MenuItemService.getAllMenuItems(menuItems)
       .then((response) => {
@@ -68,6 +81,7 @@ export default function MenuView() {
       <SideCart
       cartItems={cartItems}
         isVisible={isCartVisible}
+        onUpdateQuantity={handleUpdateQuantity}
         />
 
       <div className={styles.menuGrid}>
@@ -82,7 +96,7 @@ export default function MenuView() {
             <p>{item.type}</p>
             <p>{item.size}</p>
             <p>{item.additions}</p>
-            <p className={styles.price}>${item.price}</p>
+            <p className={styles.price}>${item.itemPrice}</p>
             <button
               type="button"
               className={`btn-primary ${styles.menuOrderButton}`}
