@@ -3,75 +3,92 @@ import { useState, useEffect } from "react";
 import Notification from "../../components/Notification/Notification";
 
 import MenuIngredientService from "../../services/MenuIngredientService";
+import styles  from './CustomPizza.module.css';
 
-export default function CustomPizza() {
+
+export default function CustomPizza(menuIngredients, onAddToCart) {
   
 
-  const [notification, setNotification] = useState(null);
+  
 
-  const [menuIngredients, setMenuIngredients] = useState([]);
+  
 
-  const [customIngredient, setCustomIngredient] = useState([])
+  const [customIngredient, setCustomIngredient] = useState([]);
+  
 
- function handleClick(event){
-    event.preventDefault();
+  const handleIngredientAdd = (ingredientId) => {
+    setCustomIngredient(prev => {
+      const isSelected = prev.selectedIngredients.includes(ingredientId);
+      const newIngredients = isSelected
+      ? prev.selectedIngredients.filter(id => id !== ingredientId)
+      : [...prev.selectedIngredients, ingredientId ];
+      
+      return {...prev, selectedIngredients:newIngredients};
+    });
 
-    if(ingredient.quantity === 0){
-        setNotification(`${menuIngredients.name} is out of stock!`);
-    }else{
-        setCustomIngredient((prev )=>[...prev, menuIngredients]);
-        setNotification(null);
-    }
- }
+  };
+
+
+
+ const handleSubmit= () => {
+      const customPizzaToAdd = {
+        ...customIngredient, 
+        ingredient: customIngredient.selectedIngredients
+      };
+      onAddToCart(customPizzaToAdd);
+
+    };
+
+ 
 
   
   
 
 
- ;
-  useEffect(() => {
-    MenuIngredientService.getAllMenuIngredients(menuIngredients)
-      .then((response) => {
-        setMenuIngredients(response.data);
-
-        console.log(response.data);
-      })
-      .catch((error) => {
-        console.log("failed to load ingredients");
-      }, []);
-  }, []);
+ 
+ 
 
   return (
-    <div id="view-menu" className={styles.menuContainer}>
-      <h2 className={styles.menuTitle}> Our Menu</h2>
+    <div id="view-menu" className={styles.CustomPizza}>
+      <h3>create your custom pizza</h3>
 
-      <Notification
-        notification={notification}
-        clearNotification={() => setNotification(null)}
-      />
+      <div className={styles.optionSection}>
+        <label>
+          Size:
+        </label>
+        <select value= {customIngredient.size}
+          onChange={(e) => setCustomIngredient({...customIngredient, size: e.target.value}) }
+        >
+          <option value="S">Small</option>
+          <option value="M">Medium</option>
+          <option value="L">Large</option>
+        </select>
+      </div>
 
   
 
-      <div className={styles.customPizzaGrid}>
-        {menuIngredients.map((ingredient, index) => (
-          <div key={item.id} className={styles.customPizza1}>
+      <div className={styles.customPizzaIngredients}>
+        <h4>choose your toppings: </h4>
+        {customIngredient.map(ingredient => (
+          <label key={ingredient.id} className={styles.customPizzaLabel}>
            
-            <h3>{ingredients.name}</h3>
-            <p>{ingredients.price}</p>
-            
-            <button
-              type="order"
-              className={`btn-primary ${styles.customPizzaButton}`}
-              onClick={() => handleClick(ingredient)} 
-              >
-              add
-            </button>
-            
-
-          </div>
+            <input  
+            type="checkbox"
+            checked={customIngredient.selectedIngredients.includes(ingredient.id)}
+             onChange={()=> handleIngredientAdd(ingredient.id)}
+            />
+            {ingredient.name}
+            {ingredient.price}
+          </label>
           
         ))}
-
+  <button
+              
+              className={`btn-primary ${styles.customPizzaButton}`}
+              onClick={ handleSubmit} 
+              >
+              add custom pizza to cart
+            </button>
       </div>
     </div>
   );

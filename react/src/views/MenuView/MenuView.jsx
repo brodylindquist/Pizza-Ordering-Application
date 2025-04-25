@@ -5,6 +5,7 @@ import SideCart from '../../components/SideCart/SideCart';
 import axios from "axios";
 import MenuItemService from "../../services/MenuItemService";
 import MenuIngredientService from "../../services/MenuIngredientService";
+import CustomPizza from '../../components/CustomPizza/CustomPizza';
 
 export default function MenuView() {
   const [menuItems, setMenuItems] = useState([]);
@@ -16,6 +17,7 @@ export default function MenuView() {
   const [isCartVisible, setIsCartVisible] = useState(false);
 
   const [cartItems, setCartItems] = useState([]);
+  
 
   const handleAddToCart = (item) => {
     setCartItems(prevItems => {
@@ -83,6 +85,12 @@ export default function MenuView() {
         isVisible={isCartVisible}
         onUpdateQuantity={handleUpdateQuantity}
         />
+
+      <CustomPizza
+          menuIngredients={menuIngredients}
+          onAddToCart = {handleAddToCart}
+
+            />
 
       <div className={styles.menuGrid}>
         {menuItems.map((item) => (

@@ -5,7 +5,7 @@ import styles from './SideCart.module.css';
 
 export default function SideCart({isVisible, cartItems, onUpdateQuantity}) {
     const calculateTotal = () => {
-        return cartItems.reduce((total, item) => total + (item.price * item.quantity), 0).toFixed(2);
+        return cartItems.reduce((total, item) => total + (item.itemPrice * item.quantity), 0).toFixed(2);
      };
 
     return (
