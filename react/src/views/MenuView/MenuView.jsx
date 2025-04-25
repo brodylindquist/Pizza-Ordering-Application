@@ -17,18 +17,20 @@ export default function MenuView() {
 
   const [cartItems, setCartItems] = useState([]);
 
-  const handleUpdateQuantity = (itemId, newQuantity) => {
-   
-    setCartItems(oldCartItems =>
-      oldCartItems.map(item =>
-        item.id === itemId
-          ? { ...item, quantity: newQuantity }
-          : item).filter(item => item.quantity > 0)
-    );
-      };
-
-  
-
+  const handleAddToCart = (item) => {
+    setCartItems(prevItems => {
+      const existingItem = prevItems.find(cartItems => cartItems.id === item.id);
+      if (existingItem) {
+        return prevItems.map(cartItems =>
+          cartItems.id === item.id
+            ? { ...cartItems, quantity: cartItems.quantity + 1 }
+            : cartItems
+        );
+      }
+      return [...prevItems, { ...item, quantity: 1 }];
+    });
+    setIsCartVisible(true);
+   };
 
   useEffect(() => {
     MenuItemService.getAllMenuItems(menuItems)
@@ -41,6 +43,7 @@ export default function MenuView() {
         console.log("failed to load items");
       }, []);
   }, []);
+
   useEffect(() => {
     MenuIngredientService.getAllMenuIngredients(menuIngredients)
       .then((response) => {
@@ -64,7 +67,7 @@ export default function MenuView() {
 
       <SideCart
       cartItems={cartItems}
-        onUpdateQuantity={handleUpdateQuantity}
+        isVisible={isCartVisible}
         />
 
       <div className={styles.menuGrid}>
@@ -81,11 +84,11 @@ export default function MenuView() {
             <p>{item.additions}</p>
             <p className={styles.price}>${item.price}</p>
             <button
-              type="order"
+              type="button"
               className={`btn-primary ${styles.menuOrderButton}`}
-              onClick='handleAddToCart(item)' 
+              onClick={() => handleAddToCart(item)} 
               >
-              add to cart
+              Add to Cart
             </button>
             
 

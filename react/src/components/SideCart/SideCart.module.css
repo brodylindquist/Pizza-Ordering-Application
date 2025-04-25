@@ -1,4 +1,4 @@
-sideCart {
+.sideCart {
     position: fixed;
     right: -400px;
     top: 0;
@@ -9,6 +9,9 @@ sideCart {
     padding: 20px;
     transition: right 0.3s ease;
     overflow-y: auto;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
 }
 
 .visible {

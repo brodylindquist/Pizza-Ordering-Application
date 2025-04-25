@@ -15,15 +15,15 @@ export default function SideCart({isVisible, cartItems, onUpdateQuantity}) {
                 <p>Your cart is empty</p>
             ) : (
                     <>
-                        {cartItems.mapt((item) => (
+                        {cartItems.map((item) => (
                             <div key={item.id} className={styles.cartItem}>
                                 {item.name}
                             <div className={styles.itemDetails}>
                                     <h3>{item.name}</h3>
-                                    <p>${item.price}</p>
+                                    <p>${item.itemPrice}</p>
                                     <select
                                         value={item.quantity}
-                                        onChange={(e) => onUpdateQuantity(item.id, Number(e.target.value))}
+                                        onChange={(e) => onUpdateQuantity(item.id, parseInt(e.target.value))}
                                         className={styles.quantitySelect}
                                     >
                                         <option value="0">Remove</option>
