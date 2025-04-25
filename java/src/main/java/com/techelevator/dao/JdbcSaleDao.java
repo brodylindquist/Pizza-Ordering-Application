@@ -67,7 +67,7 @@ public class JdbcSaleDao implements SaleDao{
             sql = "SELECT i.* FROM item i JOIN item_sale s ON s.item_id = i.id WHERE s.sale_id = ?";
             result = jdbcTemplate.queryForRowSet(sql, id);
             while (result.next()){
-                resultSale.addItem(JdbcItemDao.mapRowToItem(result));
+                resultSale.addItem(JdbcItemDao.mapRowToItem(result, jdbcTemplate));
             }
             return resultSale;
         } catch (CannotGetJdbcConnectionException e) {
@@ -168,6 +168,5 @@ public class JdbcSaleDao implements SaleDao{
                 sql.getString("status")
         );
     }
-
 
 }

@@ -1,10 +1,7 @@
 package com.techelevator.controller;
 
 import com.techelevator.Service.MapService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class MapController {
@@ -27,6 +24,18 @@ public class MapController {
         return mapService.debugURL();
     }
 
+    @RequestMapping(path = "/latlong")
+    public double[] latlong(@RequestBody String address){
+        return mapService.latlong(address);
+    }
+
+    @RequestMapping(path = "/mapImage")
+    public String getMapImage(@RequestBody String address){
+        String pic = "no value";
+        double[] latlong = mapService.latlong(address);
+
+        return mapService.getMapPic(latlong);
+    }
 
 
 

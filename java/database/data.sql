@@ -9,31 +9,31 @@ INSERT INTO users (user_id, username, password_hash, role) VALUES (3, 'Usertest'
 INSERT INTO sale (cust_name, address) VALUES ('Person 1','The stars');
 INSERT INTO sale (cust_name, address, payment_info) VALUES ('Person 3','The moon', '1099109910991099');
 
-INSERT INTO item (type, name, price, specialty) VALUES ('L','Deluxe', 15.50, true);
-INSERT INTO item (type, name, price, specialty) VALUES ('M','Deluxe', 12.50, true);
-INSERT INTO item (type, name, price, specialty) VALUES ('S','Deluxe', 10.50, true);
-INSERT INTO item (type, name, price, specialty) VALUES ('L', 'Pepperoni', 15.50, true);
-INSERT INTO item (type, name, price, specialty) VALUES ('M', 'Pepperoni', 12.50, true);
-INSERT INTO item (type, name, price, specialty) VALUES ('S', 'Pepperoni', 10.50, true);
-INSERT INTO item (type, name, price, specialty) VALUES ('L', 'Cheese', 15.50, true);
-INSERT INTO item (type, name, price, specialty) VALUES ('M', 'Cheese', 12.50, true);
-INSERT INTO item (type, name, price, specialty) VALUES ('S', 'Cheese', 10.50, true);
-INSERT INTO item (type, name, price, specialty) VALUES ('L', 'Margarita ', 15.50, true);
-INSERT INTO item (type, name, price, specialty) VALUES ('M', 'Margarita ', 12.50, true);
-INSERT INTO item (type, name, price, specialty) VALUES ('S', 'Margarita ', 10.50, true);
+INSERT INTO item (type, name, price, specialty) VALUES ('L','Deluxe', 10.00, true);
+INSERT INTO item (type, name, price, specialty) VALUES ('M','Deluxe', 10.00, true);
+INSERT INTO item (type, name, price, specialty) VALUES ('S','Deluxe', 10.00, true);
+INSERT INTO item (type, name, price, specialty) VALUES ('L', 'Pepperoni', 10.00, true);
+INSERT INTO item (type, name, price, specialty) VALUES ('M', 'Pepperoni', 10.00, true);
+INSERT INTO item (type, name, price, specialty) VALUES ('S', 'Pepperoni', 10.00, true);
+INSERT INTO item (type, name, price, specialty) VALUES ('L', 'Cheese', 10.00, true);
+INSERT INTO item (type, name, price, specialty) VALUES ('M', 'Cheese', 10.00, true);
+INSERT INTO item (type, name, price, specialty) VALUES ('S', 'Cheese', 10.00, true);
+INSERT INTO item (type, name, price, specialty) VALUES ('L', 'Margarita ', 10.00, true);
+INSERT INTO item (type, name, price, specialty) VALUES ('M', 'Margarita ', 10.00, true);
+INSERT INTO item (type, name, price, specialty) VALUES ('S', 'Margarita ', 10.00, true);
 
-INSERT INTO item (type, name, price, specialty) VALUES ('Wings', 'Buffalo Wings', 10.50, true);
-INSERT INTO item (type, name, price, specialty) VALUES ('Other', 'Breadsticks', 5.50, true);
-INSERT INTO item (type, name, price, specialty) VALUES ('Drink', 'Water', 2.00, true) ;
+INSERT INTO item (type, name, price, specialty) VALUES ('Wings', 'Buffalo Wings', 10.00, true);
+INSERT INTO item (type, name, price, specialty) VALUES ('Other', 'Breadsticks', 10.00, true);
+INSERT INTO item (type, name, price, specialty) VALUES ('Drink', 'Water', 10.00, true) ;
 
-INSERT INTO ingredient (name, price, quantity, type) VALUES ('Pepperoni', 5.00, 15, 'regular');
-INSERT INTO ingredient (name, price, quantity, type) VALUES ('Bacon', 2.00, 12, 'regular');
-INSERT INTO ingredient (name, price, quantity, type) VALUES ('Literal Gold', 50.00, 2, 'premium');
-INSERT INTO ingredient (name, price, quantity, type) VALUES ('Ambrosia', 200.00, 1, 'premium');
-INSERT INTO ingredient (name, price, quantity, type) VALUES ('Alfredo', 3.00, 5, 'sauce');
-INSERT INTO ingredient (name, price, quantity, type) VALUES ('Italian', 2.00, 0, 'sauce');
-INSERT INTO ingredient (name, price, quantity, type) VALUES ('Gluten Free', 3.00, 10, 'Crust');
-INSERT INTO ingredient (name, price, quantity, type) VALUES ('Normal', 10, 15, 'Crust');
+INSERT INTO ingredient (name, price, quantity, type) VALUES ('Pepperoni', 0.10, 15, 'regular');
+INSERT INTO ingredient (name, price, quantity, type) VALUES ('Bacon', 0.10, 12, 'regular');
+INSERT INTO ingredient (name, price, quantity, type) VALUES ('Literal Gold', 0.10, 2, 'premium');
+INSERT INTO ingredient (name, price, quantity, type) VALUES ('Ambrosia', 0.10, 1, 'premium');
+INSERT INTO ingredient (name, price, quantity, type) VALUES ('Alfredo', 0.10, 5, 'sauce');
+INSERT INTO ingredient (name, price, quantity, type) VALUES ('Italian', 0.10, 0, 'sauce');
+INSERT INTO ingredient (name, price, quantity, type) VALUES ('Gluten Free', 0.10, 10, 'Crust');
+INSERT INTO ingredient (name, price, quantity, type) VALUES ('Normal', 0.10, 15, 'Crust');
 
 INSERT INTO item_ingredient (item_id, ingredient_id) VALUES(1, 1);
 INSERT INTO item_ingredient (item_id, ingredient_id) VALUES(2, 2);
