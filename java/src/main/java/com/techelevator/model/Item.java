@@ -1,5 +1,6 @@
 package com.techelevator.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Item {
@@ -7,7 +8,7 @@ public class Item {
    private String type;
    private String name;
    private Double price;
-   private List<Integer> ingredients;
+   private List<Integer> ingredients = new ArrayList<>();
    String img;
    private boolean active;
 
@@ -82,5 +83,9 @@ public class Item {
 
     public void setActive(boolean active) {
         this.active = active;
+    }
+
+    public void addIngredient(int ingredient){
+        this.ingredients.add(ingredient);
     }
 }

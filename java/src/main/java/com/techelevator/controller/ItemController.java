@@ -138,22 +138,26 @@ public class ItemController {
 
     public Sale prepareSale(Sale sale) {
         Sale newSale = new Sale(sale);
+        newSale.setItems(new ArrayList<Item>());
         double sum = 0.00;
         for (Item item : sale.getItems()){
-            sum += prepareItem(item).getItemPrice();
+            Item newItem = prepareItem(item);
+            sum += newItem.getItemPrice();
+            newSale.addItem(newItem);
         }
         newSale.setPrice(sum);
+        System.out.println("sale: "+sum);
         return newSale;
     }
 
     public Item prepareItem(Item item){
         Item newItem = new Item(item);
-        double sum = 0.00;
-        sum += newItem.getItemPrice();
+        double sum = newItem.getItemPrice();
         for (Ingredient ingredient : ingredientDao.getIngredientsByItemId(newItem.getId())){
             sum += ingredient.getPrice();
         }
         newItem.setPrice(sum);
+        System.out.println("item: "+sum);
         return newItem;
     }
 
@@ -191,24 +195,29 @@ public class ItemController {
 }
     @RequestMapping(path = "/pending", method = RequestMethod.GET)
     public List<Sale> pendingSales(){
-        return saleDao.getPendingSales();
+        List<Sale> preparedSales = new ArrayList<>();
+        for (Sale sale : saleDao.getPendingSales()){
+            preparedSales.add(prepareSale(sale));
+        }
+        return preparedSales;
     }
 
     @RequestMapping(path = "/completedSales", method = RequestMethod.GET)
     public List<Sale> completedSales(){
-        return saleDao.getCompletedSales();
+        List<Sale> preparedSales = new ArrayList<>();
+        for (Sale sale : saleDao.getCompletedSales()){
+            preparedSales.add(prepareSale(sale));
+        }
+        return preparedSales;
     }
 
     @RequestMapping(path = "/readySales", method = RequestMethod.GET)
     public List<Sale> readySales(){
-        return saleDao.getReadySales();
-    }
-
-
-    @RequestMapping(path = "/homePic", method = RequestMethod.GET)
-    public String getHomePic(@RequestBody String address){
-        //3rd party API nonsense
-        return "pic url here";
+        List<Sale> preparedSales = new ArrayList<>();
+        for (Sale sale : saleDao.getReadySales()){
+            preparedSales.add(prepareSale(sale));
+        }
+        return preparedSales;
     }
 
     @RequestMapping(path = "/ping", method = RequestMethod.GET)

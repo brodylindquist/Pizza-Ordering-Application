@@ -31,7 +31,7 @@ public class JdbcItemDao implements ItemDao {
         try {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
             while (results.next()) {
-                spItems.add(mapRowToItem(results));
+                spItems.add(mapRowToItem(results, jdbcTemplate));
             }
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
@@ -44,7 +44,7 @@ public class JdbcItemDao implements ItemDao {
             String sql = "SELECT * FROM item WHERE id = ?";
             SqlRowSet result = jdbcTemplate.queryForRowSet(sql, id);
             if (result.next()){
-                return mapRowToItem(result);
+                return mapRowToItem(result, jdbcTemplate);
             }
             return null;
         } catch (CannotGetJdbcConnectionException e) {
@@ -111,13 +111,21 @@ public class JdbcItemDao implements ItemDao {
     }
 
 
-    public static Item mapRowToItem(SqlRowSet result){
-        return new Item(
+    public static Item mapRowToItem(SqlRowSet result, JdbcTemplate jdbcTemplate){
+        Item item = new Item(
                 result.getInt("id"),
                 result.getString("type"),
                 result.getString("name"),
                 result.getDouble("price"),
                 result.getString("active").equals("true")
         );
+        String sql = "SELECT i.id FROM ingredient i " +
+                "JOIN item_ingredient ii ON ii.ingredient_id = i.id " +
+                "WHERE ii.item_id = ?";
+        SqlRowSet result2 = jdbcTemplate.queryForRowSet(sql, result.getInt("id"));
+        while(result2.next()){
+            item.addIngredient(result2.getInt("id"));
+        }
+        return item;
     }
 }
