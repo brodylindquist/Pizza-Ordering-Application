@@ -9,17 +9,27 @@ public class Item {
    private Double price;
    private List<Integer> ingredients;
    String img;
+   private boolean active;
 
-    public Item(int itemId, String type, String name, Double price, List<Integer> ingredients) {
-        this(itemId, type, name, price);
+    public Item(int itemId, String type, String name, Double price, boolean active, List<Integer> ingredients) {
+        this(itemId, type, name, price, active);
         this.ingredients = ingredients;
     }
 
-    public Item(int itemId, String type, String name, Double price) {
+    public Item(int itemId, String type, String name, Double price, boolean active) {
         this.id = itemId;
         this.type = type;
         this.name = name;
         this.price = price;
+        this.active = active;
+    }
+    public Item(Item item){
+        this.id = item.getId();
+        this.type = item.getType();
+        this.name = item.getName();
+        this.price = item.getItemPrice();
+        this.active = item.isActive();
+        this.ingredients = item.getIngredients();
     }
 
     public Item(){
@@ -39,7 +49,7 @@ public class Item {
     }
 
     public double getItemPrice() {
-        return price;
+        return price == null ? 0.00 : price;
     }
 
     public String getImg() {
@@ -54,6 +64,10 @@ public class Item {
         return ingredients;
     }
 
+    public boolean isActive() {
+        return active;
+    }
+
     public void setIngredients(List<Integer> ingredients) {
         this.ingredients = ingredients;
     }
@@ -64,5 +78,9 @@ public class Item {
 
     public void setPrice(Double price) {
         this.price = price;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 }

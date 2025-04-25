@@ -46,8 +46,11 @@ public class ItemController {
         catch (DaoException e) {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
         }
-
-        return specialtyItems;
+        List<Item> preparedItems = new ArrayList<>();
+        for (Item item : specialtyItems){
+            preparedItems.add(prepareItem(item));
+        }
+        return preparedItems;
     }
 
     @RequestMapping(path = "/getItemByID/{id}", method = RequestMethod.GET)
@@ -61,7 +64,7 @@ public class ItemController {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
         }
 
-        return item;
+        return prepareItem(item);
     }
 
     @RequestMapping(path = "/AllIngredients", method = RequestMethod.GET)
@@ -82,7 +85,7 @@ public class ItemController {
 
         //add pizza to order
 
-        return createdPizza;
+        return prepareItem(createdPizza);
     }
 
 
@@ -98,7 +101,7 @@ public class ItemController {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
         }
 
-        return createdItem;
+        return prepareItem(createdItem);
     }
 
 
@@ -113,56 +116,78 @@ public class ItemController {
         } catch (NullPointerException e) {
 
         }
-        return createdSale;
+        return prepareSale(createdSale);
     }
 
     @RequestMapping(path = "/{saleId}/addItem", method = RequestMethod.POST)        //for custom pizzas
     public Sale addItemToSale(@RequestBody Item newItem, @PathVariable int saleId){
+        Sale sale = null;
         if (saleDao.getSaleById(saleId) != null) {
             newItem = createMenuItem(newItem);
-            saleDao.linkSaleToItems(saleDao.getSaleById(saleId), newItem);
+            sale = saleDao.getSaleById(saleId);
+            saleDao.linkSaleToItems(sale, newItem);
         }
-        return saleDao.getSaleById(saleId);
+        return prepareSale(sale);
     }
 
     @RequestMapping(path = "/{saleId}/removeItem/{itemId}", method = RequestMethod.DELETE)
     public Sale removeItemFromSale(@PathVariable int saleId, @PathVariable int itemId){
         saleDao.removeItemFromSale(saleId, itemId);
-        return saleDao.getSaleById(saleId);
+        return prepareSale(saleDao.getSaleById(saleId));
     }
 
-    @RequestMapping(path = "/getSalePrice", method = RequestMethod.GET)
-    public double getSalePrice(Sale sale) {
+    public Sale prepareSale(Sale sale) {
+        Sale newSale = new Sale(sale);
         double sum = 0.00;
         for (Item item : sale.getItems()){
-            sum += item.getItemPrice();
-            for (Ingredient ingredient : ingredientDao.getIngredientsByItemId(item.getId())){
-                sum += ingredient.getPrice();
-            }
+            sum += prepareItem(item).getItemPrice();
         }
-        return sum;
+        newSale.setPrice(sum);
+        return newSale;
+    }
+
+    public Item prepareItem(Item item){
+        Item newItem = new Item(item);
+        double sum = 0.00;
+        sum += newItem.getItemPrice();
+        for (Ingredient ingredient : ingredientDao.getIngredientsByItemId(newItem.getId())){
+            sum += ingredient.getPrice();
+        }
+        newItem.setPrice(sum);
+        return newItem;
     }
 
 
     @RequestMapping(path = "/{saleId}/checkout", method = RequestMethod.PUT)
-    public Sale checkout(@PathVariable int saleId){
-        saleDao.completeSale(saleId);
-        return saleDao.getSaleById(saleId);
+    public Sale checkout(@PathVariable int saleId, @RequestBody String paymentInfo){
+        saleDao.completeSale(saleId, paymentInfo);
+        return prepareSale(saleDao.getSaleById(saleId));
     }
 
 
     @RequestMapping(path = "/{saleId}/cancel", method = RequestMethod.PUT)
     public Sale cancelSale(@PathVariable int saleId){
         saleDao.cancelSale(saleId);
-        return saleDao.getSaleById(saleId);
+        return prepareSale(saleDao.getSaleById(saleId));
+    }
+
+    @RequestMapping(path = "/{itemId}/deactivate", method = RequestMethod.PUT)
+    public Item deactivateItem(@PathVariable int itemId){
+        return prepareItem(itemDao.deactivateItem(itemDao.getItemById(itemId)));
+    }
+
+    @RequestMapping(path = "/{itemId}/activate", method = RequestMethod.PUT)
+    public Item activateItem(@PathVariable int itemId){
+        return prepareItem(itemDao.activateItem(itemDao.getItemById(itemId)));
     }
 
     @RequestMapping(path = "/allSales", method = RequestMethod.GET)
     public List<Sale> allSales(){
-
-
-
-            return saleDao.getAllSales();
+        List<Sale> preparedSales = new ArrayList<>();
+        for (Sale sale : saleDao.getAllSales()){
+            preparedSales.add(prepareSale(sale));
+        }
+        return preparedSales;
 }
     @RequestMapping(path = "/pending", method = RequestMethod.GET)
     public List<Sale> pendingSales(){
@@ -178,6 +203,7 @@ public class ItemController {
     public List<Sale> readySales(){
         return saleDao.getReadySales();
     }
+
 
     @RequestMapping(path = "/homePic", method = RequestMethod.GET)
     public String getHomePic(@RequestBody String address){

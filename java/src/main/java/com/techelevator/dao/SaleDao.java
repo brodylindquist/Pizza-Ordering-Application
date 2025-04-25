@@ -15,6 +15,6 @@ public interface SaleDao {
     public List<Sale> getCompletedSales();
     public List<Sale> getReadySales();
     public void cancelSale(int id);
-    public void completeSale(int id);
+    public void completeSale(int id, String paymentInfo);
 
 }

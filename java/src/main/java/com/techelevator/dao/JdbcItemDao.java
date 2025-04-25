@@ -66,7 +66,7 @@ public class JdbcItemDao implements ItemDao {
             };
 
             int id = jdbcTemplate.queryForObject(sql, int.class, type, name, price);
-            return new Item(id, type, name, price);
+            return new Item(id, type, name, price, true);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         }
@@ -78,20 +78,46 @@ public class JdbcItemDao implements ItemDao {
             String sql = "INSERT INTO item (type, name, img, price) " +
                     "VALUES (?, ?, ?, ?) RETURNING id";
             int id = jdbcTemplate.queryForObject(sql, int.class, type, name, img, price);
-            return new Item(id, type, name, price);
+            return new Item(id, type, name, price, true);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
+        } catch (NullPointerException e) {
+            return null;
+        }
+    }
+
+    public Item deactivateItem(Item item){
+        try {
+            String sql = "UPDATE item SET active = 'False' WHERE id = ? RETURNING active;";
+            item.setActive(jdbcTemplate.queryForObject(sql, boolean.class, item.getId()));
+            return item;
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (NullPointerException e) {
+            return null;
+        }
+    }
+
+    public Item activateItem(Item item){
+        try {
+            String sql = "UPDATE item SET active = 'True' WHERE id = ? RETURNING active;";
+            item.setActive(jdbcTemplate.queryForObject(sql, boolean.class, item.getId()));
+            return item;
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (NullPointerException e) {
+            return null;
         }
     }
 
 
-    private Item mapRowToItem(SqlRowSet result){
-
+    public static Item mapRowToItem(SqlRowSet result){
         return new Item(
                 result.getInt("id"),
                 result.getString("type"),
                 result.getString("name"),
-                result.getDouble("price")
+                result.getDouble("price"),
+                result.getString("active").equals("true")
         );
     }
 }

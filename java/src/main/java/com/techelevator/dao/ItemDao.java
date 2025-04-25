@@ -16,6 +16,8 @@ public interface ItemDao {
     Item createCustomItem(String type, String name);
 
     Item createMenuItem(String type, String name, String img, Double price);
+    public Item deactivateItem(Item item);
+    public Item activateItem(Item item);
 
 
 

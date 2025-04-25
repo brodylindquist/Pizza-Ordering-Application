@@ -13,6 +13,8 @@ CREATE TABLE users (
 
 CREATE TABLE sale(
 	id SERIAL,
+	cust_name VARCHAR(50),
+	payment_info VARCHAR(16),
 	address VARCHAR(75),
 	status VARCHAR(10),
 	CONSTRAINT PK_sale PRIMARY KEY (id)
@@ -25,8 +27,9 @@ CREATE TABLE item(
 	name VARCHAR(20),
 	type CHARACTER VARYING(25),
 	price FLOAT,
-	img varchar(100),
+	img VARCHAR(100),
 	specialty VARCHAR(5),
+	active VARCHAR(5) DEFAULT TRUE,
 	CONSTRAINT PK_item PRIMARY KEY (id)
 );
 
@@ -44,6 +47,7 @@ CREATE TABLE item_sale(
 CREATE TABLE ingredient(
 	id SERIAL,
 	name varchar(25) NOT NULL UNIQUE,
+	type varchar(10) NOT NULL,
 	price FLOAT NOT NULL,
 	quantity INTEGER NOT NULL DEFAULT 0,
 	CONSTRAINT PK_ingredient PRIMARY KEY (id)

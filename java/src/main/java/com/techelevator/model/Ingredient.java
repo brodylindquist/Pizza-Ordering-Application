@@ -6,10 +6,12 @@ public class Ingredient {
     String name;
     double price;
     int quantity;
+    private String type;
 
-    public Ingredient(int topping_id, String name, double topping_price, int quantity){
+    public Ingredient(int topping_id, String name, String type, double topping_price, int quantity){
         this.id = topping_id;
         this.name = name;
+        this.type = type;
         this.price = topping_price;
         this.quantity = quantity;
     }
@@ -28,5 +30,9 @@ public class Ingredient {
 
     public int getQuantity() {
         return quantity;
+    }
+
+    public String getType() {
+        return type;
     }
 }

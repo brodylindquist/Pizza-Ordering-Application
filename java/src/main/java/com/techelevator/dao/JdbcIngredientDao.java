@@ -121,6 +121,7 @@ public class JdbcIngredientDao implements IngredientDao{
         return new Ingredient(
                 sql.getInt("id"),
                 sql.getString("name"),
+                sql.getString("type"),
                 sql.getDouble("price"),
                 sql.getInt("quantity")
         );
