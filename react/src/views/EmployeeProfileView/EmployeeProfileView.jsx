@@ -1,89 +1,125 @@
-import { useContext,useState } from 'react';
-import { Link, useNavigate} from 'react-router-dom';
-import { UserContext } from '../../context/UserContext';
-import OrderStatusView from '../OrderStatusView/OrderStatusView';
-import styles from './EmployeeProfileView.module.css';
-import MenuIngredientService from '../../services/MenuIngredientService';
-import MenuItemService from '../../services/MenuItemService';
-
-
+import { useContext, useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { UserContext } from "../../context/UserContext";
+import OrderStatusView from "../OrderStatusView/OrderStatusView";
+import styles from "./EmployeeProfileView.module.css";
+import MenuIngredientService from "../../services/MenuIngredientService";
+import MenuItemService from "../../services/MenuItemService";
 
 export default function EmployeeProfileView() {
   const navigate = useNavigate();
   const user = useContext(UserContext);
 
-  const [name, setName] = useState('');
-  const [type, setType] = useState('');
-  const [selectedIngredients, setSelectedIngredients] = useState('');
+  const [name, setName] = useState("");
+  const [type, setType] = useState("");
+  const [selectedIngredients, setSelectedIngredients] = useState("");
+  const [availableIngredients, setAvailableIngredients] = useState([]);
+  
+  const itemTypes = ['Pizza', 'Sides', 'Drinks'];
 
+  
   // [1,2,3,4]
   function handleSubmit(event) {
-    if (!name && !type){
     event.preventDefault();
-    
 
-    } else {
-      const ingredient = selectedIngredients.split(',').map(s => Number(s.trim()));
-      
-    MenuItemService.addMenuItem({
-      type,
-      name,
-      ingredients: ingredient,
-
-    }).then(() =>{
-
-      navigate('/employeeProfile');
-    }).catch((error) => {
-        const message = error.response?.data?.message || 'Item creation failed.';
-
+    if (name && type && selectedIngredients.length > 0) {
+      MenuItemService.addMenuItem({
+        type,
+        name,
+        ingredients: selectedIngredients,
       })
-  }}
+        .then(() => {
+          setName('');
+          setType('');
+          setSelectedIngredients([]);
+          navigate('/employeeProfile');
+        })
+        .catch((error) => {
+          const message = error.response?.data?.message || 'Item creation failed.';
+         }); 
+    }
+  }
+
+  useEffect(() => {
+    MenuIngredientService.getAllMenuIngredients()
+      .then((response) => {
+        setAvailableIngredients(response.data);
+
+        console.log(response.data);
+      })
+      .catch((error) => {
+        console.log("failed to load ingredients");
+      }, []);
+  }, []);
+
+  const toggleIngredient = (ingredientId) => {
+    setSelectedIngredients(prev => {
+      if (prev.includes(ingredientId)) {
+        return prev.filter(id => id !== ingredientId);
+      } else {
+        return [...prev, ingredientId];
+      }
+    });
+  };
 
   return (
-    <div>
+    <div className={styles.container}>
       <h1>User Profile</h1>
-      <br />
       <p>Hello, {user.username}!</p>
   
-      <div>
-        <h1>Orders</h1>
-        <h3>Add Item to Order</h3>
-        <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="name">New Item's Name</label>
-          <input
-            type="text"
-            id="name"
-            value={name}
-            size="50"
-            required
-            onChange={(event) => setName(event.target.value)}
-          />
-          <label htmlFor="type">New Item's Type</label>
-          <input
-            type="text"
-            id="type"
-            value={type}
-            size="50"
-            required
-            onChange={(event) => setType(event.target.value)}
-          />
-          <label htmlFor="ingredients">New Item's Ingredients</label>
-          <input
-            type="text"
-            id="ingredients"
-            value={selectedIngredients}
-            size="50"
-            required
-            onChange={(event) => setSelectedIngredients(event.target.value)}
-          />
-          <button type="submit" className={`btn-primary ${styles.itemButton}`}>
-          Submit
-        </button>
-        </div>
-        </form>
-        <h2>Create Item</h2>
+      <div className={styles.createItemSection}>
+        <h2>Create New Menu Item</h2>
+        <form onSubmit={handleSubmit} className={styles.createItemForm}>
+          <div className={styles.formGroup}>
+            <label htmlFor="name">Item Name:</label>
+            <input
+              type="text"
+              id="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+              className={styles.input}
+            />
+          </div>
 
+          <div className={styles.formGroup}>
+            <label>Select Item Type:</label>
+            <div className={styles.typeButtons}>
+              {itemTypes.map(itemType => (
+                <button
+                  key={itemType}
+                  type="button"
+                  className={`${styles.typeButton} ${type === itemType ? styles.selected : ''}`}
+                  onClick={() => setType(itemType)}
+                >
+                  {itemType}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.formGroup}>
+            <label>Select Ingredients:</label>
+            <div className={styles.ingredientButtons}>
+              {availableIngredients.map(ingredient => (
+                <button
+                  key={ingredient.id}
+                  type="button"
+                  className={`${styles.ingredientButton} ${
+                    selectedIngredients.includes(ingredient.id) ? styles.selected : ''
+                  }`}
+                  onClick={() => toggleIngredient(ingredient.id)}
+                >
+                  {ingredient.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <button type="submit" className={styles.submitButton}>
+            Create Item
+          </button>
+        </form>
       </div>
     </div>
   );

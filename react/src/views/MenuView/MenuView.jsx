@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import styles from "./MenuView.module.css";
 import Notification from "../../components/Notification/Notification";
-import SideCart from '../../components/SideCart/SideCart';
+import SideCart from "../../components/SideCart/SideCart";
 import axios from "axios";
 import MenuItemService from "../../services/MenuItemService";
 import MenuIngredientService from "../../services/MenuIngredientService";
-import CustomPizza from '../../components/CustomPizza/CustomPizza';
+import CustomPizza from "../../components/CustomPizza/CustomPizza";
 
 export default function MenuView() {
   const [menuItems, setMenuItems] = useState([]);
@@ -17,13 +17,14 @@ export default function MenuView() {
   const [isCartVisible, setIsCartVisible] = useState(false);
 
   const [cartItems, setCartItems] = useState([]);
-  
 
   const handleAddToCart = (item) => {
-    setCartItems(prevItems => {
-      const existingItem = prevItems.find(cartItems => cartItems.id === item.id);
+    setCartItems((prevItems) => {
+      const existingItem = prevItems.find(
+        (cartItems) => cartItems.id === item.id
+      );
       if (existingItem) {
-        return prevItems.map(cartItems =>
+        return prevItems.map((cartItems) =>
           cartItems.id === item.id
             ? { ...cartItems, quantity: cartItems.quantity + 1 }
             : cartItems
@@ -32,20 +33,17 @@ export default function MenuView() {
       return [...prevItems, { ...item, quantity: 1 }];
     });
     setIsCartVisible(true);
-   };
+  };
 
-   const handleUpdateQuantity = (itemId, newQuantity) => {
-     setCartItems(prevItems =>
-        prevItems.map(item =>
-          item.id === itemId
-          ? { ...item, quantity: newQuantity}
-          :item
-          )
-          .filter(item => item.quantity > 0)
-     );
-   };
-
-   
+  const handleUpdateQuantity = (itemId, newQuantity) => {
+    setCartItems((prevItems) =>
+      prevItems
+        .map((item) =>
+          item.id === itemId ? { ...item, quantity: newQuantity } : item
+        )
+        .filter((item) => item.quantity > 0)
+    );
+  };
 
   useEffect(() => {
     MenuItemService.getAllMenuItems(menuItems)
@@ -81,16 +79,17 @@ export default function MenuView() {
       />
 
       <SideCart
-      cartItems={cartItems}
+        cartItems={cartItems}
         isVisible={isCartVisible}
         onUpdateQuantity={handleUpdateQuantity}
-        />
+      />
 
       <CustomPizza
-          menuIngredients={menuIngredients}
-          onAddToCart = {handleAddToCart}
-
-            />
+        menuIngredients={menuIngredients}
+        onAddToCart={handleAddToCart}
+        cartItems={cartItems}
+        isVisible={isCartVisible}
+      />
 
       <div className={styles.menuGrid}>
         {menuItems.map((item) => (
@@ -108,17 +107,12 @@ export default function MenuView() {
             <button
               type="button"
               className={`btn-primary ${styles.menuOrderButton}`}
-              onClick={() => handleAddToCart(item)} 
-              >
+              onClick={() => handleAddToCart(item)}
+            >
               Add to Cart
             </button>
-            
-
           </div>
-            
-          
         ))}
-          
       </div>
     </div>
   );

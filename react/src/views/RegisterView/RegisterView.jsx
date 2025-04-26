@@ -44,13 +44,13 @@ export default function RegisterView() {
   }
 
   return (
-    <div id="view-register">
+    <div id="view-register" className={styles.registerPage}>
+      <div className={styles.registerContainer}>
       <h2>Register</h2>
-
-      <Notification notification={notification} clearNotification={() => setNotification(null)} />
-
-      <form onSubmit={handleSubmit}>
-        <div className="form-control">
+      </div>
+        <Notification notification={notification} clearNotification={() => setNotification(null)} />
+      <form onSubmit={handleSubmit} className={styles.registerForm}>
+        <div className={styles.formControl}>
           <label htmlFor="username">Username:</label>
           <input
             type="text"
@@ -64,7 +64,7 @@ export default function RegisterView() {
           />
         </div>
 
-        <div className="form-control">
+        <div className={styles.formControl}>
           <label htmlFor="password">Password:</label>
           <input
             type="password"
@@ -76,7 +76,7 @@ export default function RegisterView() {
           />
         </div>
 
-        <div className="form-control">
+        <div className={styles.formControl}>
           <label htmlFor="confirmPassword">Confirm Password:</label>
           <input
             type="password"

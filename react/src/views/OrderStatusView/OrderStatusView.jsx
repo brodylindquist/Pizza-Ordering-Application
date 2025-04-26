@@ -13,30 +13,10 @@ export default function OrderStatusView() {
     const [deliveryPreference, setDeliveryPreference] = useState('Delivery');
     const [orderItems, setOrderItems] = useState([]);
     const [orderTotal, setOrderTotal] = useState(0);
+    const [pendingOrders, setPendingOrders] = useState([]);
+    const [cancelledOrders, setCancelledOrders] = useState([]);
+    const [employeeName, setEmployeeName] = useState('');
 
-    const sampleOrder = {
-        orderId: '12345',
-        status: 'Pending',
-        customerName: 'John Doe',
-        deliveryPreference: 'Delivery',
-        orderItems: [
-            {
-                name: 'Custom Pizza',
-                type: 'Pizza',
-                size: 'Large',
-                additions: 'Extra cheese, mushrooms',
-                price: 15.99
-            },
-
-            {
-                name: 'Wings',
-                type: 'Wings',
-                size: 'Medium',
-                additions: 'Buffalo sauce',
-                price: 12.99
-            }
-        ], 
-    };
 
 
     function checkOrderStatus() {
@@ -56,63 +36,80 @@ export default function OrderStatusView() {
         setOrderTotal(total);
     }
 
+    const handleCancelOrder = (orderId) => {
+        setPendingOrders(prev => {
+            const orderToCancel = prev.find(order => order.id === orderId);
+            if (orderToCancel) {
+                setCancelledOrders(prevCancelled => [{
+                    ...orderToCancel,
+                    cancelDate: new Date()
+                }, ...prevCancelled]);
+            }
+            return prev.filter(order => order.id !== orderId);
+        });
+    };
+
     return (
-        <div className={styles.orderStatusContainer}>
-            <h2>Order Status</h2>
-            <button onClick={checkOrderStatus}>Check Order Status</button>
+        <div className={styles.container}>
+            <header className={styles.header}>
+                <h1>Hi {employeeName}!</h1>
+            </header>
 
-            {orderId && (
-                <div className={styles.orderDetails}>
-                    <div className={styles.orderInfo}>
-                        <p>
-                            <strong>
-                                Customer Name: {customerName}
-                            </strong>
-                        </p>
-                        <p>
-                            <strong>
-                                Status: {status}
-                            </strong>
-                        </p>
-                        <p>
-                            <strong>
-                                Delivery Preference: {deliveryPreference}
-                            </strong>
-                        </p>
-
-                    </div>
-                    <div className={styles.orderItems}>
-                        <h3>Items in Order</h3>
-                        <ol>
-                            {orderItems.map((item, index) => (
-                                <li key={index} className={styles.menuItems}>
-                                    <h4>
-                                        {item.name} - {item.size} - {item.type}
-                                    </h4>
-
-                                    {item.additions.length > 0 && (
-                                        <p>
-                                            <strong>
-                                                Additions:
-                                            </strong>
-                                            {item.additions.join(', ')}
-                                        </p>
-                                    )}
-                                    <p>
-                                        <strong>
-                                            Total:
-                                        </strong>
-                                        ${item.price.toFixed(2)}
-                                    </p>
-
-                                </li>
-                            ))}
-                        </ol>
+            <div className={styles.ordersGrid}>
+                <div className={styles.pendingSection}>
+                    <h2>Pending Orders</h2>
+                    <div className={styles.ordersList}>
+                        {pendingOrders.map(order => (
+                            <div key={order.id} className={styles.orderCard}>
+                                <div className={styles.orderInfo}>
+                                    <h3>Order #{order.id}</h3>
+                                    <p>{order.customerName}</p>
+                                    <p>{order.items.join(', ')}</p>
+                                    <div className={styles.progressBar}>
+                                        <div 
+                                            className={styles.progressFill}
+                                            style={{ width: `${order.progress}%` }}
+                                        />
+                                        <span>{order.status}</span>
+                                    </div>
+                                </div>
+                                <div className={styles.orderActions}>
+                                    <button 
+                                        onClick={() => handleEditOrder(order.id)}
+                                        className={styles.editButton}
+                                    >
+                                        Edit
+                                    </button>
+                                    <button 
+                                        onClick={() => handleCancelOrder(order.id)}
+                                        className={styles.cancelButton}
+                                    >
+                                        Cancel
+                                    </button>
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
-                )}
+
+                <div className={styles.cancelledSection}>
+                    <h2>Cancelled Orders</h2>
+                    <div className={styles.ordersList}>
+                        {cancelledOrders.map(order => (
+                            <div key={order.id} className={styles.orderCard}>
+                                <h3>Order #{order.id}</h3>
+                                <p>{order.customerName}</p>
+                                <p>{order.items.join(', ')}</p>
+                                <p className={styles.cancelDate}>
+                                    Cancelled: {order.cancelDate.toLocaleString()}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
         </div>
-    )
+    );
 
 
 }

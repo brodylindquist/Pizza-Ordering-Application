@@ -6,7 +6,15 @@ import styles from './SideCart.module.css';
 export default function SideCart({isVisible, cartItems, onUpdateQuantity}) {
     const calculateTotal = () => {
         return cartItems.reduce((total, item) => total + (item.itemPrice * item.quantity), 0).toFixed(2);
-     };
+    };
+    
+    function hanldeClickOutside(event) {
+        const sideCart = document.querySelector(`.${styles.sideCart}`);
+    
+        if (isVisible && sideCart && !sideCart.contains(event.target)) {
+          setIsCartVisible(false);
+        }
+      }
 
     return (
         <div className={`${styles.sideCart} ${isVisible ? styles.visible : ''}`}>
@@ -41,7 +49,7 @@ export default function SideCart({isVisible, cartItems, onUpdateQuantity}) {
                         ))}
                         <div className={styles.footer}>
                             <p className={styles.total}>Total: ${calculateTotal()}</p>
-                            <Link to='/Checkout' className={styles.checkOutButton}>
+                            <Link to='/Checkout' className={styles.checkOutButton} onClick={hanldeClickOutside}>
                                 Proceed to Checkout
                             </Link>
                         </div>
