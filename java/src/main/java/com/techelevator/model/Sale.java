@@ -65,6 +65,9 @@ public class Sale {
 
     public void setItems(List<Item> items) {
         this.items = items;
+        if (items == null){
+            this.items = new ArrayList<Item>();
+        }
     }
 
     public String getName() {
