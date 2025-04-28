@@ -129,7 +129,7 @@ public class JdbcSaleDao implements SaleDao{
     public List<Sale> getReadySales(){
         List<Sale> resultSales = new ArrayList<>();
         try {
-            String sql = "SELECT id FROM sale WHERE status = 'Ready";
+            String sql = "SELECT id FROM sale WHERE status = 'Ready'";
             SqlRowSet result = jdbcTemplate.queryForRowSet(sql);
             while (result.next()){
                 resultSales.add(getSaleById(result.getInt("id")));
