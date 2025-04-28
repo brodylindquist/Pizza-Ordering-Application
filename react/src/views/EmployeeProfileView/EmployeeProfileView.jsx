@@ -9,29 +9,31 @@ import MenuItemService from "../../services/MenuItemService";
 export default function EmployeeProfileView() {
   const navigate = useNavigate();
   const user = useContext(UserContext);
-
+  const [price, setPrice] = useState('');
   const [name, setName] = useState("");
   const [type, setType] = useState("");
   const [selectedIngredients, setSelectedIngredients] = useState("");
   const [availableIngredients, setAvailableIngredients] = useState([]);
   
-  const itemTypes = ['Pizza', 'Sides', 'Drinks'];
+  const itemTypes = ['Pizza', 'Sides', 'Drinks', 'Crust', 'Sauce'];
 
   
   // [1,2,3,4]
   function handleSubmit(event) {
     event.preventDefault();
 
-    if (name && type && selectedIngredients.length > 0) {
+    if (name && type && selectedIngredients.length > 0 && price) {
       MenuItemService.addMenuItem({
         type,
         name,
         ingredients: selectedIngredients,
+        itemPrice: parseFloat(price)
       })
         .then(() => {
           setName('');
           setType('');
           setSelectedIngredients([]);
+          setPrice('');
           navigate('/employeeProfile');
         })
         .catch((error) => {
@@ -114,6 +116,20 @@ export default function EmployeeProfileView() {
                 </button>
               ))}
             </div>
+          </div>
+          <div className={styles.formGroup}>
+            <label htmlFor="name">Price:</label>
+            <input
+              type="number"
+              id="price"
+              value={price}
+              onChange={(e) => setPrice(e.target.value)}
+              required
+              min="0"
+              step="0.01"
+              className={styles.input}
+              placeholder="0.00"
+            />
           </div>
 
           <button type="submit" className={styles.submitButton}>

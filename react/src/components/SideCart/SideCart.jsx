@@ -49,7 +49,7 @@ export default function SideCart({isVisible, cartItems, onUpdateQuantity}) {
                         ))}
                         <div className={styles.footer}>
                             <p className={styles.total}>Total: ${calculateTotal()}</p>
-                            <Link to='/Checkout' className={styles.checkOutButton} onClick={hanldeClickOutside}>
+                            <Link to='/checkout' className={styles.checkOutButton} onClick={hanldeClickOutside}>
                                 Proceed to Checkout
                             </Link>
                         </div>

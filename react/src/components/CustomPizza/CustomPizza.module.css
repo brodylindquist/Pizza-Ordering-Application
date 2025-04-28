@@ -1,44 +1,90 @@
-
-
-.customPizza1{
-    text-align: center;
-    font-size: 2rem;
-    margin-bottom: #d33f49;
-}
-
-.customPizzaGrid{
-   display: grid;
-   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
-}
-
-
-
-
-
-.CustomTitle{
-    font-size: 1.2rem;
-    color: #333333;
-}
-
-
-
-.price{
-    font-weight: bold;
-    color: #d33f49;
-}
-
-.CustomPizzaButton{
-    background-color: #d33f49;
-    color: white;
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 5px;
+.customPizzaCard {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .optionSection {
+    margin: 20px 0;
+  }
+  
+  .sizeButtons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  
+  .sizeButton {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    background: white;
     cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.CustomPizzaButton:hover{
-    background-color: #b32a3e;
-}
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.2s ease;
+  }
+  
+  .sizeButton.selected {
+    border-color: #f60606;
+    background: #f60606;
+    color: white;
+  }
+  
+  .priceAdjustment {
+    font-size: 0.8em;
+    margin-top: 4px;
+  }
+  
+  .ingredientGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  
+  .ingredientLabel {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .ingredientLabel input {
+    margin-right: 8px;
+  }
+  
+  .ingredientPrice {
+    margin-left: auto;
+    color: #f60606;
+    font-size: 0.9em;
+  }
+  
+  .totalSection {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    text-align: right;
+  }
+  
+  .customPizzaButton {
+    background: #f60606;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  
+  .customPizzaButton:hover {
+    background: #d50505;
+  }
 

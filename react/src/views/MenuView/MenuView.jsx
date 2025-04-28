@@ -18,32 +18,49 @@ export default function MenuView() {
 
   const [cartItems, setCartItems] = useState([]);
 
-  const handleAddToCart = (item) => {
+  function handleAddToCart(item) {
     setCartItems((prevItems) => {
       const existingItem = prevItems.find(
         (cartItems) => cartItems.id === item.id
       );
+      let updatedCart;
       if (existingItem) {
-        return prevItems.map((cartItems) =>
-          cartItems.id === item.id
-            ? { ...cartItems, quantity: cartItems.quantity + 1 }
+        updatedCart = prevItems.map((cartItems) =>
+          cartItems.id === item.id ?
+            { ...cartItems, quantity: cartItems.quantity + 1 }
             : cartItems
         );
+      } else {
+        updatedCart = [...prevItems, { ...item, quantity: 1 }];
       }
-      return [...prevItems, { ...item, quantity: 1 }];
+      localStorage.setItem('cart', JSON.stringify(updatedCart));
+      return updatedCart;
     });
     setIsCartVisible(true);
-  };
+    setNotification({
+      message: `Added ${item.name} to cart`,
+      type: 'success'
+    });
+ }
 
-  const handleUpdateQuantity = (itemId, newQuantity) => {
-    setCartItems((prevItems) =>
-      prevItems
-        .map((item) =>
-          item.id === itemId ? { ...item, quantity: newQuantity } : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
-  };
+  function handleUpdateQuantity(itemId, newQuantity) {
+    setCartItems((prevItems) => {
+      const updatedCart = prevItems.map((item) =>
+        item.id === itemId ? { ...item, quantity: newQuantity }
+          : item
+      )
+        .filter((item) => item.quantity > 0);
+      localStorage.setItem('cart', JSON.stringify(updatedCart));
+      return updatedCart;
+    });
+  }
+  
+  useEffect(() => {
+    const savedCart = localStorage.getItem('cart');
+    if (savedCart) {
+      setCartItems(JSON.parse(savedCart));
+    }
+  }, []);
 
   useEffect(() => {
     MenuItemService.getAllMenuItems(menuItems)

@@ -9,9 +9,10 @@ import RegisterView from './views/RegisterView/RegisterView';
 import EmployeeProfileView from './views/EmployeeProfileView/EmployeeProfileView';
 import MainNav from './components/MainNav/MainNav';
 import ProtectedRoute from './components/ProtectedRoute';
-
+import OrderStatusView from './views/OrderStatusView/OrderStatusView';
 import axios from 'axios';
 import MenuView from './views/MenuView/MenuView';
+import CheckOutView from './views/CheckoutView/CheckoutView';
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -66,6 +67,8 @@ export default function App() {
               <Route path="/login" element={<LoginView onLogin={handleLogin} />} />
               <Route path="/logout" element={<LogoutView onLogout={handleLogout} />} />
               <Route path="/register" element={<RegisterView />} />
+              <Route path="/checkout" element={<CheckOutView />} />
+              <Route path="/orderstatus" element={<OrderStatusView />} />
               <Route
                 path="/EmployeeProfile"
                 element={

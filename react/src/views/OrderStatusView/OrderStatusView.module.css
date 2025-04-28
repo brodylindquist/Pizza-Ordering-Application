@@ -1,89 +1,136 @@
-.customPizzaCard {
-    background: white;
-    border-radius: 8px;
-    padding: 20px;
-    margin: 20px 0;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  }
-  
-  .optionSection {
-    margin: 20px 0;
-  }
-  
-  .sizeButtons {
-    display: flex;
-    gap: 10px;
-    margin-top: 10px;
-  }
-  
-  .sizeButton {
-    flex: 1;
-    padding: 10px;
-    border: 2px solid #ddd;
-    border-radius: 4px;
-    background: white;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: all 0.2s ease;
-  }
-  
-  .sizeButton.selected {
-    border-color: #f60606;
-    background: #f60606;
-    color: white;
-  }
-  
-  .priceAdjustment {
-    font-size: 0.8em;
-    margin-top: 4px;
-  }
-  
-  .ingredientGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 10px;
-    margin-top: 10px;
-  }
-  
-  .ingredientLabel {
-    display: flex;
-    align-items: center;
-    padding: 8px;
-    border: 1px solid #eee;
-    border-radius: 4px;
-    cursor: pointer;
-  }
-  
-  .ingredientLabel input {
-    margin-right: 8px;
-  }
-  
-  .ingredientPrice {
-    margin-left: auto;
-    color: #f60606;
-    font-size: 0.9em;
-  }
-  
-  .totalSection {
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 1px solid #eee;
-    text-align: right;
-  }
-  
-  .customPizzaButton {
-    background: #f60606;
-    color: white;
-    padding: 12px 24px;
-    border: none;
-    border-radius: 4px;
-    margin-top: 10px;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-  }
-  
-  .customPizzaButton:hover {
-    background: #d50505;
-  }
+.container{
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header{
+  background-color: #f5f5f5;
+  padding: 15px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 20px;
+}
+
+.header h1{
+  margin: 0;
+  color: #333;
+  font-size: 24px;
+}
+
+.ordersGrid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.activeSection,
+.completedSection {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.activeSection h2,
+.completedSection h2 {
+  margin: 0 0 20px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f0f0f0;
+  color: #333;
+}
+
+.orderList {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.orderCard {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 15px;
+  margin-bottom: 10px;
+  transition: all 0.2s ease;
+}
+
+.orderCard:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.orderInfo{
+  margin-bottom: 15px;
+}
+
+.orderInfo h3{
+  margin: 0 0 10px 0;
+  color: #2196f3;
+}
+
+.orderInfo p{
+  margin: 5px 0;
+  color: #666;
+}
+
+.orderActions{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.orderActions select{
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  font-size: 14px;
+}
+
+.cancelButton{
+  background-color: #f44336;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.cancelButton:hover{
+  background-color: #d32f2f;
+}
+
+.error{
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 15px;
+  border-radius: 4px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+/* What is a scrollbar??? Scrollbar styling... I'm tired*/
+
+.ordersList::-webkit-scrollbar{
+  width: 8px;
+}
+
+.ordersList::-webkit-scrollbar-thumb{
+  background: #bdbdbd;
+  border-radius: 4px;
+}
+
+.ordersList::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* Loading sectionnnn all of these are temp colors  */
+
+.loading{
+  text-align: center;
+  padding: 4px;
+  color: #666;
+}

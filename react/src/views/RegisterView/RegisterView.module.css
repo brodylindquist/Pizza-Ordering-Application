@@ -1,81 +1,96 @@
-.register-page {
-    display: flex;
-    justify-content: center;
-    min-height: 80vh;
-    padding: 2rem;
-    background: linear-gradient(to bottom right, #fff, #e6e1e1);
-  }
- 
-  .registerContainer {
-    background: white;
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    width: 100%;
-    max-width: 400px;
-  }
-  
-  .registerContainer h2 {
-    text-align: center;
-    margin-bottom: 2rem;
-    font-size: 2rem;
-  }
-  
-  #view-register {
-    background-color: white;
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-    min-width: 350px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .registerForm {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  
-  .formControl {
-    margin-bottom: 1rem;
-  }
-  
-  .formControl label {
-    width: 100%;
-    padding: 0.8rem;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    font-size: 1rem;
-  }
-  
-  .formControl input {
-    padding: 0.8rem;
-    font-size: 1rem;
-    border-radius: 4px;
-    border: 1px solid #ddd;
-    width: 100%;
-  }
-  
-  .formControl input:focus {
-    border-color: #0066ff;
-    outline: none;
-  }
-  
-  .formButton {
-    background-color: #0066ff;
-    color: white;
-    padding: 0.8rem;
-    border: none;
-    border-radius: 4px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
-  
-  .formButton:hover {
-    background-color: #0052cc;
-  }
+.registerContainer{
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  min-height: 80vh;
+  background: linear-gradient(to bottom right, #fff, #e6e1e1);
+}
+
+.registerForm{
+  background: white;
+  padding: 2.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.registerForm h2{
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  color: #333;
+}
+
+.formGroup{
+  margin-bottom: 1.5rem;
+  width: 100%;
+  padding: 0 1rem;
+}
+
+.formGroup label{
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #666;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.formGroup input{
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.formGroup input::placeholder{
+  color: #999;
+}
+
+.formGroup input:focus{
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.registerButton{
+  width: calc(100% - 2rem);
+  padding: 0.8rem;
+  margin: 0 1rem;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.registerButton:hover{
+  background: #0056b3;
+}
+
+.loginPrompt{
+  text-align: center;
+  margin-top: 1rem;
+  color: #666;
+}
+
+.loginLink{
+  color: #007bff;
+  text-decoration: none;
+  margin-left: 0.5rem;
+}
+
+.error{
+  color: #dc3545;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
 

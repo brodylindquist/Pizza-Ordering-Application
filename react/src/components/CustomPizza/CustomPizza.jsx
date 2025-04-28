@@ -1,86 +1,122 @@
 import { useState, useEffect } from "react";
-
-import Notification from "../../components/Notification/Notification";
-
-import MenuIngredientService from "../../services/MenuIngredientService";
+import axios from 'axios';
 import styles from "./CustomPizza.module.css";
 
+const API_BASE_URL = 'http://localhost:9000';
+
 export default function CustomPizza({menuIngredients, onAddToCart}) {
-  const [customIngredient, setCustomIngredient] = useState([]);
+  const [pizzaDetails, setPizzaDetails] = useState({
+    size: '',
+    crust: '',
+    sauce: '',
+    toppings: []
+  });
 
-  function handleIngredientAdd (ingredientId) {
-    setCustomIngredient(prev => {
-      const isSelected = prev.selectedIngredients.includes(ingredientId);
-      const newIngredients = isSelected
-        ? prev.selectedIngredients.filter(id => id !== ingredientId)
-        : [...prev.selectedIngredients, ingredientId];
-
-      return { ...prev, selectedIngredients: newIngredients };
+  function handleDropdownChange(event) {
+    setPizzaDetails({
+      ...pizzaDetails,
+      [event.target.name]: event.target.value
     });
-  };
+  }
 
-  function handleSizeChange(e) {
-    setCustomIngredient(prev => ({
-      ...prev,
-      size: e.target.value
+  function handleToppingChange(toppingId) {
+    setPizzaDetails(prevDetails => ({
+      ...prevDetails,
+      toppings: prevDetails.toppings.includes(toppingId)
+        ? prevDetails.toppings.filter(id => id !== toppingId)
+        : [...prevDetails.toppings, toppingId]
     }));
   }
 
-  function handleSubmit() {
-    if(typeof onAddToCart === 'function') {
-    const customPizzaToAdd = {
-      ...customIngredient,
-      name: `Custom ${customIngredient.size} Pizza`,
-      type: 'Custom',
-      ingredient: customIngredient.selectedIngredients,
+  function savePizza() {
+    const newPizza = {
+      ...pizzaDetails,
+      name: 'Custom Pizza',
+      type: 'Custom'
     };
-      onAddToCart(customPizzaToAdd);
-    }
-  };
 
+    axios.post(`${API_BASE_URL}/Pizzas/CustomPizza`, newPizza, {
+      headers: { 'Content-Type': 'application/json' }
+    })
+      .then((response) => {
+        onAddToCart(response.data);
+      })
+      .catch((error) => {
+        console.error('Error saving pizza:', error);
+      });
+  }
 
   return (
     <div id="view-menu" className={styles.CustomPizza}>
-      <h3>create your custom pizza</h3>
+      <h3>Create Your Custom Pizza</h3>
 
       <div className={styles.optionSection}>
         <label>Size:</label>
         <select
-          value={customIngredient.size}
-          onChange={(e) => {
-            const newQuantity = parseInt(e.target.value);
-            onUpdateQuantity(item.id, newQuantity)
-          }}
-          
+          name="size"
+          value={pizzaDetails.size}
+          onChange={handleDropdownChange}
         >
+          <option value="">Select Size</option>
           <option value="S">Small</option>
           <option value="M">Medium</option>
           <option value="L">Large</option>
         </select>
       </div>
 
-      <div className={styles.customPizzaIngredients}>
-        <h4>choose your toppings: </h4>
-        {customIngredient.map((ingredient) => (
-          <label key={ingredient.id} className={styles.customPizzaLabel}>
-            <input
-              type="checkbox"
-              checked={customIngredient.selectedIngredients.includes(
-                ingredient.id
-              )}
-              onChange={() => handleIngredientAdd(ingredient.id)}
-            />
-            {ingredient.name}
-            {ingredient.price}
-          </label>
-        ))}
-        <button
-          className={`btn-primary ${styles.customPizzaButton}`}
-          onClick={handleSubmit}
-        >
-          Add Custom Pizza To Cart
-        </button>
-      </div>
+    <div className={styles.optionSection}>
+      <label>Crust:</label>
+      <select
+        name="crust"
+        value={pizzaDetails.crust}
+        onChange={handleDropdownChange}
+      >
+        <option value="">Select Crust</option>
+        <option value="regular">Hand Tossed ($0.00)</option>
+        <option value="thin">Pan ($0.00)</option>
+        <option value="thick">Sauced Up (+$1.00)</option>
+        <option value="stuffed">Stuffed (+$2.00)</option>
+      </select>
+    </div>
+
+    <div className={styles.optionSection}>
+      <label>Sauce:</label>
+      <select
+        name="sauce"
+        value={pizzaDetails.sauce}
+        onChange={handleDropdownChange}
+      >
+        <option value="">Select Sauce</option>
+        <option value="tomato"> Marinara ($0.00)</option>
+        <option value="bbq">BBQ (+$0.50)</option>
+        <option value="alfredo">Alfredo (+$0.50)</option>
+        <option value="none">No Sauce (-$1.00)</option>
+      </select>
+    </div>
+
+    {/* Toppings Selection */}
+    <div className={styles.customPizzaIngredients}>
+      <h4>Choose Your Toppings:</h4>
+      {menuIngredients?.map((ingredient) => (
+        <label key={ingredient.id} className={styles.customPizzaLabel}>
+          <input
+            type="checkbox"
+            checked={pizzaDetails.toppings.includes(ingredient.id)}
+            onChange={() => handleToppingChange(ingredient.id)}
+          />
+          {ingredient.name} 
+          {ingredient.price > 0 && ` (+$${ingredient.price.toFixed(2)})`}
+        </label>
+      ))}
+    </div>
+
+    <button
+      className={`btn-primary ${styles.customPizzaButton}`}
+      onClick={savePizza}
+      disabled={!pizzaDetails.size || !pizzaDetails.crust || !pizzaDetails.sauce}
+    >
+      Add Custom Pizza To Cart
+    </button>
     </div>
   );
 }
