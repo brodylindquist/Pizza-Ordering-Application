@@ -1,90 +1,59 @@
 import { useState, useEffect } from 'react';
 import styles from './CheckoutView.module.css';
-import axios from 'axios';
+import SalesService from '../../services/SalesService';
+import SideCart from '../../components/SideCart/SideCart';
 
-const API_BASE_URL = 'http://localhost:9000';
+
 
 export default function CheckoutView() {
     const [cartItems, setCartItems] = useState([]);
     const [orderType, setOrderType] = useState('');
-    const [formData, setFormData] = useState({
-        customerName: '',
-        address: '',
-        city: '',
-        state: '',
-        zip: '',
-        email: '',
-        cardNumber: '',
-        expirationDate: '',
-        cv: '',
-        billingAddress: ''
-    });
-
-    function getSavedCart() {
-        const savedCart = localStorage.getItem('cart');
-        console.log('Saved Cart Data:', savedCart);
-        const parsedCart = savedCart ? JSON.parse(savedCart) : [];
-        console.log('Parsed Cart:', parsedCart);
-        return parsedCart;
-    }
-
-    useEffect(() => {
-        const savedCart = getSavedCart();
-        setCartItems(savedCart);
-    }, []);
-
-    function handleInputChange(event) {
-        const { name, value } = event.target;
-        setFormData(prevState => ({
-                ...prevState,
-                [name]: value
-        }));
-    }
-
-    function calculateTotal() {
-        console.log('Cart items:', cartItems);
-        const total = cartItems.reduce((total, item) =>
-            total + (item.itemPrice * item.quantity), 0).toFixed(2);
-        console.log('Calculated Total:', total);
-        return total;
-    }
+    const savedCart = localStorage.getItem('cart');
+    const parsedCart = savedCart ? JSON.parse(savedCart) : [];
+    
+    
+    
 
     function handleSubmit(event) {
-        event.preventDefault();
-        if (cartItems.length === 0) {
-            alert('Your cart is empty!');
-            return;
-        }
-        const orderData = {
-            customerName: formData.customerName,
-            email: formData.email,
-            address: formData.address,
-            city: formData.city,
-            state: formData.state,
-            zip: formData.zip,
-            cardNumber: formData.cardNumber,
-            expirationDate: formData.expirationDate,
-            cv: formData.cv,
-            billingAddress: formData.billingAddress,
-            orderType: orderType,
-            cartItems: cartItems,
-        };
-
-        axios.post(`${API_BASE_URL}/Pizzas/createSale`, orderData)
-            .then(response => {
-                alert('Order placed successfully!');
-                localStorage.removeItem('cart');
-                setCartItems([]);
+      
+    
+        if (  parsedCart) {
+          SalesService.createSale({
+            name: '',
+            status: '',
+            address:'',
+            paymentInfo: '',
+            item: parsedCart
+            
+            
+          })
+            .then(() => {
+              setName('');
+              setStatus('');
+              setAddress('');
+              setPayment('');
+            setItems([]);
+              
             })
-            .catch(error => {
-                console.error('Error creating sale:', error);
-                alert('There was an issue with your order. Please try again.');
-            });
-    }
+            .catch((error) => {
+              
 
-    function selectOrderType(type) {
+             }); 
+
+             localStorage.removeItem('cart');
+        }
+      }
+
+      function selectOrderType(type){
         setOrderType(type);
-    }
+      }
+
+      const calculateTotal = () => {
+        return parsedCart.reduce((total, item) => total + (item.itemPrice * item.quantity), 0).toFixed(2);
+    };
+
+      
+ 
 
     return (
         <div className={styles.checkoutContainer}>
@@ -124,23 +93,23 @@ export default function CheckoutView() {
                         </div>
                     </div>
 
-                    <form onSubmit={handleSubmit} className={styles.checkoutForm}>
+                    <form onSubmit={handleSubmit()} className={styles.checkoutForm}>
                         <div className={styles.section}>
                             <h2>Contact Information</h2>
                             <input
                                 type="text"
                                 name="customerName"
                                 placeholder="Customer Name"
-                                value={formData.customerName}
-                                onChange={handleInputChange}
+                                
+                                
                                 required
                             />
                             <input
                                 type="email"
                                 name="email"
                                 placeholder="Email"
-                                value={formData.email}
-                                onChange={handleInputChange}
+                                
+                                
                                 required
                             />
                             
@@ -151,8 +120,8 @@ export default function CheckoutView() {
                                         type="text"
                                         name="address"
                                         placeholder="Address"
-                                        value={formData.address}
-                                        onChange={handleInputChange}
+                                        value={text}
+                                        
                                         required
                                     />
                                     <div className={styles.cityStateZip}>
@@ -160,24 +129,24 @@ export default function CheckoutView() {
                                             type="text"
                                             name="city"
                                             placeholder="City"
-                                            value={formData.city}
-                                            onChange={handleInputChange}
+                                            value={text}
+                                            
                                             required
                                         />
                                         <input
                                             type="text"
                                             name="state"
                                             placeholder="State"
-                                            value={formData.state}
-                                            onChange={handleInputChange}
+                                            value={text}
+                                            
                                             required
                                         />
                                         <input
                                             type="text"
                                             name="zip"
                                             placeholder="ZIP"
-                                            value={formData.zip}
-                                            onChange={handleInputChange}
+                                            value={text}
+                                            
                                             required
                                         />
                                     </div>
@@ -190,38 +159,43 @@ export default function CheckoutView() {
                                     type="text"
                                     name="cardNumber"
                                     placeholder="Card Number"
-                                    value={formData.cardNumber}
-                                    onChange={handleInputChange}
+                                    
+                                    
                                     required
                                 />
                                 <input
                                     type="text"
                                     name="expirationDate"
                                     placeholder="Expiration Date"
-                                    value={formData.expirationDate}
-                                    onChange={handleInputChange}
+                                   
+                                    
                                     required
                                 />
                                 <input
                                     type="text"
                                     name="cv"
                                     placeholder="CV"
-                                    value={formData.cv}
-                                    onChange={handleInputChange}
+                                    
+                                   
                                     required
                                 />
                                 <input
                                     type="text"
                                     name="billingAddress"
                                     placeholder="Billing Address"
-                                    value={formData.billingAddress}
-                                    onChange={handleInputChange}
+                                    
+                                    
                                     required
                                 />
                             </div>
                         </div>
+                            <SideCart 
+                            cartItems={cartItems}
+                            
+                            />
 
-                        <button type="submit" className={styles.placeOrderButton}>
+
+                        <button type="submit" className={styles.placeOrderButton}  >
                             Place {orderType === 'delivery' ? 'Delivery' : 'Pickup'} Order
                         </button>
                     </form>
