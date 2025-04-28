@@ -17,8 +17,9 @@ public class MapService {
 
     private final String address = "1600 Amphitheatre Parkway, Mountain View, CA";
     private final String MY_KEY = "FqDkYAYJlvtNA7GEkkjhgfQ9RoVCj2Zh";
-    private final String MAP_URL_2 = "https://api.tomtom.com/map/1/tile/sat/main/";
-    //9/75/147.jpg?key=FqDkYAYJlvtNA7GEkkjhgfQ9RoVCj2Zh";
+    private final String MAP_URL_2 = "https://api.tomtom.com/map/1/staticimage" +
+            "?key=FqDkYAYJlvtNA7GEkkjhgfQ9RoVCj2Zh&zoom=17&center=";
+            //-111.88545176552284,40.37265636145434
 
     private final String MAPS_URL = "https://api.tomtom.com/search/2/geocode/";
     // + address + ".json?key=" + MY_KEY;
@@ -58,12 +59,9 @@ public class MapService {
     }
 
     public String getMapPic(double[] latlong){
-        final int ZOOM = 19;
-        int latitude = 144550;
-        int longitude = 99199;
         try {
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(MAP_URL_2 + ZOOM + "/" + longitude + "/" + latitude + ".jpg?key=" + MY_KEY))
+                    .uri(URI.create(MAP_URL_2 + latlong[1]+","+latlong[0]))
                     .GET()
                     .build();
 
