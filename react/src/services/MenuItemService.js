@@ -17,4 +17,14 @@ export default {
     return axios.put(`/menu/${id}`, item);
   },
 
+  getSpecialtyPizzas() {
+    return axios.get(`/Pizzas/specialty`);
+  },
+
+  updateSpecialtyPizzas() {
+    return axios.put(`Pizzas/specialty/${id}`)
+  }
+
+
+
 };

@@ -14,6 +14,8 @@ export default function EmployeeProfileView() {
   const [type, setType] = useState("");
   const [selectedIngredients, setSelectedIngredients] = useState("");
   const [availableIngredients, setAvailableIngredients] = useState([]);
+  const [pizzaOptions, setPizzaOptions] = useState([]);
+  const [specialtyPizza, setSpecialityPizza] = useState([]);
   
   const itemTypes = ['Pizza', 'Sides', 'Drinks', 'Crust', 'Sauce'];
 
@@ -46,23 +48,29 @@ export default function EmployeeProfileView() {
     MenuIngredientService.getAllMenuIngredients()
       .then((response) => {
         setAvailableIngredients(response.data);
-
-        console.log(response.data);
       })
       .catch((error) => {
         console.log("failed to load ingredients");
-      }, []);
+      });
+    MenuItemService.getSpecialtyPizzas()
+      .then((response) => {
+        setSpecialityPizza(response.data);
+      })
+      .catch(() => {
+      console.log("Failed to load Specialty Pizzas.")
+    })
   }, []);
 
-  const toggleIngredient = (ingredientId) => {
-    setSelectedIngredients(prev => {
-      if (prev.includes(ingredientId)) {
-        return prev.filter(id => id !== ingredientId);
-      } else {
-        return [...prev, ingredientId];
+  function toggleAvailability(itemId, currentStatus) {
+    const oneForAll = isSpecialty ? MenuItemService.updateSpecialtyPizzas : MenuIngredientService.updateMenuIngredients;
+
+    oneForAll(itemId, !currentStatus)
+      .then(() => {
+        if (isSpecialty) {
+        setSpecialityPizza()
       }
-    });
-  };
+    })
+  }
 
   return (
     <div className={styles.container}>
@@ -136,6 +144,21 @@ export default function EmployeeProfileView() {
             Create Item
           </button>
         </form>
+        <div className={styles.mngmntSection}>
+          <h2>Manage Pizza Ingredients</h2>
+          {pizzaOptions.map((ingredient) => (
+            <div key={ingredient.id} className={styles.itemRow}>
+              <span>
+                {ingredient.name}
+              </span>
+              <button
+              onClick={toggleAvailability}>   /* toggleAvailability logic needed for it to work*/
+                Mark Unavailable / Mark Available - will expand on this
+              </button>
+              /// Management of Pizzas down below
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
