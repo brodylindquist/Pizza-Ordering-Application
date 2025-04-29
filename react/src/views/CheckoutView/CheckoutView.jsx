@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import styles from "./CheckoutView.module.css";
+import { Link } from 'react-router-dom';
 import SalesService from "../../services/SalesService";
 import SideCart from "../../components/SideCart/SideCart";
 
@@ -7,17 +8,27 @@ export default function CheckoutView() {
   const [cartItems, setCartItems] = useState([]);
   const [orderType, setOrderType] = useState("");
   const savedCart = localStorage.getItem("cart");
-    const parsedCart = savedCart ? JSON.parse(savedCart) : [];
+  const parsedCart = savedCart ? JSON.parse(savedCart) : [];
+  
+  const [formData, setFormData] = useState({
+       name: '' ,
+        status: '',
+        address: '',
+        paymentInfo: '',
+        item: parsedCart,
+  })
 
    
 
   function handleSubmit(event) {
+    event.preventDefault();
+
     if (parsedCart) {
       SalesService.createSale({
-        name: "",
+        name: formData.name ,
         status: "",
-        address: "",
-        paymentInfo: "",
+        address: formData.address,
+        paymentInfo: formData.paymentInfo,
         item: parsedCart,
       })
         .then(() => {
@@ -25,13 +36,21 @@ export default function CheckoutView() {
           setStatus("");
           setAddress("");
           setPayment("");
-            setItems([]);
+          setItems([]);
+          alert('Order placed successfully!');
             
         })
         .catch((error) => {});
 
       
     }
+  }
+
+  function handleInputChange(event) {
+    const { name, value } = event.target;
+    setFormData(prevState => ({
+      ...prevState, [name]: value
+    })); 
   }
 
   function selectOrderType(type) {
@@ -83,13 +102,15 @@ export default function CheckoutView() {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit()} className={styles.checkoutForm}>
+          <form onSubmit={handleSubmit} className={styles.checkoutForm}>
             <div className={styles.section}>
               <h2>Contact Information</h2>
               <input
                 type="text"
-                name="customerName"
-                placeholder="Customer Name"
+                name="name"
+                  placeholder="Customer Name"
+                  value={formData.name}
+                  onChange={handleInputChange}
                 required
               />
               <input type="email" name="email" placeholder="Email" required />
@@ -100,7 +121,9 @@ export default function CheckoutView() {
                   <input
                     type="text"
                     name="address"
-                    placeholder="Address"
+                      placeholder="Address"
+                      value={formData.address}
+                      onChange={handleInputChange}
                     required
                   />
                   <div className={styles.cityStateZip}>
@@ -125,8 +148,10 @@ export default function CheckoutView() {
                 <h2>Payment</h2>
                 <input
                   type="text"
-                  name="cardNumber"
-                  placeholder="Card Number"
+                  name="paymentInfo"
+                    placeholder="Card Number"
+                    value={formData.paymentInfo}
+                    onChange={handleInputChange}
                   required
                 />
                 <input
@@ -136,14 +161,14 @@ export default function CheckoutView() {
                   required
                 />
                 <input type="text" name="cv" placeholder="CV" required />
-                <input type="text" name="Perm Pickup" placeholder="Pick Up" readOnly />
+                <input type="text" name="Billing Address" placeholder="Billing Address" required />
               </div>
             </div>
             <SideCart cartItems={cartItems} />
 
             <button type="submit" className={styles.placeOrderButton}>
               Place {orderType === "delivery" ? "Delivery" : "Pickup"} Order
-            </button>
+              </button>
           </form>
         </div>
       )}
