@@ -1,9 +1,9 @@
 import axios from "axios";
 
 export default {
-  createSale() {
+  createSale(sale) {
     
-    return axios.post("/Pizzas/createSale");
+    return axios.post("/Pizzas/createSale", sale);
     
   },
 
@@ -15,12 +15,16 @@ export default {
     return axios.get("/Pizzas/completedSales");
   },
 
-  readySales() {
+  getReadySales() {
     return axios.get(`/Pizza/readySales`);
   },
 
   getAllsales(){
     return axios.get('/Pizza/allSales')
+  },
+
+  updateSaleStatus(saleId, newStatus){
+      return axios.put(`/updateSalesStatus/${saleId}/${newStatus}`)
   }
 
 };

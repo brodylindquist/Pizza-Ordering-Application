@@ -175,6 +175,12 @@ public class ItemController {
         return prepareSale(saleDao.getSaleById(saleId));
     }
 
+    @RequestMapping(path = "/updateSalesStatus/{saleId}/{newStatus}", method = RequestMethod.PUT)
+    public Sale updateSaleStatus(@PathVariable int saleId, @PathVariable  String newStatus){
+        saleDao.updateSaleStatus(saleId, newStatus);
+        return prepareSale(saleDao.getSaleById(saleId));
+    }
+
     @RequestMapping(path = "/{itemId}/deactivate", method = RequestMethod.PUT)
     public Item deactivateItem(@PathVariable int itemId){
         return prepareItem(itemDao.deactivateItem(itemDao.getItemById(itemId)));

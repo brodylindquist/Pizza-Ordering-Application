@@ -159,6 +159,15 @@ public class JdbcSaleDao implements SaleDao{
         }
     }
 
+    public void updateSaleStatus(int id, String newStatus){
+        try {
+            String sql = "UPDATE sale SET status = ? WHERE id = ?";
+            jdbcTemplate.update(sql, newStatus, id);
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+    }
+
     private Sale mapToSale(SqlRowSet sql){
         return new Sale(
                 sql.getInt("id"),
