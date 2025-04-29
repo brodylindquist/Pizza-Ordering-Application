@@ -30,7 +30,15 @@ INSERT INTO ingredient (name, price, quantity, type) VALUES ('Pepperoni', 0.10, 
 INSERT INTO ingredient (name, price, quantity, type) VALUES ('Bacon', 0.10, 12, 'regular');
 INSERT INTO ingredient (name, price, quantity, type) VALUES ('Literal Gold', 0.10, 2, 'premium');
 INSERT INTO ingredient (name, price, quantity, type) VALUES ('Ambrosia', 0.10, 1, 'premium');
+INSERT INTO ingredient (name, price, quantity, type) VALUES ('Pineapple', 0.10, 1, 'premium');
+INSERT INTO ingredient (name, price, quantity, type) VALUES ('Developers Tears', 0.10, 1, 'premium');
+INSERT INTO ingredient (name, price, quantity, type) VALUES ('Java (beans)', 0.10, 1, 'premium');
+INSERT INTO ingredient (name, price, quantity, type) VALUES ('Truffles', 0.10, 1, 'premium');
+INSERT INTO ingredient (name, price, quantity, type) VALUES ('Bananas', 0.10, 1, 'premium');
 INSERT INTO ingredient (name, price, quantity, type) VALUES ('Alfredo', 0.10, 5, 'sauce');
+INSERT INTO ingredient (name, price, quantity, type) VALUES ('Saucey', 0.10, 5, 'sauce');
+INSERT INTO ingredient (name, price, quantity, type) VALUES ('Saucyer', 0.10, 5, 'sauce');
+INSERT INTO ingredient (name, price, quantity, type) VALUES ('Sauciest', 0.10, 5, 'sauce');
 INSERT INTO ingredient (name, price, quantity, type) VALUES ('Italian', 0.10, 0, 'sauce');
 INSERT INTO ingredient (name, price, quantity, type) VALUES ('Gluten Free', 0.10, 10, 'Crust');
 INSERT INTO ingredient (name, price, quantity, type) VALUES ('Normal', 0.10, 15, 'Crust');
