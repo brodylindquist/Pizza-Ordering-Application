@@ -6,8 +6,8 @@ INSERT INTO users (user_id, username, password_hash, role) VALUES (2, 'admin', '
 INSERT INTO users (user_id, username, password_hash, role) VALUES (3, 'Usertest', '$2a$08$UkVvwpULis18S19S5pZFn.YHPZt3oaqHZnDwqbCW9pft6uFtkXKDC', 'ROLE_USER');
 
 
-INSERT INTO sale (cust_name, address, status) VALUES ('Person 1','The stars', 'PENDING');
-INSERT INTO sale (cust_name, address, payment_info, status) VALUES ('Person 3','The moon', '1099109910991099', 'COMPLETE');
+INSERT INTO sale (cust_name, address, status) VALUES ('Person 1','The stars', 'Pending');
+INSERT INTO sale (cust_name, address, payment_info, status) VALUES ('Person 3','The moon', '1099109910991099', 'Complete');
 
 INSERT INTO item (type, name, price, specialty) VALUES ('L','Deluxe', 10.00, true);
 INSERT INTO item (type, name, price, specialty) VALUES ('M','Deluxe', 10.00, true);
