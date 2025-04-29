@@ -38,6 +38,22 @@ public class ItemController {
     }
 
     @RequestMapping(path = "/AllItems", method = RequestMethod.GET)
+    public List<Item> getAllItems(){
+        List<Item> allItems = new ArrayList<>();
+        try {
+            allItems = itemDao.getAllItems();
+        }
+        catch (DaoException e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+        }
+        List<Item> preparedItems = new ArrayList<>();
+        for (Item item : allItems){
+            preparedItems.add(prepareItem(item));
+        }
+        return preparedItems;
+    }
+
+    @RequestMapping(path = "/SpecialtyItems", method = RequestMethod.GET)
     public List<Item> getSpecialtyItems(){
         List<Item> specialtyItems = new ArrayList<>();
         try {

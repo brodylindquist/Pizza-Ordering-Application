@@ -30,6 +30,7 @@ CREATE TABLE item(
 	img VARCHAR(100),
 	specialty VARCHAR(5),
 	active VARCHAR(5) DEFAULT TRUE,
+	status VARCHAR(10),
 	CONSTRAINT PK_item PRIMARY KEY (id)
 );
 
@@ -50,6 +51,7 @@ CREATE TABLE ingredient(
 	type varchar(10) NOT NULL,
 	price FLOAT NOT NULL,
 	quantity INTEGER NOT NULL DEFAULT 0,
+	status VARCHAR(10),
 	CONSTRAINT PK_ingredient PRIMARY KEY (id)
 );
 

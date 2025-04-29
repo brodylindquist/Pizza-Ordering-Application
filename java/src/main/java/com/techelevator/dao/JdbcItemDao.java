@@ -25,9 +25,24 @@ public class JdbcItemDao implements ItemDao {
     }
 
     @Override
-    public List<Item> getSpecialtyItems(){
-         List<Item> spItems = new ArrayList<>();
+    public List<Item> getAllItems(){
+         List<Item> allItems = new ArrayList<>();
          String sql = "SELECT * FROM item WHERE name IS NOT NULL";
+        try {
+            SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
+            while (results.next()) {
+                allItems.add(mapRowToItem(results, jdbcTemplate));
+            }
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+         return allItems;
+    }
+
+    @Override
+    public List<Item> getSpecialtyItems(){
+        List<Item> spItems = new ArrayList<>();
+        String sql = "SELECT * FROM item WHERE specialty is 'true'";
         try {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
             while (results.next()) {
@@ -36,8 +51,9 @@ public class JdbcItemDao implements ItemDao {
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         }
-         return spItems;
+        return spItems;
     }
+
     @Override
     public Item getItemById(int id){
         try {

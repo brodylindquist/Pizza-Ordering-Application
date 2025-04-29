@@ -9,6 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public interface ItemDao {
+    List<Item> getAllItems();
+
     List<Item> getSpecialtyItems();
 
     Item getItemById(int id);
