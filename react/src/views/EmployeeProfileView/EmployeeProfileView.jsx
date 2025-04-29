@@ -15,7 +15,7 @@ export default function EmployeeProfileView() {
   const [selectedIngredients, setSelectedIngredients] = useState("");
   const [availableIngredients, setAvailableIngredients] = useState([]);
   const [pizzaOptions, setPizzaOptions] = useState([]);
-  const [specialtyPizza, setSpecialityPizza] = useState([]);
+  const [specialtyPizza, setSpecialtyPizza] = useState([]);
   
   const itemTypes = ['Pizza', 'Sides', 'Drinks', 'Crust', 'Sauce'];
 
@@ -54,23 +54,25 @@ export default function EmployeeProfileView() {
       });
     MenuItemService.getSpecialtyPizzas()
       .then((response) => {
-        setSpecialityPizza(response.data);
+        setSpecialtyPizza(response.data);
       })
       .catch(() => {
       console.log("Failed to load Specialty Pizzas.")
     })
   }, []);
 
-  function toggleAvailability(itemId, currentStatus) {
-    const oneForAll = isSpecialty ? MenuItemService.updateSpecialtyPizzas : MenuIngredientService.updateMenuIngredients;
+  function togglePizzaAvailability(id,  currentStatus) {
+   
+    MenuItemService.updateSpecialtyPizzas(id, !currentStatus);
+   }
 
-    oneForAll(itemId, !currentStatus)
-      .then(() => {
-        if (isSpecialty) {
-        setSpecialityPizza()
-      }
-    })
-  }
+   
+  function toggleIngredientAvailability(id,  currentStatus) {
+   
+    MenuIngredientService.updateMenuIngredients(id, !currentStatus);
+   }
+   
+  
 
   return (
     <div className={styles.container}>
@@ -145,21 +147,32 @@ export default function EmployeeProfileView() {
           </button>
         </form>
         <div className={styles.mngmntSection}>
-          <h2>Manage Pizza Ingredients</h2>
-          {pizzaOptions.map((ingredient) => (
-            <div key={ingredient.id} className={styles.itemRow}>
-              <span>
-                {ingredient.name}
-              </span>
-              <button
-              onClick={toggleAvailability}>   /* toggleAvailability logic needed for it to work*/
-                Mark Unavailable / Mark Available - will expand on this
-              </button>
-              /// Management of Pizzas down below
+        {specialtyPizza.map((pizza) => (
+          <div key={pizza.id} className={styles.menuCard}>
+           <p>{pizza.name}</p>
+           <button onClick={togglePizzaAvailability(pizza.id, pizza.active)}>
+            toggle status
+           </button>
+            
+          
+          </div>
+        ))}
+
+        {availableIngredients.map((ingredient) => (
+          <div key={ingredient.id} className={styles.menuCard}>
+           <p>{ingredient.name}</p>
+           <button onClick={toggleIngredientAvailability(ingredient.id, ingredient.active)}>
+            toggle status
+           </button>
+            
+          
+          </div>
+        ))}
+
             </div>
-          ))}
+          
         </div>
       </div>
-    </div>
-  );
+    
+  )
 }
