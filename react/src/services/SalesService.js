@@ -4,7 +4,7 @@ export default {
   createSale(sale) {
     
     return axios.post("/Pizzas/createSale", sale);
-    
+    localStorage.removeItem("cart");
   },
 
   getPendingSales() {
