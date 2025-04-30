@@ -14,15 +14,15 @@ export default {
   },
 
   updateMenuItem(id, item) {
-    return axios.put(`/menu/${id}`, item);
+    return axios.put(`/Pizzas/menu/${id}`, item);
   },
 
   getSpecialtyPizzas() {
-    return axios.get(`/Pizzas/specialty`);
+    return axios.get(`/Pizzas/SpecialtyItems`);
   },
 
-  updateSpecialtyPizzas() {
-    return axios.put(`Pizzas/${id}`);
+  updateSpecialtyPizzas(id) {
+    return axios.put(`Pizzas/update/${id}`);
   }
 
 

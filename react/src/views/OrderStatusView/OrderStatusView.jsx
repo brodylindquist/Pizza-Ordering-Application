@@ -33,15 +33,12 @@ export default function OrderStatusView() {
 
   function updateOrderStatus(orderId, newStatus) {
     SalesService.updateSaleStatus(orderId, newStatus)
-      .then(() => {
-        return SalesService.getPendingSales();
-      })
       .then((response) => {
-        setPendingOrders(response.data);
         
-      })
-      .then((response) => {
-        setCompletedOrders(response.data);
+        SalesService.getPendingSales()
+          .then((response) => {
+            setOrders(response.data);
+          })
       })
       .catch((error) => {
         console.log("Update failed.");

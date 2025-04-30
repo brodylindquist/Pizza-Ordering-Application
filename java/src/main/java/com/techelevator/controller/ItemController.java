@@ -103,6 +103,16 @@ public class ItemController {
 
         return prepareItem(createdPizza);
     }
+    @RequestMapping(path = "/update/{id}", method = RequestMethod.PUT)
+    public Item updatePizza(@RequestBody int id){
+        int updatedPizza = id;
+        Item createdPizza = null;
+
+        //add pizza to order
+
+        return prepareItem(createdPizza);
+    }
+
 
 
     @RequestMapping(path = "/CreateMenuItem", method = RequestMethod.POST)

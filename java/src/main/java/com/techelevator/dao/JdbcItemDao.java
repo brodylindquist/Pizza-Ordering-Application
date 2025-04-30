@@ -2,13 +2,9 @@ package com.techelevator.dao;
 
 
 import com.techelevator.exception.DaoException;
-import com.techelevator.model.Ingredient;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.SqlReturnResultSet;
 import org.springframework.jdbc.support.rowset.SqlRowSet;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import com.techelevator.model.Item;
@@ -42,7 +38,7 @@ public class JdbcItemDao implements ItemDao {
     @Override
     public List<Item> getSpecialtyItems(){
         List<Item> spItems = new ArrayList<>();
-        String sql = "SELECT * FROM item WHERE specialty is 'true'";
+        String sql = "SELECT * FROM item WHERE specialty = 'true'";
         try {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
             while (results.next()) {
@@ -58,6 +54,19 @@ public class JdbcItemDao implements ItemDao {
     public Item getItemById(int id){
         try {
             String sql = "SELECT * FROM item WHERE id = ?";
+            SqlRowSet result = jdbcTemplate.queryForRowSet(sql, id);
+            if (result.next()){
+                return mapRowToItem(result, jdbcTemplate);
+            }
+            return null;
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+    }
+    @Override
+    public Item updateItemById(int id){
+        try {
+            String sql = "UPDATE item SET active = 'False' WHERE id = ? RETURNING active;";
             SqlRowSet result = jdbcTemplate.queryForRowSet(sql, id);
             if (result.next()){
                 return mapRowToItem(result, jdbcTemplate);

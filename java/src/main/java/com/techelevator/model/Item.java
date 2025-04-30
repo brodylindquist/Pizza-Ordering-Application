@@ -88,4 +88,6 @@ public class Item {
     public void addIngredient(int ingredient){
         this.ingredients.add(ingredient);
     }
+
+
 }

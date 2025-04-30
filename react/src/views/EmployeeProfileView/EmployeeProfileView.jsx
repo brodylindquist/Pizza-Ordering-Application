@@ -61,12 +61,17 @@ export default function EmployeeProfileView() {
       });
   }, []);
 
-  function togglePizzaAvailability(id, currentStatus) {
-    MenuItemService.updateSpecialtyPizzas(id, !currentStatus);
+  function togglePizzaAvailability(id) {
+    MenuItemService.updateSpecialtyPizzas(id);
   }
 
   function toggleIngredientAvailability(id, currentStatus) {
-    MenuIngredientService.updateMenuIngredients(id, !currentStatus);
+    if(currentStatus){
+      MenuIngredientService.activateMenuIngredient(id);
+    }else{
+      MenuIngredientService.deactivateMenuIngredient(id);
+    }
+
   }
 
   return (
@@ -114,12 +119,12 @@ export default function EmployeeProfileView() {
                 <button
                   key={ingredient.id}
                   type="button"
-                  className={`${styles.ingredientButton} ${
+                  className={`${styles.ingredientButton} ${  // on phone, Think we could change color of button depending on if active or deactive? if easy*******
                     selectedIngredients.includes(ingredient.id)
                       ? styles.selected
                       : ""
                   }`}
-                  onClick={() => toggleIngredient(ingredient.id)}
+                  onClick={() => toggleIngredientAvailability(ingredient.id)}
                 >
                   {ingredient.name}
                 </button>
@@ -149,7 +154,7 @@ export default function EmployeeProfileView() {
           {specialtyPizza.map((pizza) => (
             <div key={pizza.id} className={styles.menuCard}>
               <p>{pizza.name}</p>
-              <button onClick={togglePizzaAvailability(pizza.id, pizza.active)}>
+              <button onClick={togglePizzaAvailability(pizza.id)}>
                 toggle status
               </button>
             </div>
@@ -158,6 +163,7 @@ export default function EmployeeProfileView() {
           {availableIngredients.map((ingredient) => (
             <div key={ingredient.id} className={styles.menuCard}>
               <p>{ingredient.name}</p>
+              <p>{ingredient.status}</p>
               <button
                 onClick={toggleIngredientAvailability(
                   ingredient.id,

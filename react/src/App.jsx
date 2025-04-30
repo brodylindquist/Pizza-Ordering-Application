@@ -69,7 +69,7 @@ export default function App() {
               <Route path="/logout" element={<LogoutView onLogout={handleLogout} />} />
               <Route path="/register" element={<RegisterView />} />
               <Route path="/checkout" element={<CheckOutView />} />
-              <Route path="/orderstatus" element={<OrderStatusViewNew />} />
+              <Route path="/orderstatus" element={<OrderStatusView />} />
               <Route
                 path="/EmployeeProfile"
                 element={
