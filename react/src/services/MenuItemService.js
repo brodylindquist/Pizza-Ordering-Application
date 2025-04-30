@@ -22,7 +22,7 @@ export default {
   },
 
   updateSpecialtyPizzas() {
-    return axios.put(`Pizzas/specialty/${id}`)
+    return axios.put(`Pizzas/${id}`);
   }
 
 

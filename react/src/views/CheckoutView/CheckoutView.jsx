@@ -26,7 +26,7 @@ export default function CheckoutView() {
     if (parsedCart) {
       SalesService.createSale({
         name: formData.name ,
-        status: "",
+        status: "Pending",
         address: formData.address,
         paymentInfo: formData.paymentInfo,
         item: parsedCart,
@@ -166,9 +166,10 @@ export default function CheckoutView() {
             </div>
             <SideCart cartItems={cartItems} />
 
-            <button type="submit" className={styles.placeOrderButton}>
-              Place {orderType === "delivery" ? "Delivery" : "Pickup"} Order
-              </button>
+            <Link to='/' className={styles.placeOrderButton} onClick={handleSubmit}>
+            Place {orderType === "delivery" ? "Delivery" : "Pickup"} Order
+            </Link>              
+              
           </form>
         </div>
       )}
