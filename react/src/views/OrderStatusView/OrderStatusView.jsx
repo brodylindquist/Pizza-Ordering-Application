@@ -3,33 +3,21 @@ import styles from "./OrderStatusView.module.css";
 import SalesService from "../../services/SalesService";
 
 export default function OrderStatusView() {
+  const [employeeName, setEmployeeName] = useState("Employee");
   const [orders, setOrders] = useState([]);
-  const [readyOrders, setReadyOrders] = useState([]);
-  const [pendingOrders, setPendingOrders] = useState([]);
   const [completedOrders, setCompletedOrders] = useState([]);
-  const [updateOrders, setUpdateOrders] = useState([]);
+  const [error, setError] = useState(null);
 
-    
-  
   useEffect(() => {
     SalesService.getPendingSales()
       .then((response) => {
-        setPendingOrders(response.data);
+        setOrders(response.data);
       })
       .catch((error) => {
-        console.log("failed to load items");
-      }, []);
+        console.log("Could not load orders.");
+        setError("Could not load orders.");
+      });
   }, []);
-
-/*   useEffect(() => {
-    SalesService.getReadySales()
-      .then((response) => {
-        setReadyOrders(response.data);
-      })
-      .catch((error) => {
-        console.log("failed to load items");
-      }, []);
-  }, []); */
 
   useEffect(() => {
     SalesService.getCompletedSales()
@@ -37,44 +25,27 @@ export default function OrderStatusView() {
         setCompletedOrders(response.data);
       })
       .catch((error) => {
-        console.log("failed to load items");
-      }, []);
+        console.log("Could not load completed orders.");
+        setError("Could not load completed orders.");
+      });
   }, []);
 
-  const [employeeName, setEmployeeName] = useState("");
-  
-  const [error, setError] = useState(null);
-
-  const handleCancelOrder = (orderId) => {
-    setUpdateOrders(orderId, "CANCELLED");
-  };
-
-  function getAllOrders() {
-    try {
-      setLoading(true);
-
-      setOrders({
-        pending: pendingOrders,
-        ready: readyOrders,
-        completed: completedOrders,
-        cancelled: [],
-      });
-    } catch (error) {
-      setError("Failed to fetch orders");
-      console.error("Error fetching orders:", error);
-    } finally {
-      setLoading(false);
-    }
-  }
-
   function updateOrderStatus(orderId, newStatus) {
-    try {
-      SalesService.updateSaleStatus(orderId, newStatus);
-      getAllOrders();
-    } catch (error) {
-      setError("Failed to update order status");
-      console.error("Error updating order:", error);
-    }
+    SalesService.updateSaleStatus(orderId, newStatus)
+      .then(() => {
+        return SalesService.getPendingSales();
+      })
+      .then((response) => {
+        setOrders(response.data);
+        return SalesService.getCompletedSales();
+      })
+      .then((response) => {
+        setCompletedOrders(response.data);
+      })
+      .catch((error) => {
+        console.log("Update failed.");
+        setError("Failed to update order.");
+      });
   }
 
   return (
@@ -82,41 +53,52 @@ export default function OrderStatusView() {
       <header>
         <h1>Hi {employeeName}!</h1>
       </header>
-
       <div className={styles.ordersGrid}>
         <div className={styles.activeSection}>
           <h2>Active Orders</h2>
-          <div className={styles.ordersList}>
-            {getAllOrders.map((order) => (
-              <div key={order.id} className={styles.orderCard}>
-                <div className={styles.orderInfo}>
-                  <h3>Order #{order.id}</h3>
-                  <p>{order.customerName}</p>
-                  <p>Status: {order.status}</p>
-                  <p>Total: ${order.total}</p>
-                </div>
-                <div className={styles.orderActions}>
-                  <select
-                    onChange={(event) =>
-                      updateOrderStatus(order.id, event.target.value)
-                    }
-                    value={order.status}
-                  >
-                    <option value="PENDING">Pending</option>
-                    <option value="READY">Ready</option>
-                    <option value="COMPLETED">Completed</option>
-                    <option value="CANCELLED">Cancelled</option>
-                  </select>
-                  <button
-                    onClick={handleCancelOrder(order.id, "CANCELLED")}
-                    className={styles.cancelButton}
-                  >
-                    Cancel
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
+          {orders.length === 0 ? (
+            <p>No Active Orders</p>
+          ) : (
+            <div className={styles.ordersList}>
+              {orders.map((order) => {
+                if (order.status === "Pending" || order.status === "Ready") {
+                  return (
+                    <div key={order.id} className={styles.orderCard}>
+                      <div className={styles.orderInfo}>
+                        <h3>Order #{order.saleId}</h3>
+                        <p>{order.name}</p>
+                        <p>Status: {order.status}</p>
+                        <p>Items: {order.items}</p>
+                      </div>
+                      <div className={styles.orderActions}>
+                        <select
+                          onChange={(event) =>
+                            updateOrderStatus(order.id, event.target.value)
+                          }
+                          value={order.status}
+                        >
+                          <option value="Pending">Pending</option>
+                          <option value="Ready">Ready</option>
+                          <option value="Completed">Completed</option>
+                          <option value="Cancelled">Cancelled</option>
+                        </select>
+                        <button
+                          onClick={() =>
+                            updateOrderStatus(order.id, "Cancelled")
+                          }
+                          className={styles.cancelButton}
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  );
+                } else {
+                  return null;
+                }
+              })}
+            </div>
+          )}
         </div>
         <div className={styles.completedSection}>
           <h2>Completed Orders</h2>
