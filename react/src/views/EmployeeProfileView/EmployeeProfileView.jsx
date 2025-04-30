@@ -9,17 +9,16 @@ import MenuItemService from "../../services/MenuItemService";
 export default function EmployeeProfileView() {
   const navigate = useNavigate();
   const user = useContext(UserContext);
-  const [price, setPrice] = useState('');
+  const [price, setPrice] = useState("");
   const [name, setName] = useState("");
   const [type, setType] = useState("");
   const [selectedIngredients, setSelectedIngredients] = useState("");
   const [availableIngredients, setAvailableIngredients] = useState([]);
   const [pizzaOptions, setPizzaOptions] = useState([]);
   const [specialtyPizza, setSpecialtyPizza] = useState([]);
-  
-  const itemTypes = ['Pizza', 'Sides', 'Drinks', 'Crust', 'Sauce'];
 
-  
+  const itemTypes = ["Pizza", "Sides", "Drinks", "Crust", "Sauce"];
+
   // [1,2,3,4]
   function handleSubmit(event) {
     event.preventDefault();
@@ -29,18 +28,19 @@ export default function EmployeeProfileView() {
         type,
         name,
         ingredients: selectedIngredients,
-        itemPrice: parseFloat(price)
+        itemPrice: parseFloat(price),
       })
         .then(() => {
-          setName('');
-          setType('');
+          setName("");
+          setType("");
           setSelectedIngredients([]);
-          setPrice('');
-          navigate('/employeeProfile');
+          setPrice("");
+          navigate("/employeeProfile");
         })
         .catch((error) => {
-          const message = error.response?.data?.message || 'Item creation failed.';
-         }); 
+          const message =
+            error.response?.data?.message || "Item creation failed.";
+        });
     }
   }
 
@@ -57,28 +57,23 @@ export default function EmployeeProfileView() {
         setSpecialtyPizza(response.data);
       })
       .catch(() => {
-      console.log("Failed to load Specialty Pizzas.")
-    })
+        console.log("Failed to load Specialty Pizzas.");
+      });
   }, []);
 
-  function togglePizzaAvailability(id,  currentStatus) {
-   
+  function togglePizzaAvailability(id, currentStatus) {
     MenuItemService.updateSpecialtyPizzas(id, !currentStatus);
-   }
+  }
 
-   
-  function toggleIngredientAvailability(id,  currentStatus) {
-   
+  function toggleIngredientAvailability(id, currentStatus) {
     MenuIngredientService.updateMenuIngredients(id, !currentStatus);
-   }
-   
-  
+  }
 
   return (
     <div className={styles.container}>
       <h1>User Profile</h1>
       <p>Hello, {user.username}!</p>
-  
+
       <div className={styles.createItemSection}>
         <h2>Create New Menu Item</h2>
         <form onSubmit={handleSubmit} className={styles.createItemForm}>
@@ -97,11 +92,13 @@ export default function EmployeeProfileView() {
           <div className={styles.formGroup}>
             <label>Select Item Type:</label>
             <div className={styles.typeButtons}>
-              {itemTypes.map(itemType => (
+              {itemTypes.map((itemType) => (
                 <button
                   key={itemType}
                   type="button"
-                  className={`${styles.typeButton} ${type === itemType ? styles.selected : ''}`}
+                  className={`${styles.typeButton} ${
+                    type === itemType ? styles.selected : ""
+                  }`}
                   onClick={() => setType(itemType)}
                 >
                   {itemType}
@@ -113,12 +110,14 @@ export default function EmployeeProfileView() {
           <div className={styles.formGroup}>
             <label>Select Ingredients:</label>
             <div className={styles.ingredientButtons}>
-              {availableIngredients.map(ingredient => (
+              {availableIngredients.map((ingredient) => (
                 <button
                   key={ingredient.id}
                   type="button"
                   className={`${styles.ingredientButton} ${
-                    selectedIngredients.includes(ingredient.id) ? styles.selected : ''
+                    selectedIngredients.includes(ingredient.id)
+                      ? styles.selected
+                      : ""
                   }`}
                   onClick={() => toggleIngredient(ingredient.id)}
                 >
@@ -147,32 +146,30 @@ export default function EmployeeProfileView() {
           </button>
         </form>
         <div className={styles.mngmntSection}>
-        {specialtyPizza.map((pizza) => (
-          <div key={pizza.id} className={styles.menuCard}>
-           <p>{pizza.name}</p>
-           <button onClick={togglePizzaAvailability(pizza.id, pizza.active)}>
-            toggle status
-           </button>
-            
-          
-          </div>
-        ))}
-
-        {availableIngredients.map((ingredient) => (
-          <div key={ingredient.id} className={styles.menuCard}>
-           <p>{ingredient.name}</p>
-           <button onClick={toggleIngredientAvailability(ingredient.id, ingredient.active)}>
-            toggle status
-           </button>
-            
-          
-          </div>
-        ))}
-
+          {specialtyPizza.map((pizza) => (
+            <div key={pizza.id} className={styles.menuCard}>
+              <p>{pizza.name}</p>
+              <button onClick={togglePizzaAvailability(pizza.id, pizza.active)}>
+                toggle status
+              </button>
             </div>
-          
+          ))}
+
+          {availableIngredients.map((ingredient) => (
+            <div key={ingredient.id} className={styles.menuCard}>
+              <p>{ingredient.name}</p>
+              <button
+                onClick={toggleIngredientAvailability(
+                  ingredient.id,
+                  ingredient.active
+                )}
+              >
+                toggle status
+              </button>
+            </div>
+          ))}
         </div>
       </div>
-    
-  )
+    </div>
+  );
 }

@@ -7,6 +7,7 @@ export default function OrderStatusView() {
   const [readyOrders, setReadyOrders] = useState([]);
   const [pendingOrders, setPendingOrders] = useState([]);
   const [completedOrders, setCompletedOrders] = useState([]);
+  const [updateOrders, setUpdateOrders] = useState([]);
 
     
   
@@ -20,7 +21,7 @@ export default function OrderStatusView() {
       }, []);
   }, []);
 
-  useEffect(() => {
+/*   useEffect(() => {
     SalesService.getReadySales()
       .then((response) => {
         setReadyOrders(response.data);
@@ -28,7 +29,7 @@ export default function OrderStatusView() {
       .catch((error) => {
         console.log("failed to load items");
       }, []);
-  }, []);
+  }, []); */
 
   useEffect(() => {
     SalesService.getCompletedSales()
@@ -41,11 +42,11 @@ export default function OrderStatusView() {
   }, []);
 
   const [employeeName, setEmployeeName] = useState("");
-  const [loading, setLoading] = useState(true);
+  
   const [error, setError] = useState(null);
 
   const handleCancelOrder = (orderId) => {
-    updateOrderStatus(orderId, "CANCELLED");
+    setUpdateOrders(orderId, "CANCELLED");
   };
 
   function getAllOrders() {
@@ -68,7 +69,7 @@ export default function OrderStatusView() {
 
   function updateOrderStatus(orderId, newStatus) {
     try {
-      SalesService.updateOrderStatus(orderId, newStatus);
+      SalesService.updateSaleStatus(orderId, newStatus);
       getAllOrders();
     } catch (error) {
       setError("Failed to update order status");
@@ -86,7 +87,7 @@ export default function OrderStatusView() {
         <div className={styles.activeSection}>
           <h2>Active Orders</h2>
           <div className={styles.ordersList}>
-            {[...pendingOrders, ...readyOrders].map((order) => (
+            {getAllOrders.map((order) => (
               <div key={order.id} className={styles.orderCard}>
                 <div className={styles.orderInfo}>
                   <h3>Order #{order.id}</h3>
@@ -107,7 +108,7 @@ export default function OrderStatusView() {
                     <option value="CANCELLED">Cancelled</option>
                   </select>
                   <button
-                    onClick={updateOrderStatus(order.id, "CANCELLED")}
+                    onClick={handleCancelOrder(order.id, "CANCELLED")}
                     className={styles.cancelButton}
                   >
                     Cancel

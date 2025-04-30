@@ -15,9 +15,7 @@ export default {
     return axios.get("/Pizzas/completedSales");
   },
 
-  getReadySales() {
-    return axios.get(`/Pizza/readySales`);
-  },
+ 
 
   getAllsales(){
     return axios.get('/Pizza/allSales')
