@@ -7,6 +7,7 @@ export default function OrderStatusView() {
   const [orders, setOrders] = useState([]);
   const [completedOrders, setCompletedOrders] = useState([]);
   const [error, setError] = useState(null);
+  
 
   useEffect(() => {
     SalesService.getPendingSales()
@@ -36,8 +37,8 @@ export default function OrderStatusView() {
         return SalesService.getPendingSales();
       })
       .then((response) => {
-        setOrders(response.data);
-        return SalesService.getCompletedSales();
+        setPendingOrders(response.data);
+        
       })
       .then((response) => {
         setCompletedOrders(response.data);
@@ -46,6 +47,18 @@ export default function OrderStatusView() {
         console.log("Update failed.");
         setError("Failed to update order.");
       });
+  }
+
+  const handleCancelOrder = (saleId) =>{
+    updateOrderStatus(saleId, 'Cancelled');
+  };
+
+  function isPickUp(address){
+    if(address){
+      return `address: ${address}`
+    }else{
+      return 'pick up'
+    }
   }
 
   return (
@@ -69,22 +82,26 @@ export default function OrderStatusView() {
                         <p>{order.name}</p>
                         <p>Status: {order.status}</p>
                         <p>Items: {order.items}</p>
+                        <p>{isPickUp(order.address)}</p>
                       </div>
                       <div className={styles.orderActions}>
-                        <select
-                          onChange={(event) =>
-                            updateOrderStatus(order.id, event.target.value)
-                          }
-                          value={order.status}
-                        >
-                          <option value="Pending">Pending</option>
-                          <option value="Ready">Ready</option>
-                          <option value="Completed">Completed</option>
-                          <option value="Cancelled">Cancelled</option>
-                        </select>
+                      <select
+                                        value={order.status}
+                                        onChange={(e) =>{
+                                          updateOrderStatus(order.saleId, e.target.value)
+                                        }}
+                                        
+                                    >
+                                        <option value="Pending">Pending</option>
+                                        <option value="Ready">Ready</option>
+                                        <option value="Completed">Completed</option>
+                                        <option value="Cancelled">Cancelled</option>
+                                        
+                                        
+                                    </select>
                         <button
                           onClick={() =>
-                            updateOrderStatus(order.id, "Cancelled")
+                            handleCancelOrder(order.saleId)
                           }
                           className={styles.cancelButton}
                         >
@@ -104,12 +121,10 @@ export default function OrderStatusView() {
           <h2>Completed Orders</h2>
           <div className={styles.ordersList}>
             {completedOrders.map((order) => (
-              <div key={order.id} className={styles.orderCard}>
-                <h3>Order #{order.id}</h3>
-                <p>{order.customerName}</p>
-                <p>
-                  Completed: {new Date(order.completedTime).toLocaleString()}
-                </p>
+              <div key={order.saleId} className={styles.orderCard}>
+                <h3>Order #{order.saleId}</h3>
+                <p>{order.name}</p>
+              
               </div>
             ))}
           </div>

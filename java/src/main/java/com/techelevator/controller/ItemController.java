@@ -191,8 +191,8 @@ public class ItemController {
         return prepareSale(saleDao.getSaleById(saleId));
     }
 
-    @RequestMapping(path = "/updateSalesStatus/{saleId}/{newStatus}", method = RequestMethod.PUT)
-    public Sale updateSaleStatus(@PathVariable int saleId, @PathVariable  String newStatus){
+    @RequestMapping(path = "/updateSalesStatus/{saleId}", method = RequestMethod.PUT)
+    public Sale updateSaleStatus(@PathVariable int saleId, @RequestParam  String newStatus){
         saleDao.updateSaleStatus(saleId, newStatus);
         return prepareSale(saleDao.getSaleById(saleId));
     }
