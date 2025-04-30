@@ -22,7 +22,7 @@ export default {
   },
 
   updateSaleStatus(saleId, newStatus){
-      return axios.put(`/updateSalesStatus/${saleId}/${newStatus}`)
+      return axios.put(`/Pizzas/updateSalesStatus/${saleId}/${newStatus}`)
   }
 
 };
