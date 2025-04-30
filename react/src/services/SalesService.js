@@ -18,7 +18,7 @@ export default {
  
 
   getAllsales(){
-    return axios.get('/Pizza/allSales')
+    return axios.get('/Pizzas/allSales')
   },
 
   updateSaleStatus(saleId, newStatus){

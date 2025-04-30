@@ -10,6 +10,7 @@ import EmployeeProfileView from './views/EmployeeProfileView/EmployeeProfileView
 import MainNav from './components/MainNav/MainNav';
 import ProtectedRoute from './components/ProtectedRoute';
 import OrderStatusView from './views/OrderStatusView/OrderStatusView';
+import OrderStatusViewNew from './views/OrderStatusView/OrderStatusViewNew';
 import axios from 'axios';
 import MenuView from './views/MenuView/MenuView';
 import CheckOutView from './views/CheckoutView/CheckoutView';
@@ -68,7 +69,7 @@ export default function App() {
               <Route path="/logout" element={<LogoutView onLogout={handleLogout} />} />
               <Route path="/register" element={<RegisterView />} />
               <Route path="/checkout" element={<CheckOutView />} />
-              <Route path="/orderstatus" element={<OrderStatusView />} />
+              <Route path="/orderstatus" element={<OrderStatusViewNew />} />
               <Route
                 path="/EmployeeProfile"
                 element={
