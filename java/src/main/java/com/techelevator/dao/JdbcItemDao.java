@@ -65,11 +65,15 @@ public class JdbcItemDao implements ItemDao {
     }
     @Override
     public Item updateItemById(int id){
+        Item updatedItem = getItemById(id);
         try {
-            String sql = "UPDATE item SET active = 'False' WHERE id = ? RETURNING active;";
-            SqlRowSet result = jdbcTemplate.queryForRowSet(sql, id);
-            if (result.next()){
-                return mapRowToItem(result, jdbcTemplate);
+            if (updatedItem.isActive())
+                {
+                    String sql = "UPDATE item SET active = 'False' WHERE id = ? RETURNING active;";
+                    SqlRowSet result = jdbcTemplate.queryForRowSet(sql, id);
+                }else{
+                    String sql = "UPDATE item SET active = 'True' WHERE id = ? RETURNING active;";
+                    SqlRowSet result = jdbcTemplate.queryForRowSet(sql, id);
             }
             return null;
         } catch (CannotGetJdbcConnectionException e) {
@@ -142,7 +146,7 @@ public class JdbcItemDao implements ItemDao {
                 result.getString("type"),
                 result.getString("name"),
                 result.getDouble("price"),
-                result.getString("active").equals("true")
+                result.getString("active").equals("True")
         );
         String sql = "SELECT i.id FROM ingredient i " +
                 "JOIN item_ingredient ii ON ii.ingredient_id = i.id " +

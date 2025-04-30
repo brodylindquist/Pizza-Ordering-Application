@@ -154,7 +154,7 @@ export default function EmployeeProfileView() {
           {specialtyPizza.map((pizza) => (
             <div key={pizza.id} className={styles.menuCard}>
               <p>{pizza.name}</p>
-              <button onClick={togglePizzaAvailability(pizza.id)}>
+              <button onClick={() => togglePizzaAvailability(pizza.id)}>
                 toggle status
               </button>
             </div>

@@ -104,9 +104,10 @@ public class ItemController {
         return prepareItem(createdPizza);
     }
     @RequestMapping(path = "/update/{id}", method = RequestMethod.PUT)
-    public Item updatePizza(@RequestBody int id){
-        int updatedPizza = id;
-        Item createdPizza = null;
+    public Item updatePizza(@PathVariable int id){
+
+        itemDao.updateItemById(id);
+        Item createdPizza = getItemById(id);
 
         //add pizza to order
 
