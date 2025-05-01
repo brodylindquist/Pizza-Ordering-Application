@@ -10,12 +10,19 @@ public class Ingredient {
     int quantity;
     private String type;
 
-    public Ingredient(int topping_id, String name, String type, BigDecimal topping_price, int quantity){
+    private boolean active;
+
+
+
+
+
+    public Ingredient(int topping_id, String name, String type, BigDecimal topping_price, int quantity, boolean active){
         this.id = topping_id;
         this.name = name;
         this.type = type;
         this.price = topping_price;
         this.quantity = quantity;
+        this.active = active;
     }
 
     public int getId() {
@@ -36,5 +43,12 @@ public class Ingredient {
 
     public String getType() {
         return type;
+    }
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
+    public boolean isActive() {
+        return active;
     }
 }

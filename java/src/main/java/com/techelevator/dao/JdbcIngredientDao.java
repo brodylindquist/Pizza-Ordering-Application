@@ -117,13 +117,41 @@ public class JdbcIngredientDao implements IngredientDao{
         }
     }
 
+
+
+    public Ingredient deactivateingredient(Ingredient ingredient){
+        try {
+            String sql = "UPDATE ingredient SET status = 'False' WHERE id = ? RETURNING status;";
+            ingredient.setActive(jdbcTemplate.queryForObject(sql, boolean.class, ingredient.getId()));
+            return ingredient;
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (NullPointerException e) {
+            return null;
+        }
+    }
+
+    public Ingredient activateIngredient(Ingredient ingredient){
+        try {
+            String sql = "UPDATE ingredient SET status = 'True' WHERE id = ? RETURNING status;";
+            ingredient.setActive(jdbcTemplate.queryForObject(sql, boolean.class, ingredient.getId()));
+            return ingredient;
+        } catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        } catch (NullPointerException e) {
+            return null;
+        }
+    }
+
     private Ingredient mapRowToIngredient(SqlRowSet sql){
         return new Ingredient(
                 sql.getInt("id"),
                 sql.getString("name"),
                 sql.getString("type"),
                 sql.getBigDecimal("price"),
-                sql.getInt("quantity")
+                sql.getInt("quantity"),
+                sql.getString("status").equals("True")
+
         );
     }
 

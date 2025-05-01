@@ -259,4 +259,16 @@ public class ItemController {
     public Item ping(@RequestBody Item item){
         return item;
     }
+
+    @RequestMapping(path= "/UpdatedIngredient/{id}", method = RequestMethod.PUT)
+    public Ingredient updateIngredient(@PathVariable int id){
+        Ingredient updatedIngredient = ingredientDao.getIngredientById(id);
+
+        if(updatedIngredient.isActive() == false){
+            updatedIngredient = ingredientDao.activateIngredient(updatedIngredient);
+        }else{
+            updatedIngredient = ingredientDao.deactivateingredient(updatedIngredient);
+        }
+        return updatedIngredient;
+    }
 }
