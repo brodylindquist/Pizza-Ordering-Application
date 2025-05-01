@@ -6,7 +6,7 @@ export default function Slider() {
   const slides = [
     { src: './src/assets/images/pep-pizza.png', alt: 'Pizza' },
     { src: './src/assets/images/saucingTheDough.jpg', alt: 'Sauce'},
-    { src: './src/assets/images/chefftossing.jpg', alt: 'Chef' }
+    { src: './src/assets/images/chefftossing.png', alt: 'Chef' }
   ];
   const prevSlide = () => {
     setCurrentSlide(current =>

@@ -112,3 +112,11 @@ section h2{
 .orderTypeButton:hover{
     background: #d50505;
 }
+
+/* Imagesss for dayss */
+
+.menuImage{
+    width: 100px;
+    height: auto;
+    margin-right: 1rem;
+}

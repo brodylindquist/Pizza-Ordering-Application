@@ -95,3 +95,40 @@
 .checkoutButton:hover {
     background: #d50505;
 }
+
+/*CartOverLay */
+
+.overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.sideCart{
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100vh;
+    background-color: white;
+    padding: 20px;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s ease;
+    z-index: 1000;
+}
+
+.sideCart.visible{
+    right: 0;
+}
+
+/* Imagesss for dayss */
+
+.menuImage{
+    width: 100px;
+    height: auto;
+    margin-right: 1rem;
+}

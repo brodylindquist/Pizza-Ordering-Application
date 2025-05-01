@@ -81,8 +81,8 @@
     font-weight: bold;
     cursor: pointer;
     transition: all 0.3s ease;
-    width: 80px;
-    margin: 8px;
+    width: 100px;
+    margin-top: 8px;
   }
 
   .activeButton{
@@ -98,5 +98,26 @@
   .statusButton:hover{
     opacity: 0.8;
     transform: scale(1.1);
+  }
+
+  /* adding direction */
+
+  .mngmntSection{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .menuCard{
+    display: flex;
+    flex: 1 1 300px;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: whitesmoke;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   }
 

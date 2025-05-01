@@ -91,6 +91,7 @@ export default function CheckoutView() {
               <div key={item.id} className={styles.cartItem}>
                 <div className={styles.itemDetails}>
                   <h3>{item.name}</h3>
+                  <img src={"./src/assets/images/" + item.img} alt={item.name} className={styles.menuImage}/>
                   <p>
                     ${item.itemPrice} × {item.quantity}
                   </p>

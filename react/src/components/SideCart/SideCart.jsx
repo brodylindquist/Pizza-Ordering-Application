@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import styles from './SideCart.module.css';
 
 
-export default function SideCart({isVisible, cartItems, onUpdateQuantity}) {
+export default function SideCart({isVisible, cartItems, onUpdateQuantity, onClose}) {
     const calculateTotal = () => {
         return cartItems.reduce((total, item) => total + (item.itemPrice * item.quantity), 0).toFixed(2);
     };
@@ -11,13 +11,17 @@ export default function SideCart({isVisible, cartItems, onUpdateQuantity}) {
     function hanldeClickOutside(event) {
         const sideCart = document.querySelector(`.${styles.sideCart}`);
     
-        if (isVisible && sideCart && !sideCart.contains(event.target)) {
-          setIsCartVisible(false);
+        if (sideCart && !sideCart.contains(event.target)) {
+          onClose();
         }
       }
 
     return (
-        <div className={`${styles.sideCart} ${isVisible ? styles.visible : ''}`}>
+        <>
+            {isVisible && (
+                <div className={styles.overlay} onClick={onClose}></div>
+            )}
+            <div className={`${styles.sideCart} ${isVisible ? styles.visible : ''}`}>
             <h2>Your Order</h2>
             {cartItems.length === 0 ? ( 
                 <p>Your cart is empty</p>
@@ -25,7 +29,7 @@ export default function SideCart({isVisible, cartItems, onUpdateQuantity}) {
                     <>
                         {cartItems.map((item) => (
                             <div key={item.id} className={styles.cartItem}>
-                                {item.name}
+                                <img src={"./src/assets/images/" + item.img} alt={item.name} className={styles.menuImage}/>
                             <div className={styles.itemDetails}>
                                     <h3>{item.name}</h3>
                                     <p>${item.itemPrice}</p>
@@ -56,6 +60,6 @@ export default function SideCart({isVisible, cartItems, onUpdateQuantity}) {
                     </>
             )}
         </div>
-
+        </>
     );
 }

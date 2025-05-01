@@ -99,6 +99,7 @@ export default function MenuView() {
         cartItems={cartItems}
         isVisible={isCartVisible}
         onUpdateQuantity={handleUpdateQuantity}
+        onClose={()=> setIsCartVisible(false)}
       />
 
       <CustomPizza

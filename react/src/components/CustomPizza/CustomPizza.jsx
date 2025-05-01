@@ -8,7 +8,7 @@ export default function CustomPizza({ menuIngredients, onAddToCart }) {
   const [ingredients, setIngredients] = useState([]);
   const [regularIngredients, setRegularIngredient] = useState([]);
   
-  
+  let price = 0;
 
   const [pizzaDetails, setPizzaDetails] = useState({
     size: "",
@@ -55,7 +55,7 @@ export default function CustomPizza({ menuIngredients, onAddToCart }) {
   }
 
   function customPizzaPrice() {
-    let price = 0;
+    
     if (pizzaDetails.size === "S") {
       price += 10.0;
     }
@@ -121,6 +121,7 @@ export default function CustomPizza({ menuIngredients, onAddToCart }) {
       name: 'Custom Pizza',
       type: 'Custom',
       itemPrice: customPizzaPrice(),
+      img: 'custompizza.png'
     };
     onAddToCart(newPizza);
   }
