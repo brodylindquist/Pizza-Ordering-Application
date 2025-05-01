@@ -28,13 +28,13 @@ export default function EmployeeProfileView() {
         type,
         name,
         ingredients: selectedIngredients,
-        itemPrice: parseFloat(price),
+        itemPrice: 10.00,
       })
         .then(() => {
           setName("");
           setType("");
           setSelectedIngredients([]);
-          setPrice("");
+          setItemPrice();
           navigate("/employeeProfile");
         })
         .catch((error) => {
@@ -43,6 +43,20 @@ export default function EmployeeProfileView() {
         });
     }
   }
+
+  function ingredientSelection(ingredientId){
+    const currentSelected = [...selectedIngredients];
+    const index = currentSelected.indexOf(ingredientId);
+      if (index === -1) {
+        currentSelected.push(ingredientId);
+      } else {
+        currentSelected.splice(index, 1);
+      }
+      setSelectedIngredients(currentSelected);
+    }
+  
+
+  
 
   useEffect(() => {
     MenuIngredientService.getAllMenuIngredients()
@@ -124,7 +138,7 @@ export default function EmployeeProfileView() {
                       ? styles.selected
                       : ""
                   }`}
-                  onClick={() => toggleIngredientAvailability(ingredient.id)}
+                  onClick={() => ingredientSelection(ingredient.id)}
                 >
                   {ingredient.name}
                 </button>

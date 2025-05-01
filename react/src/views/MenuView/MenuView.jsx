@@ -111,10 +111,9 @@ export default function MenuView() {
       <div className={styles.menuGrid}>
         {menuItems.map((item) => (
           <div key={item.id} className={styles.menuCard}>
-        
+            <img src={"./src/assets/images/" + item.img} alt={item.name} className={styles.menuImage}/>
             <h3>{item.name}</h3>
             <p>{item.type}</p>
-            <p>{item.img}</p>
             <p>{item.size}</p>
             <p>{item.additions}</p>
             <p className={styles.price}>${item.itemPrice}</p>

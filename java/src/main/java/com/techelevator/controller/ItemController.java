@@ -15,6 +15,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.math.BigDecimal;
 import java.security.Principal;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -48,6 +49,7 @@ public class ItemController {
         }
         List<Item> preparedItems = new ArrayList<>();
         for (Item item : allItems){
+           // System.out.println(Item.getImg());
             preparedItems.add(prepareItem(item));
         }
         return preparedItems;
@@ -166,10 +168,10 @@ public class ItemController {
     public Sale prepareSale(Sale sale) {
         Sale newSale = new Sale(sale);
         newSale.setItems(new ArrayList<Item>());
-        double sum = 0.00;
+        BigDecimal sum = BigDecimal.valueOf(0.00);
         for (Item item : sale.getItems()){
             Item newItem = prepareItem(item);
-            sum += newItem.getItemPrice();
+            sum = sum.add(newItem.getItemPrice());
             newSale.addItem(newItem);
         }
         newSale.setPrice(sum);
@@ -179,9 +181,9 @@ public class ItemController {
 
     public Item prepareItem(Item item){
         Item newItem = new Item(item);
-        double sum = newItem.getItemPrice();
+        BigDecimal sum = newItem.getItemPrice();
         for (Ingredient ingredient : ingredientDao.getIngredientsByItemId(newItem.getId())){
-            sum += ingredient.getPrice();
+            sum = sum.add(ingredient.getPrice());
         }
         newItem.setPrice(sum);
         System.out.println("item: "+sum);

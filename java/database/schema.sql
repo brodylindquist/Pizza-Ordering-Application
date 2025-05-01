@@ -27,7 +27,7 @@ CREATE TABLE item(
 	name VARCHAR(20),
 	type CHARACTER VARYING(25),
 	price FLOAT,
-	img VARCHAR(100),
+	img VARCHAR(200),
 	specialty VARCHAR(5),
 	active VARCHAR(5) DEFAULT TRUE,
 	status VARCHAR(10),

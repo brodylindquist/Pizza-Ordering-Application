@@ -1,5 +1,6 @@
 package com.techelevator.model;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,7 +13,7 @@ public class Sale {
     private String paymentInfo;
     private List<Item> items;
     private String status;
-    private double price = 0.00;
+    private BigDecimal price = BigDecimal.valueOf(0.00);
 
 
     public Sale(int saleId, String name, String address, String paymentInfo, String status) {
@@ -81,7 +82,7 @@ public class Sale {
         this.items.add(item);
     }
 
-    public void setPrice(double price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 }

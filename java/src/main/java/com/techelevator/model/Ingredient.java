@@ -1,14 +1,16 @@
 package com.techelevator.model;
 
+import java.math.BigDecimal;
+
 public class Ingredient {
 
     int id;
     String name;
-    double price;
+    BigDecimal price;
     int quantity;
     private String type;
 
-    public Ingredient(int topping_id, String name, String type, double topping_price, int quantity){
+    public Ingredient(int topping_id, String name, String type, BigDecimal topping_price, int quantity){
         this.id = topping_id;
         this.name = name;
         this.type = type;
@@ -24,7 +26,7 @@ public class Ingredient {
         return name;
     }
 
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 

@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 
 import com.techelevator.model.Item;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -95,19 +96,19 @@ public class JdbcItemDao implements ItemDao {
             };
 
             int id = jdbcTemplate.queryForObject(sql, int.class, type, name, price);
-            return new Item(id, type, name, price, true);
+            return new Item(id, type, name, BigDecimal.valueOf(price), name, true);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         }
     }
 
     @Override
-    public Item createMenuItem(String type, String name, String img, Double price){
+    public Item createMenuItem(String type, String name, String img, BigDecimal price){
         try {
             String sql = "INSERT INTO item (type, name, img, price) " +
                     "VALUES (?, ?, ?, ?) RETURNING id";
             int id = jdbcTemplate.queryForObject(sql, int.class, type, name, img, price);
-            return new Item(id, type, name, price, true);
+            return new Item(id, type, name, price, img, true);
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         } catch (NullPointerException e) {
@@ -145,9 +146,11 @@ public class JdbcItemDao implements ItemDao {
                 result.getInt("id"),
                 result.getString("type"),
                 result.getString("name"),
-                result.getDouble("price"),
+                result.getBigDecimal("price"),
+                result.getString("img"),
                 result.getString("active").equals("True")
         );
+        System.out.println(result.getString("img"));
         String sql = "SELECT i.id FROM ingredient i " +
                 "JOIN item_ingredient ii ON ii.ingredient_id = i.id " +
                 "WHERE ii.item_id = ?";
