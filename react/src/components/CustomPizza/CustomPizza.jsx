@@ -1,8 +1,12 @@
 import { useState, useEffect } from "react";
-import axios from 'axios';
+
 import styles from "./CustomPizza.module.css";
 
-const API_BASE_URL = 'http://localhost:9000';
+import MenuIngredientService from "../../services/MenuIngredientService";
+const [ingredients, setIngredients] = useState([]);
+const [regularIngredients, setRegularIngredient] = useState([]);
+
+
 
 export default function CustomPizza({menuIngredients, onAddToCart}) {
   const [pizzaDetails, setPizzaDetails] = useState({
@@ -28,28 +32,33 @@ export default function CustomPizza({menuIngredients, onAddToCart}) {
     }));
   }
 
-  function savePizza() {
-    const newPizza = {
-      ...pizzaDetails,
-      name: 'Custom Pizza',
-      type: 'Custom'
-    };
-
-    axios.post(`${API_BASE_URL}/Pizzas/CustomPizza`, newPizza, {
-      headers: { 'Content-Type': 'application/json' }
-    })
+  useEffect(() => {
+    MenuIngredientService.getAllMenuIngredients()
       .then((response) => {
-        onAddToCart(response.data);
+        setIngredients(response.data);
       })
       .catch((error) => {
-        console.error('Error saving pizza:', error);
+        console.log("failed to load ingredients");
       });
+  }, []);
+
+  function neededIngredient(){
+   
+      const placeHolder =[];
+      ingredients.forEach((selectedIngredient)=>{
+        if(selectedIngredient.type === 'regular'){
+          placeHolder.push(selectedIngredient);
+        }
+      });
+      setRegularIngredient(placeHolder);
+
+   
   }
 
   return (
     <div id="view-menu" className={styles.CustomPizza}>
       <h3>Create Your Custom Pizza</h3>
-
+     
       <div className={styles.optionSection}>
         <label>Size:</label>
         <select
@@ -58,11 +67,12 @@ export default function CustomPizza({menuIngredients, onAddToCart}) {
           onChange={handleDropdownChange}
         >
           <option value="">Select Size</option>
-          <option value="S">Small</option>
-          <option value="M">Medium</option>
-          <option value="L">Large</option>
+          <option value="S">Small: $(10)</option>
+          <option value="M">Medium: $(16.99)</option>
+          <option value="L">Large: $(25.99)</option>
         </select>
       </div>
+      
 
     <div className={styles.optionSection}>
       <label>Crust:</label>
@@ -72,8 +82,8 @@ export default function CustomPizza({menuIngredients, onAddToCart}) {
         onChange={handleDropdownChange}
       >
         <option value="">Select Crust</option>
-        <option value="regular">Hand Tossed ($0.00)</option>
-        <option value="thin">Pan ($0.00)</option>
+        <option value="regular">Hand Tossed ($1.50)</option>
+        <option value="thin">Pan ($3.00)</option>
         <option value="thick">Sauced Up (+$1.00)</option>
         <option value="stuffed">Stuffed (+$2.00)</option>
       </select>
@@ -90,14 +100,14 @@ export default function CustomPizza({menuIngredients, onAddToCart}) {
         <option value="tomato"> Marinara ($0.00)</option>
         <option value="bbq">BBQ (+$0.50)</option>
         <option value="alfredo">Alfredo (+$0.50)</option>
-        <option value="none">No Sauce (-$1.00)</option>
+        <option value="none">No Sauce (LEAVE NOW!!!)</option>
       </select>
     </div>
 
     {/* Toppings Selection */}
     <div className={styles.customPizzaIngredients}>
       <h4>Choose Your Toppings:</h4>
-      {menuIngredients?.map((ingredient) => (
+      {regularIngredients?.map((ingredient) => (
         <label key={ingredient.id} className={styles.customPizzaLabel}>
           <input
             type="checkbox"

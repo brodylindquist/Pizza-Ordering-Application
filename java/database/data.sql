@@ -45,7 +45,9 @@ INSERT INTO ingredient (name, price, quantity, type, status) VALUES ('Saucyer', 
 INSERT INTO ingredient (name, price, quantity, type, status) VALUES ('Sauciest', 0.10, 5, 'sauce', 'active');
 INSERT INTO ingredient (name, price, quantity, type, status) VALUES ('Italian', 0.10, 0, 'sauce', 'active');
 INSERT INTO ingredient (name, price, quantity, type, status) VALUES ('Gluten Free', 0.10, 10, 'Crust', 'active');
-INSERT INTO ingredient (name, price, quantity, type, status) VALUES ('Normal', 0.10, 15, 'Crust', 'active');
+INSERT INTO ingredient (name, price, quantity, type, status) VALUES ('Small', 0.10, 15, 'S', 'active');
+INSERT INTO ingredient (name, price, quantity, type, status) VALUES ('Medium', 0.10, 15, 'M', 'active');
+INSERT INTO ingredient (name, price, quantity, type, status) VALUES ('Large', 0.10, 15, 'L', 'active');
 
 INSERT INTO item_ingredient (item_id, ingredient_id) VALUES(1, 1);
 INSERT INTO item_ingredient (item_id, ingredient_id) VALUES(2, 2);

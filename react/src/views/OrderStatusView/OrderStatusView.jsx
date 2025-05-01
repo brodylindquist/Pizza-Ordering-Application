@@ -39,6 +39,11 @@ export default function OrderStatusView() {
           .then((response) => {
             setOrders(response.data);
           })
+
+          SalesService.getCompletedSales()
+          .then((response) => {
+            setCompletedOrders(response.data);
+          })
       })
       .catch((error) => {
         console.log("Update failed.");

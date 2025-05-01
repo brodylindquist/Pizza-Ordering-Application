@@ -164,7 +164,7 @@ export default function CheckoutView() {
                 <input type="text" name="Billing Address" placeholder="Billing Address" required />
               </div>
             </div>
-            <SideCart cartItems={cartItems} />
+            
 
             <Link to='/' className={styles.placeOrderButton} onClick={handleSubmit}>
             Place {orderType === "delivery" ? "Delivery" : "Pickup"} Order
