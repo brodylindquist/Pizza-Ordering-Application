@@ -1,0 +1,76 @@
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ff4b4b;
+    width: 100%;
+}
+
+.leftSection,
+.middleSection,
+.rightSection{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo{
+    width: 50px;
+    height: auto;
+    margin-right: 10px;
+}
+
+.navButton{
+    background-color: white;
+    color: #ff4b4b;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 25px;
+    margin: 0 5px;
+    transition: all 0.3s;
+}
+
+.navButton:hover{
+    background-color: #f0f0f0;
+    transform: scale(1.05);
+}
+
+/* Mediaaaa Here WE GOOOOOOO */
+@media screen and(max-width: 1200px){
+    .navbar{
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem 0;
+    }    
+
+    .leftSection,
+    .middleSection,
+    .rightSection{
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+    }
+
+    .logo{
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+
+    .navButton{
+        display: block;
+        margin: 5px 0;
+        width: 200px;
+    }
+
+    @media screen and(max-width: 760px) {
+        .logo{
+            width: 40px;
+        }
+
+        .navButton{
+            padding: 6px 12px;
+            font-size: 14px;
+            width: 150px;
+        }
+    }
+}

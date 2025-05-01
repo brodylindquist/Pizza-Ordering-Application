@@ -69,10 +69,7 @@ main {
     align-items: center;
 }
 
-.app-logo {
-    height: 40px;
-    margin-right: 1rem;
-}
+
 
 #app-footer {
     grid-area: footer;
