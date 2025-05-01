@@ -35,7 +35,7 @@ export default function SideCart({isVisible, cartItems, onUpdateQuantity, onClos
                                     <p>${item.itemPrice}</p>
                                     <select
                                         value={item.quantity}
-                                        onChange={(e) =>{const newQuantity = parseInt(e.target.value);
+                                        onChange={(event) =>{const newQuantity = parseInt(event.target.value);
                                         onUpdateQuantity(item.id, newQuantity)
                                         }}
                                         className={styles.quantitySelect}
@@ -53,7 +53,7 @@ export default function SideCart({isVisible, cartItems, onUpdateQuantity, onClos
                         ))}
                         <div className={styles.footer}>
                             <p className={styles.total}>Total: ${calculateTotal()}</p>
-                            <Link to='/checkout' className={styles.checkOutButton} onClick={hanldeClickOutside}>
+                            <Link to='/checkout' className={styles.checkOutButton} >
                                 Proceed to Checkout
                             </Link>
                         </div>

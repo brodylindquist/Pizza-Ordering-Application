@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import styles from "./MenuView.module.css";
 import Notification from "../../components/Notification/Notification";
 import SideCart from "../../components/SideCart/SideCart";
-import axios from "axios";
 import MenuItemService from "../../services/MenuItemService";
 import MenuIngredientService from "../../services/MenuIngredientService";
 import CustomPizza from "../../components/CustomPizza/CustomPizza";
@@ -17,6 +16,10 @@ export default function MenuView() {
   const [isCartVisible, setIsCartVisible] = useState(false);
 
   const [cartItems, setCartItems] = useState([]);
+
+  const toggleCart = () => {
+    setIsCartVisible(!isCartVisible);
+  };
 
   function handleAddToCart(item) {
     setCartItems((prevItems) => {
@@ -88,6 +91,12 @@ export default function MenuView() {
 
   return (
     <div id="view-menu" className={styles.menuContainer}>
+      <button
+        className={styles.cartToggle}
+        onClick={toggleCart}
+      >
+        View Cart ({cartItems.length})
+      </button>
       <h2 className={styles.menuTitle}> Our Menu</h2>
 
       <Notification

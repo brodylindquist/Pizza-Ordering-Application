@@ -67,3 +67,21 @@
     height: auto;
     margin: 10px 0;
 }
+
+.cartToggle{
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 20px;
+    cursor: pointer;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    background-color: #ff4b4b;
+    color: white;
+}
+
+.cartToggle:hover{
+    transform: scale(1.2);
+}
