@@ -7,6 +7,8 @@ import MenuIngredientService from "../../services/MenuIngredientService";
 export default function CustomPizza({ menuIngredients, onAddToCart }) {
   const [ingredients, setIngredients] = useState([]);
   const [regularIngredients, setRegularIngredient] = useState([]);
+  
+  
 
   const [pizzaDetails, setPizzaDetails] = useState({
     size: "",
@@ -87,11 +89,37 @@ export default function CustomPizza({ menuIngredients, onAddToCart }) {
     return price;
   }
 
+  function customPizzaPrice(){
+    
+    if (pizzaDetails.size === 'S') {
+      price += 10.00;
+    } else if (pizzaDetails.size === 'M') {
+      price += 16.99;
+    } else if (pizzaDetails.size === 'L') {
+      price += 25.99;
+    } else if (pizzaDetails.crust === 'Hand Tossed') {
+      price += 1.50;
+    } else if (pizzaDetails.crust === 'Pan') {
+      price += 3.00;
+    } else if (pizzaDetails.crust === 'Sauced Up') {
+      price += 1.00;
+    } else if (pizzaDetails.sauce === 'Stuffed') {
+      price += 2.00;
+    } else if (pizzaDetails.sauce === 'BBQ') {
+      price += .50;
+    } else if (pizzaDetails.sauce === 'Alfredo') {
+      price += .50;
+    } else if (pizzaDetails.sauce === 'No Sauce') {
+      price += 0.00;
+    } return price;
+
+  }
+
   function savePizza() {
     const newPizza = {
       ...pizzaDetails,
-      name: "Custom Pizza",
-      type: "Custom",
+      name: 'Custom Pizza',
+      type: 'Custom',
       itemPrice: customPizzaPrice(),
     };
     onAddToCart(newPizza);
