@@ -18,10 +18,10 @@ export default {
   },
 
   activateMenuIngredient(id) {
-  //  return axios.put(`/Pizzas/${id}/activate`);
+    return axios.put(`/Pizzas/${id}/activate`);
   },
 
   deactivateMenuIngredient(id) {
-   // return axios.put(`/Pizzas/${id}/deactivate`);
+    return axios.put(`/Pizzas/${id}/deactivate`);
   }
 };

@@ -54,7 +54,6 @@ export default function EmployeeProfileView() {
       }
       setSelectedIngredients(currentSelected);
     }
-  
 
   
 
@@ -75,18 +74,34 @@ export default function EmployeeProfileView() {
       });
   }, []);
 
+
+  
   function togglePizzaAvailability(id) {
-    MenuItemService.updateSpecialtyPizzas(id);
+    MenuItemService.updateSpecialtyPizzas(id).then(() => {
+      return MenuItemService.getSpecialtyPizzas();
+
+    }).then((response) => {
+      setSpecialtyPizza(response.data);
+    })
+
   }
 
-  function toggleIngredientAvailability(id, currentStatus) {
-    if(currentStatus){
-      MenuIngredientService.activateMenuIngredient(id);
+  function toggleIngredientAvailability(id) {
+    if(MenuIngredientService.activateMenuIngredient(id).active){
+       MenuIngredientService.activateMenuIngredient(id).then(()=> {
+        return MenuIngredientService.getAllMenuIngredients();
+      }).then((response) => {
+        setAvailableIngredients(response.data);
+    })
     }else{
-      MenuIngredientService.deactivateMenuIngredient(id);
-    }
+      MenuIngredientService.deactivateMenuIngredient(id).then(()=> {
+        return MenuIngredientService.getAllMenuIngredients();
+      }).then((response) => {
+        setAvailableIngredients(response.data);
+    })
 
   }
+}
 
   return (
     <div className={styles.container}>
@@ -169,7 +184,7 @@ export default function EmployeeProfileView() {
             <div key={pizza.id} className={styles.menuCard}>
               <p>{pizza.name}</p>
               <button onClick={() => togglePizzaAvailability(pizza.id)}>
-                toggle status
+                {pizza.active ? 'active' : 'inactive'}
               </button>
             </div>
           ))}
@@ -179,12 +194,12 @@ export default function EmployeeProfileView() {
               <p>{ingredient.name}</p>
               <p>{ingredient.status}</p>
               <button
-                onClick={toggleIngredientAvailability(
+                onClick={() => toggleIngredientAvailability(
                   ingredient.id,
                   ingredient.active
                 )}
               >
-                toggle status
+              {ingredient.active ? 'active' : 'inactive'}
               </button>
             </div>
           ))}

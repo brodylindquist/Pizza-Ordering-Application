@@ -168,6 +168,12 @@ button {
     padding: 0.25rem 0.5rem;
 }
 
+.button-false {
+    background-color: rgba(250, 250, 250, 0.2);
+    border-radius: 5px;
+    padding: 0.25rem 0.5rem;
+}
+
 .btn-primary {
     background-color: rgba(180, 180, 180, 0.4);
 }

@@ -107,10 +107,11 @@ public class ItemController {
     }
     @RequestMapping(path = "/update/{id}", method = RequestMethod.PUT)
     public Item updatePizza(@PathVariable int id){
-
+        System.out.println( "Item Id: "+ id);
+        System.out.println( "preStatus of item: " + getItemById(id).isActive());
         itemDao.updateItemById(id);
         Item createdPizza = getItemById(id);
-
+        System.out.println("item status: "+ createdPizza.isActive());
         //add pizza to order
 
         return prepareItem(createdPizza);
@@ -186,7 +187,6 @@ public class ItemController {
             sum = sum.add(ingredient.getPrice());
         }
         newItem.setPrice(sum);
-        System.out.println("item: "+sum);
         return newItem;
     }
 

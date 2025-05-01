@@ -24,7 +24,7 @@ public class JdbcItemDao implements ItemDao {
     @Override
     public List<Item> getAllItems(){
          List<Item> allItems = new ArrayList<>();
-         String sql = "SELECT * FROM item WHERE name IS NOT NULL";
+         String sql = "SELECT * FROM item WHERE name IS NOT NULL ORDER BY id ASC";
         try {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
             while (results.next()) {
@@ -39,7 +39,7 @@ public class JdbcItemDao implements ItemDao {
     @Override
     public List<Item> getSpecialtyItems(){
         List<Item> spItems = new ArrayList<>();
-        String sql = "SELECT * FROM item WHERE specialty = 'true'";
+        String sql = "SELECT * FROM item WHERE specialty = 'true' ORDER BY id ASC";
         try {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
             while (results.next()) {
