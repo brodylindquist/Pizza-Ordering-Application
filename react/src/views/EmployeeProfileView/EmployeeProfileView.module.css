@@ -46,7 +46,8 @@
     transition: all 0.2s;
   }
   
-  .typeButton:hover, .ingredientButton:hover {
+  .typeButton:hover, 
+  .ingredientButton:hover {
     background: #f0f0f0;
   }
   
@@ -69,3 +70,33 @@
   .submitButton:hover {
     background: #d50505;
   }
+
+
+  /* ACTIVE SETTINGSSSS - Green */
+
+  .statusButton{
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 80px;
+    margin: 8px;
+  }
+
+  .activeButton{
+    background-color: #449d48;
+    color: white;
+  }
+
+  .inactiveButton{
+    background-color: #db3c30;
+    color: white;
+  }
+
+  .statusButton:hover{
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+

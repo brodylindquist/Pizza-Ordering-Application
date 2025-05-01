@@ -183,7 +183,8 @@ export default function EmployeeProfileView() {
           {specialtyPizza.map((pizza) => (
             <div key={pizza.id} className={styles.menuCard}>
               <p>{pizza.name}</p>
-              <button onClick={() => togglePizzaAvailability(pizza.id)}>
+              <button onClick={() => togglePizzaAvailability(pizza.id)}
+              className={`${styles.statusButton} ${pizza.active ? styles.activeButton : styles.inactiveButton}`}>
                 {pizza.active ? 'active' : 'inactive'}
               </button>
             </div>
@@ -198,6 +199,7 @@ export default function EmployeeProfileView() {
                   ingredient.id,
                   ingredient.active
                 )}
+                className={`${styles.statusButton} ${ingredient.active ? styles.activeButton : styles.inactiveButton}`}
               >
               {ingredient.active ? 'active' : 'inactive'}
               </button>
