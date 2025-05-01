@@ -4,6 +4,8 @@ import { UserContext } from "../../context/UserContext";
 import styles from "./HomeView.module.css";
 import Slider from "../../components/HomeSlides/Slider";
 import logo from '../../assets/images/Logo.jpg';
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faInstagram, faFacebook, faTwitter } from '@fortawesome/free-brands-svg-icons';
 
 export default function HomeView() {
   const user = useContext(UserContext);
@@ -31,6 +33,17 @@ export default function HomeView() {
         <Slider />
       </main>
       <footer className={styles.footer}>
+        <div className={styles.socialLinks}>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+            <FontAwesomeIcon icon={faInstagram} className={styles.socialIcon} />
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+            <FontAwesomeIcon icon={faFacebook} className={styles.socialIcon} />
+          </a>
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
+            <FontAwesomeIcon icon={faTwitter} className={styles.socialIcon} />
+          </a>
+        </div>
         <p>&copy;2025 The Saucy Slice. All Rights Reserved </p>
       </footer>
     </div>

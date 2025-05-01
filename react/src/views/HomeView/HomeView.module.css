@@ -63,5 +63,22 @@
     margin-top: auto;
 }
 
+.socialLinks{
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.socialIcon{
+    font-size: 1.5rem;
+    color: white;
+    transition: transfrom 0.3s ease;
+}
+
+.socialIcon:hover {
+    transform: scale(1.5);
+}
+
 
 
