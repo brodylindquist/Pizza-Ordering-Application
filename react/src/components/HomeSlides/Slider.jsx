@@ -31,8 +31,24 @@ export default function Slider() {
     }
   }
 
+  useEffect(() => {
+    let interval;
+    if (!isPaused) {
+      interval = setInterval(() => {
+        nextSlide();
+      }, 3000);
+      return () => {
+        if (interval) {
+          clearInterval(interval);
+        }
+      };
+    }
+  }, [currentSlide, isPaused]);
+
   return (
-    <div className={styles.sliderContainer}>
+    <div className={styles.sliderContainer}
+    onMouseEnter={() => setIsPaused(true)}
+    onMouseLeave={() => setIsPaused(false)}>
       <div className={styles.imageWrapper}>
         <img
           src={slides[currentSlide].src}

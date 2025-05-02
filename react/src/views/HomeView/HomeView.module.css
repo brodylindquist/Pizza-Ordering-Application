@@ -59,19 +59,19 @@
     margin-bottom: 1rem;
 }
 
-.footer{
-    background-color:red;
+
+.footer {
+    background-color: rgba(139, 69, 19, 0.9);
     color: white;
     text-align: center;
     padding: 1rem;
     margin-top: auto;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.2);
 }
 
-.socialLinks{
-    margin-bottom: 1rem;
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
+.socialIcon:hover {
+    transform: scale(1.5);
+    color: rgba(200, 100, 50, 1);
 }
 
 .socialIcon{
@@ -84,6 +84,12 @@
     transform: scale(1.5);
 }
 
+.socialLinks{
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
 /* Footer NavLinks Styling */
 
 .footerNav{
@@ -93,14 +99,15 @@
     margin-bottom: 1.5rem;
 }
 
-.footerLink{
+.footerLink {
     color: white;
-    text-decoration:none;
-    transition: opacity 3s;
+    text-decoration: none;
+    transition: all 0.3s;
 }
-
-.footerLink:hover{
-    opacity: 0.8;
+.footerLink {
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s;
 }
 
 @media screen and (min-width: 1024px) {

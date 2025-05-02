@@ -21,15 +21,10 @@ export default function HomeView() {
       </header>
       <main className={styles.mainContent}>
         <section className={styles.section}>
-          <Link to="/menu" className={styles.orderLink}>
-          <h2>Order Online</h2>
-          </Link>
-          <p>Get Your Saucey Slice Delivered</p>
         </section>
 
         <br />
         <p className={styles.homeSlogan}>Get Sauced!</p>
-        <p className={styles.homeJoke}>No Pinapple on Pizza Allowed Here!</p>
         <Slider />
       </main>
       <footer className={styles.footer}>

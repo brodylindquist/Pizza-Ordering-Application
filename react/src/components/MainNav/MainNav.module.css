@@ -1,76 +1,81 @@
-.navbar{
+.navbar {
+    background-color: rgba(139, 69, 19, 0.9); 
+    padding: 0.3rem; 
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #ff4b4b;
-    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .leftSection,
 .middleSection,
-.rightSection{
+.rightSection {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 
-.logo{
-    width: 50px;
+.logo {
+    width: 40px; 
     height: auto;
-    margin-right: 10px;
+    margin-right: 8px;
 }
 
-.navButton{
-    background-color: white;
-    color: #ff4b4b;
+.navButton {
+    background-color: rgba(180, 90, 40, 0.9); /* Darker brick color */
+    color: white;
     text-decoration: none;
-    padding: 8px 16px;
+    padding: 6px 12px; 
     border-radius: 25px;
-    margin: 0 5px;
+    margin: 0 4px;
     transition: all 0.3s;
+    font-size: 0.9rem; 
 }
 
-.navButton:hover{
-    background-color: #f0f0f0;
+.navButton:hover {
+    background-color: rgba(200, 100, 50, 1);
     transform: scale(1.05);
 }
 
-/* Mediaaaa Here WE GOOOOOOO */
-@media screen and(max-width: 1280px){
-    .navbar{
-        flex-direction: column;
-        gap: 1rem;
-        padding: 1rem 0;
+/* Media queries adjustments */
+@media screen and (max-width: 1280px) {
+    .navbar {
+        padding: 0.5rem 0;
     }    
 
     .leftSection,
     .middleSection,
-    .rightSection{
+    .rightSection {
         flex-direction: column;
         width: 100%;
         text-align: center;
     }
 
-    .logo{
+    .logo {
         margin-right: 0;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
     }
 
-    .navButton{
+    .navButton {
         display: block;
-        margin: 5px 0;
-        width: 200px;
+        margin: 4px 0;
+        width: 180px; 
+    }
+}
+
+@media screen and (max-width: 760px) {
+    .logo {
+        width: 35px;
     }
 
-    @media screen and(max-width: 760px) {
-        .logo{
-            width: 40px;
-        }
-
-        .navButton{
-            padding: 6px 12px;
-            font-size: 14px;
-            width: 150px;
-        }
+    .navButton {
+        padding: 5px 10px;
+        font-size: 13px;
+        width: 140px;
     }
 }

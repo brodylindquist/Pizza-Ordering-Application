@@ -1,13 +1,18 @@
-.menuContainer{
-    padding: 2rem;
-    background-color: #fff8f0;
+.menuContainer {
+    padding: 4rem 2rem 2rem; /* Increased top padding to move content down */
+    background-image: url(src/assets/images/brick-wall.png);
+    background-size: cover;
+    background-repeat: no-repeat;
     font-family: Arial, sans-serif;
+    color: white;
 }
 
-.menuTitle{
+.menuTitle {
     text-align: center;
-    font-size: 2rem;
-    margin-bottom: #d33f49;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .menuGrid{
@@ -18,29 +23,29 @@
     
 }
 
-.menuCard{
-    background-color: #ffffff;
-    border: 2px solid #ffe0cc;
+.menuCard {
+    background-color: rgba(139, 69, 19, 0.9);
+    border: 2px solid rgba(180, 90, 40, 0.9);
     border-radius: 10px;
     padding: 1rem;
     text-align: center;
     transition: transform 0.2s;
-    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.05);
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-.menuCard:hover{
+.menuCard:hover {
     transform: scale(1.03);
-    border-color: #ff9e7c;
+    border-color: rgba(200, 100, 50, 1);
 }
 
-.menuCard h3{
+.menuCard h3 {
     font-size: 1.2rem;
-    color: #333333;
+    color: white;
 }
 
-.menuCard p{
+.menuCard p {
     font-size: 0.95rem;
-    color: #666;
+    color: rgba(255, 255, 255, 0.9);
     margin: 0.5rem 0;
 }
 
