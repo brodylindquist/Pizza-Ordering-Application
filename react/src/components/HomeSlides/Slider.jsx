@@ -8,42 +8,38 @@ export default function Slider() {
     { src: './src/assets/images/saucingTheDough.jpg', alt: 'Sauce'},
     { src: './src/assets/images/chefftossing.png', alt: 'Chef' }
   ];
-  const prevSlide = () => {
-    setCurrentSlide(current =>
-      current === 0 ? slides.length - 1 : current - 1
-    );
-  };
-  const nextSlide = () => {
-    setCurrentSlide(current =>
-      current === slides.length - 1 ? 0 : current + 1
-    );
-  };
-  useEffect(() => {
-    if (!isPaused) {
-      const timer = setInterval(() => {
-        nextSlide();
-      }, 3000);
-      return () => clearInterval(timer);
+
+
+  function prevSlide() {
+    if (currentSlide === 0) {
+      setCurrentSlide(slides.length - 1);
+    } else {
+      setCurrentSlide(currentSlide - 1);
+   }
+ }
+ 
+  function nextSlide() {
+    if (currentSlide === slides.length - 1) {
+      setCurrentSlide(0);
+    } else {
+      setCurrentSlide(currentSlide + 1);
     }
-  }, [isPaused]);
+  }
+
   return (
-    <section className={styles.sliderSection}>
-      <div
-        className={styles.slider}
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
-        <div
-          className={styles.slides}
-          style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-        >
-          {slides.map((slide, index) => (
-            <img key={index} src={slide.src} alt={slide.alt} />
-          ))}
-        </div>
-        <button className={`${styles.nav} ${styles.prev}`} onClick={prevSlide}>❮</button>
-        <button className={`${styles.nav} ${styles.next}`} onClick={nextSlide}>❯</button>
+    <div className={styles.sliderContainer}>
+      <div className={styles.imageWrapper}>
+        <img
+          src={slides[currentSlide].src}
+          alt={slides[currentSlide].src}
+          className={styles.slideImage}
+        />
       </div>
-    </section>
+
+      <div className={styles.controls}>
+        <button onClick={prevSlide} className={styles.button}>←</button>
+        <button onClick={nextSlide} className={styles.button}>→</button>
+      </div>
+    </div>
   );
 }
