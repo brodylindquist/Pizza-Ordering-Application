@@ -21,6 +21,10 @@ export default {
     return axios.get(`/Pizzas/SpecialtyItems`);
   },
 
+  getActiveItems() {
+    return axios.get("/Pizzas/ActiveItems");
+ },
+
   updateSpecialtyPizzas(id) {
     return axios.put(`Pizzas/update/${id}`);
   }

@@ -13,7 +13,9 @@ export default {
     return axios.post("/menuIngredients", ingredient);
   },
 
- 
+  getActiveIngredients() {
+    return axios.get("/Pizzas/ActiveIngredients");
+ },
 
   updateIngredientStatus(id){
     return axios.put(`Pizzas/UpdatedIngredient/${id}`)

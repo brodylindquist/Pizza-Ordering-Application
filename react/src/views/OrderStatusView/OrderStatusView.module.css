@@ -118,14 +118,6 @@
   width: 8px;
 }
 
-.ordersList::-webkit-scrollbar-thumb{
-  background: #bdbdbd;
-  border-radius: 4px;
-}
-
-.ordersList::-webkit-scrollbar-thumb:hover {
-  background: #999;
-}
 
 /* Loading sectionnnn all of these are temp colors  */
 

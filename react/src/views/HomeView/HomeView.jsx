@@ -33,6 +33,11 @@ export default function HomeView() {
         <Slider />
       </main>
       <footer className={styles.footer}>
+        <div className={styles.footerNav}>
+          <Link to="/menu" className={styles.footerLink}>Menu</Link>
+          <Link to="/contact" className={styles.footerLink}>Contact Us</Link>
+          <Link to="/login" className={styles.footerLink}>Employee Login</Link>
+        </div>
         <div className={styles.socialLinks}>
           <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
             <FontAwesomeIcon icon={faInstagram} className={styles.socialIcon} />

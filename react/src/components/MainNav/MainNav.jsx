@@ -16,14 +16,7 @@ export default function MainNav() {
         </NavLink>
       </div>
       <div className={styles.middleSection}>
-        <NavLink to="/Menu" className={styles.navButton}>
-          Menu
-        </NavLink>
-      </div>
-      <div className={styles.rightSection}>
-        <NavLink to="/contact" className={styles.navButton}>
-          Contact Us
-        </NavLink>
+       
 
         {user ? (
           <>
@@ -39,14 +32,12 @@ export default function MainNav() {
               Order Status
             </NavLink>
 
-            <NavLink to="/Menu" className={styles.navButton}>
-              Menu
-            </NavLink>
+            
           </>
         ) : (
           <>
-            <NavLink to="/login" className={styles.navButton}>
-              Login
+              <NavLink to="/Menu" className={styles.navButton}>
+              Menu
             </NavLink>
           </>
         )}
