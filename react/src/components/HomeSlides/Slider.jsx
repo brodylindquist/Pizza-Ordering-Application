@@ -5,7 +5,12 @@ export default function Slider() {
   const [isPaused, setIsPaused] = useState(false);
   const slides = [
     { src: './src/assets/images/pep-pizza.png', alt: 'Pizza' },
-    { src: './src/assets/images/saucingTheDough.jpg', alt: 'Sauce'},
+    { src: './src/assets/images/Pizza Slide 1.jpg', alt: 'Pizza' },
+    { src: './src/assets/images/Pizza Slide 2.avif', alt: 'Pizza' },
+    { src: './src/assets/images/Pizza Slide 3.jpeg', alt: 'Pizza' },
+    { src: './src/assets/images/Pizza Slide 4.webp', alt: 'Pizza' },
+    { src: './src/assets/images/Pizza Slide 5.webp', alt: 'Pizza' },
+    { src: './src/assets/images/Pizza Slide 6.webp', alt: 'Pizza' },
     { src: './src/assets/images/chefftossing.png', alt: 'Chef' }
   ];
 

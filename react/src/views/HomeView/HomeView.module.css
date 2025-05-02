@@ -1,6 +1,8 @@
 .homeContainer{
-    background-color:#fdf2e9;
-    max-width: 1200px;
+    background-image: url(src/assets/images/brick-wall.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: antiquewhite;
     margin: 0 auto;
     padding: 2rem;
 }
@@ -38,10 +40,11 @@
 .header{
     text-align: center;
     padding: 2rem;
-    background-color: white;
+
 }
 
 .mainContent{
+    
     flex: 1;
     padding: 2rem;
 }
@@ -100,4 +103,22 @@
     opacity: 0.8;
 }
 
+@media screen and (min-width: 1024px) {
+    .homeContainer{
+        padding: 3rem;
+    }
+    .homeTitle{
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+    .homeSlogan{
+        font-size: 1.5rem;
+    }
+    .homeJoke{
+        font-size: 1.2rem;
+    }
+    .footer{
+        padding: 2rem;
+    }
+}
 

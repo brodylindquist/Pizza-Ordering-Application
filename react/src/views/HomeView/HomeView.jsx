@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { UserContext } from "../../context/UserContext";
 import styles from "./HomeView.module.css";
 import Slider from "../../components/HomeSlides/Slider";
-import logo from '../../assets/images/Logo.jpg';
+import logo from '../../assets/images/Logo.png';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faInstagram, faFacebook, faTwitter } from '@fortawesome/free-brands-svg-icons';
 

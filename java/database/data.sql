@@ -11,18 +11,18 @@ INSERT INTO sale (cust_name, address, payment_info, status) VALUES ('Person 3','
 INSERT INTO sale (cust_name, address, payment_info, status) VALUES ('Person 3','The moon', '1099109910991099', 'Ready');
 INSERT INTO sale (cust_name, address, payment_info, status) VALUES ('Person 3','The moon', '1099109910991099', 'Canceled');
 
-INSERT INTO item (type, name, price, specialty, status, img) VALUES ('L','Deluxe', 10.00, true, 'active', 'delicious-meat-lovers-pizza-with-pepperoni-sausage-green-peppers-cheesy-goodness-perfect-party-family-meal-tasty-treat_632498-28316.avif');
-INSERT INTO item (type, name, price, specialty, status, img) VALUES ('M','Deluxe', 10.00, true, 'active', 'delicious-meat-lovers-pizza-with-pepperoni-sausage-green-peppers-cheesy-goodness-perfect-party-family-meal-tasty-treat_632498-28316.avif');
-INSERT INTO item (type, name, price, specialty, status, img) VALUES ('S','Deluxe', 10.00, true, 'active', 'delicious-meat-lovers-pizza-with-pepperoni-sausage-green-peppers-cheesy-goodness-perfect-party-family-meal-tasty-treat_632498-28316.avif');
-INSERT INTO item (type, name, price, specialty, status, img) VALUES ('L', 'Pepperoni', 10.00, true, 'active', 'pep-pizza.png');
-INSERT INTO item (type, name, price, specialty, status, img) VALUES ('M', 'Pepperoni', 10.00, true, 'active', 'pep-pizza.png');
-INSERT INTO item (type, name, price, specialty, status, img) VALUES ('S', 'Pepperoni', 10.00, true, 'active', 'pep-pizza.png');
-INSERT INTO item (type, name, price, specialty, status, img) VALUES ('L', 'Cheese', 10.00, true, 'active', '0fe320a745b0e59ccc5247efdf5203.webp');
-INSERT INTO item (type, name, price, specialty, status, img) VALUES ('M', 'Cheese', 10.00, true, 'active', '0fe320a745b0e59ccc5247efdf5203.webp');
-INSERT INTO item (type, name, price, specialty, status, img) VALUES ('S', 'Cheese', 10.00, true, 'active', '0fe320a745b0e59ccc5247efdf5203.webp');
-INSERT INTO item (type, name, price, specialty, status, img) VALUES ('L', 'Margarita ', 10.00, true, 'active', 'delicious-cheese-pizza-isolated-transparent-background_84443-1205.avif');
-INSERT INTO item (type, name, price, specialty, status, img) VALUES ('M', 'Margarita ', 10.00, true, 'active', 'delicious-cheese-pizza-isolated-transparent-background_84443-1205.avif');
-INSERT INTO item (type, name, price, specialty, status, img) VALUES ('S', 'Margarita ', 10.00, true, 'active', 'delicious-cheese-pizza-isolated-transparent-background_84443-1205.avif');
+INSERT INTO item (type, name, price, specialty, status, img) VALUES ('L','Deluxe L', 10.00, true, 'active', 'delicious-meat-lovers-pizza-with-pepperoni-sausage-green-peppers-cheesy-goodness-perfect-party-family-meal-tasty-treat_632498-28316.avif');
+INSERT INTO item (type, name, price, specialty, status, img) VALUES ('M','Deluxe M', 10.00, true, 'active', 'delicious-meat-lovers-pizza-with-pepperoni-sausage-green-peppers-cheesy-goodness-perfect-party-family-meal-tasty-treat_632498-28316.avif');
+INSERT INTO item (type, name, price, specialty, status, img) VALUES ('S','Deluxe S', 10.00, true, 'active', 'delicious-meat-lovers-pizza-with-pepperoni-sausage-green-peppers-cheesy-goodness-perfect-party-family-meal-tasty-treat_632498-28316.avif');
+INSERT INTO item (type, name, price, specialty, status, img) VALUES ('L', 'Pepperoni L', 10.00, true, 'active', 'pep-pizza.png');
+INSERT INTO item (type, name, price, specialty, status, img) VALUES ('M', 'Pepperoni M', 10.00, true, 'active', 'pep-pizza.png');
+INSERT INTO item (type, name, price, specialty, status, img) VALUES ('S', 'Pepperoni S', 10.00, true, 'active', 'pep-pizza.png');
+INSERT INTO item (type, name, price, specialty, status, img) VALUES ('L', 'Cheese L', 10.00, true, 'active', '0fe320a745b0e59ccc5247efdf5203.webp');
+INSERT INTO item (type, name, price, specialty, status, img) VALUES ('M', 'Cheese M', 10.00, true, 'active', '0fe320a745b0e59ccc5247efdf5203.webp');
+INSERT INTO item (type, name, price, specialty, status, img) VALUES ('S', 'Cheese S', 10.00, true, 'active', '0fe320a745b0e59ccc5247efdf5203.webp');
+INSERT INTO item (type, name, price, specialty, status, img) VALUES ('L', 'Margarita L', 10.00, true, 'active', 'delicious-cheese-pizza-isolated-transparent-background_84443-1205.avif');
+INSERT INTO item (type, name, price, specialty, status, img) VALUES ('M', 'Margarita M', 10.00, true, 'active', 'delicious-cheese-pizza-isolated-transparent-background_84443-1205.avif');
+INSERT INTO item (type, name, price, specialty, status, img) VALUES ('S', 'Margarita S', 10.00, true, 'active', 'delicious-cheese-pizza-isolated-transparent-background_84443-1205.avif');
 
 INSERT INTO item (type, name, price, specialty, status, img) VALUES ('Wings', 'Buffalo Wings', 10.00, false, 'active', 'plate-chicken-wings-with-sauce-transparent-background_927015-231.avif');
 INSERT INTO item (type, name, price, specialty, status, img) VALUES ('Other', 'Breadsticks', 10.00, false, 'active', 'italian-bread-11526057010agtqurf00k.png');

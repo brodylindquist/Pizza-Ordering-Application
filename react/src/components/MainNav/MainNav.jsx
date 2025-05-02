@@ -2,7 +2,7 @@ import { Link, NavLink } from "react-router-dom";
 import { useContext } from "react";
 import { UserContext } from "../../context/UserContext";
 import styles from "./MainNav.module.css";
-import logo from "../../assets/images/Logo.jpg";
+import logo from "../../assets/images/Logo.png";
 
 export default function MainNav() {
   const user = useContext(UserContext);
