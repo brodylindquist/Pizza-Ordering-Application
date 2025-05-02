@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import styles from "./CheckoutView.module.css";
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import SalesService from "../../services/SalesService";
 import SideCart from "../../components/SideCart/SideCart";
 
@@ -9,6 +9,7 @@ export default function CheckoutView() {
   const [orderType, setOrderType] = useState("");
   const savedCart = localStorage.getItem("cart");
   const parsedCart = savedCart ? JSON.parse(savedCart) : [];
+  const navigate = useNavigate();
   
   const [formData, setFormData] = useState({
        name: '' ,
@@ -37,13 +38,15 @@ export default function CheckoutView() {
           setAddress("");
           setPayment("");
           setItems([]);
-          alert('Order placed successfully!');
+          
             
         })
         .catch((error) => {});
 
       
     }
+    navigate('/')
+    return alert('Order placed successfully!') 
   }
 
   function handleInputChange(event) {
@@ -166,11 +169,16 @@ export default function CheckoutView() {
               </div>
             </div>
             
-
-            <Link to='/' className={styles.placeOrderButton} onClick={handleSubmit}>
-            Place {orderType === "delivery" ? "Delivery" : "Pickup"} Order
-            </Link>              
               
+           <button
+           type="submit"
+           className={styles.placeOrderButton}
+           onClick={handleSubmit}
+           >
+            Place {orderType === "delivery" ? "Delivery" : "Pickup"} Order
+            </button>
+                          
+            
           </form>
         </div>
       )}

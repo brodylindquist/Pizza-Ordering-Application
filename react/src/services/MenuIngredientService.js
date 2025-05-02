@@ -13,15 +13,10 @@ export default {
     return axios.post("/menuIngredients", ingredient);
   },
 
-  updateMenuIngredients(id, ingredient) {
-    return axios.put(`/menuIngredients/${id}`, ingredient);
-  },
+ 
 
-  activateMenuIngredient(id) {
-    return axios.put(`/Pizzas/${id}/activate`);
-  },
-
-  deactivateMenuIngredient(id) {
-    return axios.put(`/Pizzas/${id}/deactivate`);
+  updateIngredientStatus(id){
+    return axios.put(`Pizzas/UpdatedIngredient/${id}`)
   }
+  
 };

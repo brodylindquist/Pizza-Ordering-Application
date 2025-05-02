@@ -115,10 +115,10 @@ public class JdbcSaleDao implements SaleDao{
     public List<Sale> getCompletedSales(){
         List<Sale> resultSales = new ArrayList<>();
         try {
-            String sql = "SELECT id FROM sale WHERE status = 'Complete'";
+            String sql = "SELECT * FROM sale WHERE status = 'Completed'";
             SqlRowSet result = jdbcTemplate.queryForRowSet(sql);
-            while (result.next()){
-                resultSales.add(getSaleById(result.getInt("id")));
+            while (result.next()){;
+                resultSales.add(mapToSale(result));
             }
             return resultSales;
         } catch (CannotGetJdbcConnectionException e) {

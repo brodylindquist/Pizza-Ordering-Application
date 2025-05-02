@@ -7,7 +7,7 @@ INSERT INTO users (user_id, username, password_hash, role) VALUES (3, 'Usertest'
 
 
 INSERT INTO sale (cust_name, address, status) VALUES ('Person 1','The stars', 'Pending');
-INSERT INTO sale (cust_name, address, payment_info, status) VALUES ('Person 3','The moon', '1099109910991099', 'Complete');
+INSERT INTO sale (cust_name, address, payment_info, status) VALUES ('Person 3','The moon', '1099109910991099', 'Completed');
 INSERT INTO sale (cust_name, address, payment_info, status) VALUES ('Person 3','The moon', '1099109910991099', 'Ready');
 INSERT INTO sale (cust_name, address, payment_info, status) VALUES ('Person 3','The moon', '1099109910991099', 'Canceled');
 

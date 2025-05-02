@@ -240,9 +240,11 @@ public class ItemController {
     @RequestMapping(path = "/completedSales", method = RequestMethod.GET)
     public List<Sale> completedSales(){
         List<Sale> preparedSales = new ArrayList<>();
-        for (Sale sale : saleDao.getCompletedSales()){
-            preparedSales.add(prepareSale(sale));
-        }
+
+        preparedSales = saleDao.getCompletedSales();
+//        for (Sale sale : saleDao.getCompletedSales()){
+//            preparedSales.add(prepareSale(sale));
+//        }
         return preparedSales;
     }
 

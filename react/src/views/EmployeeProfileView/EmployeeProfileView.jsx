@@ -87,21 +87,16 @@ export default function EmployeeProfileView() {
   }
 
   function toggleIngredientAvailability(id) {
-    if(MenuIngredientService.activateMenuIngredient(id).active){
-       MenuIngredientService.activateMenuIngredient(id).then(()=> {
+    
+       MenuIngredientService.updateIngredientStatus(id).then(()=> {
         return MenuIngredientService.getAllMenuIngredients();
       }).then((response) => {
         setAvailableIngredients(response.data);
     })
-    }else{
-      MenuIngredientService.deactivateMenuIngredient(id).then(()=> {
-        return MenuIngredientService.getAllMenuIngredients();
-      }).then((response) => {
-        setAvailableIngredients(response.data);
-    })
-
   }
-}
+
+  
+
 
   return (
     <div className={styles.container}>
